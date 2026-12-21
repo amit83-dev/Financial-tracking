@@ -3273,7 +3273,7 @@ function openSettings(){
       navigator.clipboard.writeText(v).then(()=>toast('הקוד הועתק — שמור אותו מחוץ לדפדפן')).catch(manual);
     else manual();
   };
-  $('#stGen').onclick=()=>{$('#stSync').value=(Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2)).slice(0,24);};
+  $('#stGen').onclick=()=>{const A='0123456789abcdefghijklmnopqrstuvwxyz',b=new Uint8Array(1);let s='';while(s.length<24){crypto.getRandomValues(b);if(b[0]<252)s+=A[b[0]%36];}$('#stSync').value=s;};
   $('#stPull').onclick=()=>{if(window.__cloudPull){toast('מושך מהענן…','clock');window.__cloudPull();}else toast('הסנכרון לא מוכן עדיין','clock');};
   $('#stSave').onclick=()=>{
     Object.assign(S.settings,{
