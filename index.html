@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#eaf0e8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17302a" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="הפנסיה שלי">
-<title>הפנסיה שלי — ניתוח, דירוג ותחזית</title>
+<title>הפנסיה שלי</title>
 <!-- אייקון מסך הבית — חייב להיות קבצים אמיתיים.
      iOS מתעלם מ-apple-touch-icon שהוא data: URL, ושם במקומו תמונה ממוזערת
      של הדף. רק PNG בכתובת אמיתית מגיע למסך הבית, ורק
@@ -20,7 +20,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* ═══════════════════════════════════════════════════════════════
    DESIGN TOKENS — מבוססים על מערכת העיצוב של FINQ
@@ -494,6 +494,183 @@ details.adv[open] summary::before{transform:rotate(90deg)}
   /* מספר אי-זוגי של תאים: האחרון נפרש על כל השורה במקום להשאיר ריבוע ריק */
   .stats>.stat:last-child:nth-child(odd){grid-column:1 / -1}
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   עיצוב "טבעות" (30.12.2026). השכבה הזו באה אחרי הסגנון הבסיסי וגוברת עליו.
+   הרעיון: פנסיה היא זמן. החיסכון הוא גזע, כל שנה טבעת, השטח הוא הכסף.
+   אורן לפעולה, עץ לכסף, רקע איקליפטוס חלק. עץ מופיע רק במקום שבו יש כסף שצומח.
+   ═══════════════════════════════════════════════════════════════ */
+:root{
+  --violet-50:#eef4ee; --violet-100:#dfeae1; --violet-200:#c5d9ca; --violet-300:#8fb39e; --violet-400:#5f957a;
+  --violet-500:#38785c; --violet-600:#1f5c46; --violet-700:#1a4d3b; --violet-800:#17452f; --violet-900:#163a2c; --violet-950:#0e261c;
+  --n-900:#16382b;
+  --bg:#dde5dc; --bg-top:#eaf0e8; --bg-bot:#cbd7cd; --surface:#f6f9f4; --surface-2:#eef3ec; --surface-3:#e3eae1;
+  --ink:#13251d; --ink-2:#3f5248; --ink-3:#586a60; --line:#d3ddd3; --line-2:#b4c3b7;
+  --brand:#1f5c46; --brand-soft:#d9e7dc; --brand-ink:#ffffff; --wood:#9a5520; --wood-soft:#efd9ba;
+  --ok:#1b6e45; --ok-soft:#d7ebdc; --warn:#7d5207; --warn-soft:#f6e7c4; --bad:#a83026; --bad-soft:#f6dcd6;
+  /* רמות סיכון: סולם אחד מאזוב לאדמה, כדי שהסדר ייקרא גם בלי המקרא */
+  --risk1-bg:#d3e8d8; --risk1-fg:#1f6240; --risk2-bg:#e0eac6; --risk2-fg:#4a5e14; --risk3-bg:#f4e6b8; --risk3-fg:#6e5008;
+  --risk4-bg:#f6d8b8; --risk4-fg:#83430f; --risk5-bg:#f1cabd; --risk5-fg:#86291a; --teal-bg:#d9e7dc; --teal-fg:#1f5c46;
+  --g1:#e6c48e; --g2:#c08345; --g3:#7a431b;
+  --r-xs:8px; --r-sm:12px; --r-md:14px; --r-lg:20px;
+  --sh-1:none; --sh-2:none; --sh-3:0 18px 40px -14px rgba(14,38,28,.38);
+}
+[data-theme="dark"]{
+  --violet-50:#1b2f27; --violet-100:#20382e; --violet-200:#c5d9ca; --violet-300:#56806b; --violet-400:#8fcbaa;
+  --violet-800:#bfe3cd; --violet-900:#bfe3cd; --n-900:#214a3a;
+  --bg:#10201a; --bg-top:#17302a; --bg-bot:#0b1712; --surface:#1a2f27; --surface-2:#20372e; --surface-3:#274036;
+  --ink:#eef4ee; --ink-2:#b9c9bf; --ink-3:#94a89c; --line:#2b453a; --line-2:#3d5b4e;
+  --brand:#8fcbaa; --brand-soft:#254537; --brand-ink:#0c1c15; --wood:#e2ab6c; --wood-soft:#46321d;
+  --ok:#7fd3a0; --ok-soft:#1d4230; --warn:#e8bd68; --warn-soft:#40331a; --bad:#f39a8c; --bad-soft:#4a2620;
+  --risk1-bg:#1f4632; --risk1-fg:#96dcb2; --risk2-bg:#343f1c; --risk2-fg:#cbdc8c; --risk3-bg:#463a17; --risk3-fg:#f0d27c;
+  --risk4-bg:#4b301a; --risk4-fg:#f2b787; --risk5-bg:#4d2620; --risk5-fg:#f5a596; --teal-bg:#254537; --teal-fg:#8fcbaa;
+  --sh-1:none; --sh-2:none; --sh-3:0 18px 40px -14px rgba(0,0,0,.7);
+}
+html{background:var(--bg-bot)}
+body{font-family:"IBM Plex Sans Hebrew","Assistant",system-ui,"Segoe UI",Arial,sans-serif; background:transparent; font-size:16px}
+/* רקע קבוע ששייך למסך ולא לדף. שכבה נפרדת, כי background-attachment:fixed מקרטע באייפון */
+body::before{content:''; position:fixed; inset:0; z-index:-1; background:linear-gradient(180deg,var(--bg-top),var(--bg) 46%,var(--bg-bot))}
+button:focus-visible,a:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2.5px solid var(--brand); outline-offset:3px}
+.num,.val,.stat-v,.rg-sum{font-variant-numeric:tabular-nums lining-nums}
+
+.topbar{background:color-mix(in srgb,var(--bg-top) 88%,transparent); border-bottom:0; backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px)}
+.logo{font-weight:600; font-size:18px; letter-spacing:0; gap:10px}
+.logo .mk{background:none; border-radius:50%; width:28px; height:28px}
+.logo .mk svg{width:28px; height:28px}
+.logo b{color:inherit!important; font-weight:600}
+.iconbtn{border:0; background:var(--surface); width:44px; height:44px}
+.navtabs::after{display:none}
+.navtabs{padding-bottom:10px; gap:6px}
+.navtab{padding:9px 16px; border-radius:var(--r-pill); font-weight:500}
+.navtab.on{background:var(--brand); color:var(--brand-ink); font-weight:600}
+.navtab.on::after{display:none}
+
+.page-h{font-weight:600; letter-spacing:-.4px; font-size:clamp(27px,3.4vw,36px); color:var(--ink)!important; text-wrap:balance}
+.page-s{font-size:16px}
+.sec-h{font-weight:600; font-size:22px; letter-spacing:-.2px}
+.center{text-align:start} .center .page-s{margin-inline:0}
+.modal .center,.empty,.empty .center{text-align:center}
+.lav,.lav.round{background:none; margin-inline:0; padding:26px 0 0; border-radius:0; margin-bottom:18px}
+.lav>.center+.card{margin-inline:0!important; max-width:none!important; text-align:start!important}
+.lav .searchwrap{margin-inline:0}
+.eyebrow,.sgroup>.st{text-transform:none; letter-spacing:0; font-size:14px; font-weight:500; color:var(--ink-2)}
+
+.card{border:0; background:var(--surface); border-radius:var(--r-lg)}
+.card-h h4{font-weight:600; font-size:19px; letter-spacing:-.1px}
+.hico{background:none; width:22px; height:22px; border-radius:0; color:var(--brand)}
+.hico svg{width:21px; height:21px; stroke-width:1.8}
+.btn{font-weight:600; background:var(--brand); color:var(--brand-ink); height:50px}
+.btn.violet{color:var(--brand-ink)}
+.btn.ghost{border:0; background:var(--surface-3)} .btn.sm{height:44px}
+.btn:hover{transform:none; box-shadow:none; filter:brightness(1.08)}
+.chip{height:44px; border:0; background:var(--surface); font-weight:500}
+.chip.on{background:var(--brand); color:var(--brand-ink)}
+.segbar{justify-content:stretch; gap:4px; background:var(--surface-3); border-radius:var(--r-pill); padding:4px; margin:0 0 14px; flex-wrap:nowrap; max-width:520px}
+.seg{flex:1; height:44px; padding:0 8px; font-weight:500; white-space:nowrap}
+.seg.on{background:var(--surface); color:var(--ink); font-weight:600}
+.tag{font-size:12.5px; font-weight:500}
+.del{width:44px; height:44px}
+.stats{gap:0; background:none; border:0; border-radius:0; border-top:1px solid var(--line)}
+.stats .stat{background:none; padding:15px 0 13px; border-bottom:1px solid var(--line)}
+.stat .l,.stat .s{font-size:13.5px; font-weight:400; color:var(--ink-2)}
+.stat .stat-v{font-weight:600; font-size:23px; letter-spacing:-.4px}
+.drow .val{font-weight:600} .drow .lbl{font-size:15.5px}
+.info{width:20px; height:20px; font-size:12px}
+.info::before{content:''; position:absolute; inset:-12px}
+input,select,textarea{border-color:var(--line-2); font-size:16px}
+input[type=range]{background:var(--surface-3); height:8px}
+.insight{border:0; border-radius:var(--r-lg)} .insight::before{display:none}
+.insight .inum{background:none; width:auto; height:auto; font-size:18px; font-weight:600; color:var(--wood)}
+.insight .it{font-weight:600; font-size:19px} .insight .iworth{font-weight:600; color:var(--wood)}
+.insight .ibody{font-size:16px}
+.qopt:hover{background:var(--surface-2); border-color:var(--brand)}
+.disclaimer{border-top:0; color:var(--ink-2); font-size:13px}
+.hint,.card-h .hint{color:var(--ink-2)!important; font-size:14.5px!important}
+
+@media(max-width:860px){
+  .bottomnav{inset-inline:12px; bottom:calc(10px + env(safe-area-inset-bottom)); padding:5px; border:0; border-radius:26px;
+    background:var(--n-900); box-shadow:var(--sh-3); backdrop-filter:none}
+  .bnav{color:rgba(255,255,255,.8); font-size:12px; font-weight:500; padding:8px 2px 7px; border-radius:21px}
+  .bnav.on{color:#13251d; background:#eac893; font-weight:600}
+  .bnav.on::before{display:none}
+  .actionbar{background:none; border:0; box-shadow:none; padding:0 12px 10px; bottom:calc(76px + env(safe-area-inset-bottom)); pointer-events:none}
+  .actionbar .btn{pointer-events:auto; box-shadow:var(--sh-3)}
+  main{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+  #toast{bottom:calc(152px + env(safe-area-inset-bottom))}
+  .disclaimer{padding-bottom:calc(150px + env(safe-area-inset-bottom)); margin-top:0}
+}
+@media(max-width:640px){.topbar .inner{height:60px} .topbar .inner,main{padding-inline:18px} .iconbtn+.iconbtn{margin-inline-start:-4px}}
+@media(max-width:560px){.stats .stat{padding:14px 0 12px} .stats .stat:nth-child(odd){padding-inline-end:12px}}
+
+/* ═════════ הגזע ═════════ */
+:root{--pin:#13251d} [data-theme="dark"]{--pin:#f7ead2}
+.rg{position:relative; margin-inline:calc(50% - 50vw); padding:10px max(18px,calc(50vw - 570px)) 0; overflow:hidden}
+.rg-txt{position:relative; z-index:2}
+.rg-when{font-size:18px; color:var(--ink-2)}
+.rg-sum{font-size:clamp(45px,12.6vw,60px); font-weight:500; letter-spacing:-2px; line-height:1.08; direction:ltr; text-align:right}
+.rg-inc{font-size:16.5px; color:var(--ink-2); display:flex; align-items:center; gap:7px; min-height:26px}
+.rg-stage{position:relative; height:min(112vw,470px); margin-inline:-18px; margin-top:-18px; touch-action:pan-y; cursor:ew-resize; user-select:none; -webkit-user-select:none}
+.rg-stage canvas{position:absolute; inset:0; width:100%; height:100%; display:block}
+.rg-fig{position:absolute; left:0; top:0; z-index:1; overflow:visible; pointer-events:none; transform-origin:0 0; direction:ltr}
+#rgWalk{transition:opacity .18s var(--ease)} #rgWalk .lg{transform-box:view-box; transform-origin:0 -17px} #rgWalk .a{transform:rotate(var(--st,0deg))} #rgWalk .b{transform:rotate(calc(var(--st,0deg)*-1))}
+#rgBench .p{opacity:0; transition:opacity .35s var(--ease)} #rgBench.sit .p{opacity:1}
+.rg-tag{position:absolute; z-index:2; pointer-events:none; background:var(--surface); color:var(--ink); border-radius:10px; padding:6px 11px;
+  font-size:14px; line-height:1.3; font-weight:500; white-space:nowrap; transition:opacity .25s var(--ease)}
+.rg-pin{position:absolute; z-index:1; pointer-events:none; width:1.5px; background:var(--pin); transition:opacity .25s var(--ease)}
+.rg-pin::after{content:''; position:absolute; bottom:-4px; left:-3.5px; width:8px; height:8px; border-radius:50%; background:var(--pin)}
+.rg-ctl{position:relative; z-index:2; margin-top:2px}
+.rg-ctl input[type=range]{display:block; height:44px; background:none; direction:rtl; --p:100%}
+.rg-ctl input[type=range]::-webkit-slider-runnable-track{height:8px; border-radius:8px; background:linear-gradient(to left,var(--brand) var(--p),var(--line-2) var(--p))}
+.rg-ctl input[type=range]::-moz-range-track{height:8px; border-radius:8px; background:linear-gradient(to left,var(--brand) var(--p),var(--line-2) var(--p))}
+.rg-ctl input[type=range]::-webkit-slider-thumb{width:30px; height:30px; margin-top:-11px; background:var(--surface); border:7px solid var(--brand)}
+.rg-ctl input[type=range]::-moz-range-thumb{width:16px; height:16px; background:var(--surface); border:7px solid var(--brand)}
+.rg-ctl input[type=range]:focus-visible{outline:2.5px solid var(--brand); outline-offset:0; border-radius:14px}
+.rg-ends{display:flex; justify-content:space-between; font-size:14.5px; color:var(--ink-2); margin-top:-4px}
+.rg-key{display:grid; grid-template-columns:repeat(3,auto); justify-content:space-between; gap:4px 14px; margin:16px 0 0; font-size:14.5px; color:var(--ink-2)}
+.rg-key span{display:grid; grid-template-columns:14px auto; align-items:center; gap:1px 7px}
+.rg-key i{width:14px; height:14px; border-radius:50%; flex:0 0 auto}
+.rg-key b{grid-column:2; font-size:18px; font-weight:600; color:var(--ink); font-variant-numeric:tabular-nums}
+.act{background:var(--n-900); color:#fff; border-radius:var(--r-lg); padding:22px 20px; margin:26px 0 30px}
+.act h2{margin:0 0 4px; font-size:22px; font-weight:600; line-height:1.3}
+.act p{margin:0; color:rgba(255,255,255,.82); font-size:15px}
+.act ol{list-style:none; margin:16px 0 18px; padding:0}
+.act li{display:flex; justify-content:space-between; gap:14px; padding:12px 0; border-top:1px solid rgba(255,255,255,.17); font-size:16px; line-height:1.4}
+.act li b{font-weight:600; color:#eac893; white-space:nowrap; font-variant-numeric:tabular-nums}
+.act li .tag{display:none}
+.act .btn{background:#eac893; color:#13251d}
+@media(min-width:861px){
+  .rg{display:grid; grid-template-columns:minmax(330px,5fr) 7fr; column-gap:30px; grid-template-rows:1fr auto auto auto 1fr; min-height:590px; margin-bottom:26px}
+  .rg-txt{grid-column:1; grid-row:2} .rg-ctl{grid-column:1; grid-row:3; margin-top:26px} .rg-key{grid-column:1; grid-row:4; justify-content:start; column-gap:38px}
+  .rg-stage{grid-column:2; grid-row:1 / -1; height:590px; margin:0; border-radius:28px; overflow:hidden}
+  .rg-sum{font-size:68px}
+  .act{padding:28px 30px}
+}
+/* סבב 3 */
+.stats[style*="repeat(3"]{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.stats[style*="repeat(3"] .stat{padding:12px 0!important; border-bottom:0}
+.grid2>.card{margin:0}
+.grid2+.card{margin-top:16px}
+.stats[style*="repeat(3"]>.stat:last-child{grid-column:auto!important}
+#v-home svg text{direction:ltr}
+#toast{border:1px solid rgba(255,255,255,.22)}
+@media(max-width:640px){
+  .chips:has(>#rkSort){display:grid; grid-template-columns:1fr 1fr; width:100%; gap:8px}
+  .chips:has(>#rkSort)>*{width:100%!important; min-width:0!important; max-width:none!important; height:44px!important}
+  .grid2{gap:12px}
+}
+@media print{html,body::before{background:#fff!important} .stats .stat{border-color:#ddd}}
+@media(max-width:860px){.rg-ctl{margin-left:79px}}
+/* קובץ המסלקה */
+.mis-p{color:var(--ink-2); font-size:14.5px; line-height:1.55; margin:0 0 12px}
+.mis{border-top:1px solid var(--line-2); padding:18px 0 10px}
+.mis h4{margin:0 0 3px; font-size:17px; font-weight:600}
+.mis select{width:100%; margin-bottom:10px}
+.mis-r{display:flex; justify-content:space-between; gap:14px; padding:7px 0; font-size:15px; font-variant-numeric:tabular-nums}
+.mis-r>span:first-child{color:var(--ink-2)}
+.mis-r s,.mis-r i,.mis-r b{display:inline-block}
+.mis-r s,.mis-r i{color:var(--ink-3); font-style:normal; margin-inline-end:10px}
+.mis-r.same b{font-weight:400; color:var(--ink-3)}
+.note[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -503,7 +680,7 @@ details.adv[open] summary::before{transform:rotate(90deg)}
 <header class="topbar">
   <div class="inner">
     <div class="logo">
-      <span class="mk"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5.5-6 4 4L21 6"/><path d="M15.5 6H21v5.5"/></svg></span>
+      <span class="mk"><svg viewBox="0 0 28 28" fill="none"><rect width="28" height="28" rx="8" fill="#1f5c46"/><circle cx="17.5" cy="10" r="4.2" fill="#ffd98a"/><path d="M0 12C8 12.5 13 21 28 22.5V20a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8Z" fill="#e0ac4a"/><path d="M0 19.5C9 20 17 24 27.6 22.6A8 8 0 0 1 20 28H8a8 8 0 0 1-8-8Z" fill="#7fa05a"/></svg></span>
       <span>הפנסיה <b style="color:var(--brand)">שלי</b></span>
     </div>
     <div class="flex1"></div>
@@ -587,6 +764,22 @@ const DEF={
             nameMe:'עמית',nameP:'סיון',incomeGoal:15000,gender:'male'},
   theme:'light'
 };
+const LSPRE=LS+'_pre2026_12';
+(function(){try{
+  if(localStorage.getItem(LSPRE)!==null)return;
+  const raw=localStorage.getItem(LS); let o=null; try{o=JSON.parse(raw);}catch(e){}
+  localStorage.setItem(LSPRE,o&&Array.isArray(o.funds)&&o.funds.length?JSON.stringify({ts:Date.now(),raw}):'none');
+}catch(e){}})();
+function preData(k){try{const b=JSON.parse(localStorage.getItem(k||LSPRE)),o=JSON.parse(b.raw); return Array.isArray(o.funds)?{ts:b.ts,o}:null;}catch(e){return null;}}
+function restorePre(k){
+  const b=preData(k); if(!b)return;
+  const total=b.o.funds.reduce((a,f)=>a+(+f.bal||0),0),d=new Date(b.ts).toLocaleDateString('he-IL');
+  if(!confirm(`לחזור לנתונים שהיו במכשיר הזה ב-${d}, לפני העדכון? ${b.o.funds.length===1?'קופה אחת':b.o.funds.length+' שורות'}, ${fmt(total)}. כל שינוי שנעשה מאז יימחק${S.settings.syncCode?', גם במכשירים המסונכרנים':''}.`))return;
+  const keep={_ts:S._ts,_sc:S._sc},cd=S.settings.syncCode;
+  S=Object.assign(JSON.parse(JSON.stringify(DEF)),b.o,keep);
+  S.profile=S.profile||{}; S.monthly=S.monthly||{}; S.settings=Object.assign({},DEF.settings,S.settings||{},{syncCode:cd});
+  save(); applyTheme(); renderAll(); toast('הנתונים שלפני העדכון חזרו');
+}
 function load(){
   try{const r=JSON.parse(localStorage.getItem(LS));
       return r?Object.assign(JSON.parse(JSON.stringify(DEF)),r):JSON.parse(JSON.stringify(DEF));}
@@ -596,9 +789,13 @@ let S=load();
 S.profile=S.profile||{}; S.monthly=S.monthly||{}; S.settings=Object.assign({},DEF.settings,S.settings||{});
 let applyingRemote=false;
 function fundsSig(){return S.funds.map(f=>[f.own||'me',f.name,f.type,f.track,f.bal,f.dep,f.fee,f.feeDep,f.eq,f.opened,f.yrs].join('~')).join('|');}
+/* רק שינוי בתוכן נחשב עריכה. החלפת ערכת צבע במכשיר ישן לא תדרוס ענן חדש */
+const contentSig=()=>JSON.stringify(['funds','holdings','watch','journal','checks','recSt','profile','monthly','settings'].map(k=>S[k]));
+let _cs=contentSig();
 function save(){
   const sig=fundsSig();
-  if(sig!==S._fsig){S.lastEdit=Date.now(); S._fsig=sig;}
+  if(sig!==S._fsig){S.lastEdit=Date.now(); S._fsig=sig; captureSnapshot();}
+  const cs=contentSig(); if(cs!==_cs){_cs=cs; if(!applyingRemote)S._edit=Date.now();}
   try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}
   markSeen();
   if(!applyingRemote&&window.__cloudPush)window.__cloudPush();
@@ -649,12 +846,7 @@ const ICON={
 };
 const svgi=(k,w)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w||1.9}" stroke-linecap="round" stroke-linejoin="round">${ICON[k]||''}</svg>`;
 /* כוכב ה-AI — הסמל החזותי שמסמן "ניתוח אוטומטי" */
-const AISTAR=`<div class="aistar"><svg viewBox="0 0 48 48" fill="currentColor">
-  <path d="M20 6l2.6 7.4L30 16l-7.4 2.6L20 26l-2.6-7.4L10 16l7.4-2.6z"/>
-  <path d="M34 22l1.6 4.4L40 28l-4.4 1.6L34 34l-1.6-4.4L28 28l4.4-1.6z"/>
-  <path d="M31 8l1 2.8 2.8 1-2.8 1L31 15.6l-1-2.8-2.8-1 2.8-1z"/>
-</svg></div>`;
-
+const AISTAR='';
 function toast(msg,icon){
   const t=$('#toast'); if(!t)return;
   t.innerHTML=(icon===false?'':svgi(icon||'check',2.3))+`<span>${esc(msg)}</span>`;
@@ -808,7 +1000,8 @@ const TRACKDEF={
   'אחר'                       :{eq:50, sym:null,  note:'מסלול שאינו ברשימה — הזן % מניות ידנית'}
 };
 const TRACKS=Object.keys(TRACKDEF);
-const FTYPES=['קרן השתלמות','קרן פנסיה','גמל להשקעה','תיק פרטי'];
+const FTYPES=['קרן השתלמות','קרן פנסיה','קופת גמל','ביטוח מנהלים','גמל להשקעה','תיק פרטי'];
+const LOCKED=['קרן פנסיה','קופת גמל','ביטוח מנהלים'];
 const NUMK=['bal','dep','fee','feeDep','ret','eq'];
 const OWNERS=['me','p','j'];
 const IDXNAME={SPY:'S&P 500',URTH:'MSCI World',ACWI:'MSCI All Country World',AOR:'תמהיל 60/40',AOM:'תמהיל 40/60',AOK:'תמהיל 30/70',AGG:'אג״ח ארה״ב מצרפי'};
@@ -835,7 +1028,7 @@ function monthsSince(ym){
   return (n.getFullYear()-y)*12+(n.getMonth()+1-m);
 }
 function liquidity(f){
-  if(f.type==='קרן פנסיה')return {k:'locked'};
+  if(LOCKED.includes(f.type))return {k:'locked'};
   if(f.type==='גמל להשקעה'||f.type==='תיק פרטי')return {k:'now'};
   const ms=monthsSince(fundOpened(f));
   if(ms===null)return {k:'unknown'};
@@ -844,14 +1037,14 @@ function liquidity(f){
 }
 function fundOpened(f){
   if(f.opened)return f.opened;
-  const o=ownerOf(f),nm=(f.name||'').trim();
-  const sib=S.funds.find(x=>ownerOf(x)===o&&(x.name||'').trim()===nm&&x.opened);
+  const o=ownerOf(f),nm=(f.name||'').trim(); if(!nm)return '';
+  const sib=S.funds.find(x=>ownerOf(x)===o&&x.type===f.type&&(x.name||'').trim()===nm&&x.opened);
   return sib?sib.opened:'';
 }
 function fundYears(f){
   if(f.yrs>0)return f.yrs;
   const o=ownerOf(f),age=pAge(o),ret=pRetire(o);
-  if(f.type==='קרן פנסיה')return Math.max(1,ret-age);
+  if(LOCKED.includes(f.type))return Math.max(1,ret-age);
   if(f.type==='גמל להשקעה')return Math.max(1,60-age);
   if(f.type==='קרן השתלמות'){
     const ms=monthsSince(fundOpened(f));
@@ -862,23 +1055,26 @@ function fundYears(f){
 }
 function yearsSource(f){
   if(f.yrs>0)return 'הוגדר ידנית';
-  if(f.type==='קרן פנסיה')return `עד גיל פרישה ${pRetire(ownerOf(f))}`;
+  if(LOCKED.includes(f.type))return `עד גיל פרישה ${pRetire(ownerOf(f))}`;
   if(f.type==='גמל להשקעה')return 'עד גיל 60 — משיכה כקצבה פטורה';
   if(f.type==='קרן השתלמות')return monthsSince(fundOpened(f))===null?'הערכה — חסר תאריך פתיחה':'עד הבשלת 6 השנים';
   return 'לפי הטווח הכללי בהגדרות';
 }
+/* קופה = בעלים + גוף + סוג. בלי הסוג, השתלמות ופנסיה באותו גוף התאחדו
+   לקופה אחת, והפנסיה חושבה לפי האופק של ההשתלמות. */
 function fundGroups(owner){
   const g=[],idx={};
   S.funds.forEach((f,i)=>{
     if(owner&&ownerOf(f)!==owner)return;
-    const o=ownerOf(f);
-    const k=o+'|'+((f.name||'').trim()||'__ריק__'+i);
-    if(idx[k]===undefined){idx[k]=g.length;g.push({name:f.name||'',type:f.type,own:o,rows:[]});}
+    const o=ownerOf(f),nm=(f.name||'').trim();
+    const k=o+'|'+(nm||'__ריק__'+i)+'|'+f.type;
+    if(idx[k]===undefined){idx[k]=g.length;g.push({key:o+'|'+nm+'|'+f.type,name:f.name||'',type:f.type,own:o,rows:[]});}
     g[idx[k]].rows.push({f,i});
   });
   return g;
 }
-const BENCH={'קרן פנסיה':{acc:0.25,dep:1.5},'קרן השתלמות':{acc:0.5,dep:0},'גמל להשקעה':{acc:0.5,dep:0},'תיק פרטי':{acc:0.5,dep:0}};
+const BENCH={'קרן פנסיה':{acc:0.25,dep:1.5},'קרן השתלמות':{acc:0.5,dep:0},'גמל להשקעה':{acc:0.5,dep:0},'קופת גמל':{acc:0.5,dep:0},'תיק פרטי':{acc:0.5,dep:0},
+  'ביטוח מנהלים':{acc:99,dep:99}};   /* בלי המלצת מיקוח או מעבר: יש פוליסות עם מקדם קצבה מובטח */
 const CAPS2026={year:2026,hishtSalaryCeil:15712,hishtRateTotal:10,hishtSelfExempt:20566,hishtSelfDeduct:13203,gemelInvest:83641};
 function hishtCeiling(o){
   const st=pStatus(o||'me');
@@ -903,12 +1099,13 @@ function recEquity(age,hz,kind){
 function fundCost(f){return (f.bal||0)*(f.fee||0)/100+(f.dep||0)*12*(f.feeDep||0)/100;}
 function fundFlags(f){
   const out=[];
-  const yrs=fundYears(f);
+  const yrs=fundYears(f),bm=BENCH[f.type]||{acc:0.5};
   const isIndex=(f.track||'').includes('מדד');
-  if(f.fee>0&&((isIndex&&f.fee>0.7)||(!isIndex&&f.fee>1.0)))out.push(['bad','דמי ניהול גבוהים']);
-  else if(f.fee>0&&f.fee<=0.6)out.push(['ok','דמי ניהול טובים']);
-  if(f.feeDep>3)out.push(['bad','הפקדה גבוה']);
-  else if(f.feeDep>0&&f.feeDep<=1.5)out.push(['ok','הפקדה טוב']);
+  const high=f.type==='קרן פנסיה'?0.4:isIndex?0.7:1.0;
+  if(f.fee>high)out.push(['bad','דמי ניהול גבוהים']);
+  else if(f.fee>0&&f.fee<=bm.acc)out.push(['ok','דמי ניהול טובים']);
+  if(f.feeDep>3)out.push(['bad','דמי הפקדה גבוהים']);
+  else if(f.feeDep>0&&f.feeDep<=1.5)out.push(['ok','דמי הפקדה טובים']);
   const eq=fundEq(f), rec=recEquity(pAge(ownerOf(f)),yrs,riskKind(f.type));
   if(yrs>=8&&rec-eq>=15)out.push(['warn','שמרני מדי לאופק']);
   if(yrs>0&&yrs<=3&&eq-rec>=20)out.push(['warn','אגרסיבי לטווח קצר']);
@@ -919,51 +1116,35 @@ function compound(init,month,years,rate){
   for(let m=1;m<=Math.round(years*12);m++){bal=bal*(1+r)+month; if(m%12===0)pts.push(bal);}
   return {final:bal,contrib:init+month*Math.round(years*12),pts};
 }
+/* הנחת התשואה לתחזית: 4% בשנה לכסף בלי מניות, 7% לכסף שכולו מניות, פחות דמי ניהול.
+   פער של 3% הוא אותו פער שמשמש את חישוב "אחרי תיקון". תשואות עבר לא נכנסות לתחזית. */
+const EXP_BASE=4,EXP_EQ=3;
+function expRet(f){return EXP_BASE+EXP_EQ*clamp(fundEq(f),0,100)/100-(f.fee||0);}
 function weightedRet(){
-  const bal=S.funds.reduce((a,f)=>a+(f.bal||0),0);
-  return bal?S.funds.reduce((a,f)=>a+(f.bal||0)*(f.ret||0),0)/bal:0;
+  const w=S.funds.some(f=>f.bal>0)?f=>f.bal||0:f=>f.dep||0,t=S.funds.reduce((a,f)=>a+w(f),0);
+  return t?S.funds.reduce((a,f)=>a+w(f)*expRet(f),0)/t:EXP_BASE+EXP_EQ/2;
 }
-function netAssumption(){return weightedRet()>0?weightedRet():6;}
+function netAssumption(){return weightedRet();}
+/* מקור אחד לכל התחזיות. דמי ניהול מהפקדה נלקחים מכל שורה בנפרד. */
+const depNet=(f,cap)=>(f.dep||0)*(1-(cap===undefined?(f.feeDep||0):Math.min(f.feeDep||0,cap))/100);
+function groupParts(g){
+  const F=g.rows.map(r=>r.f),sum=fn=>F.reduce((a,f)=>a+fn(f),0),b0=sum(f=>f.bal||0),bm=BENCH[g.type]||{acc:0.5,dep:0};
+  const years=fundYears(F[0]),avg=fn=>b0?sum(f=>(f.bal||0)*fn(f))/b0:0;
+  const saved=avg(f=>Math.max(0,(f.fee||0)-bm.acc));
+  const boost=Math.max(0,(recEquity(pAge(g.own),years,riskKind(g.type))-avg(fundEq))/100*3);
+  return {years,b0,dep0:sum(f=>f.dep||0),d:sum(f=>depNet(f)),dT:sum(f=>depNet(f,bm.dep)),up:saved+boost};
+}
 function groupProjection(g){
-  const net=netAssumption();
-  const f0=g.rows[0].f,years=fundYears(f0);
-  const bal0=g.rows.reduce((a,r)=>a+(r.f.bal||0),0);
-  const dep0=g.rows.reduce((a,r)=>a+(r.f.dep||0),0);
-  const wfee=bal0?g.rows.reduce((a,r)=>a+(r.f.bal||0)*(r.f.fee||0),0)/bal0:0;
-  const gross=net+wfee;
-  const depNet=dep0*(1-((f0.feeDep||0)/100));
-  const val=compound(bal0,depNet,years,gross-wfee).final;
-  const tAcc=bal0?g.rows.reduce((a,r)=>{const b=BENCH[r.f.type]||{acc:0.5};return a+(r.f.bal||0)*Math.min(r.f.fee||0,b.acc);},0)/bal0:0;
-  const eqNow=bal0?g.rows.reduce((a,r)=>a+(r.f.bal||0)*fundEq(r.f),0)/bal0:0;
-  const eqBoost=Math.max(0,(recEquity(pAge(g.own||'me'),years,riskKind(g.type))-eqNow)/100*3);
-  const better=compound(bal0,depNet,years,gross-tAcc+eqBoost).final;
-  return {name:(g.name||'ללא שם'),tag:ownTag(g.own||'me'),type:g.type,own:g.own||'me',
-          years,bal0,dep0,val,better,src:yearsSource(f0)};
+  const net=netAssumption(),p=groupParts(g);
+  return {name:(g.name||'ללא שם'),tag:ownTag(g.own),type:g.type,own:g.own,years:p.years,bal0:p.b0,dep0:p.dep0,
+          val:compound(p.b0,p.d,p.years,net).final,better:compound(p.b0,p.dT,p.years,net+p.up).final,src:yearsSource(g.rows[0].f)};
 }
 function projectAll(){return fundGroups().map(groupProjection);}
 function projectSeries(rateAdj,useTarget){
-  const net=netAssumption();
-  const GR=fundGroups();
-  const maxY=Math.max(1,...GR.map(g=>Math.ceil(fundYears(g.rows[0].f))));
-  const out=[];
-  for(let y=0;y<=maxY;y++){
-    let v=0;
-    GR.forEach(g=>{
-      const f0=g.rows[0].f,yr=Math.min(y,fundYears(f0));
-      const b0=g.rows.reduce((a,r)=>a+(r.f.bal||0),0);
-      const d0=g.rows.reduce((a,r)=>a+(r.f.dep||0),0);
-      const wf=b0?g.rows.reduce((a,r)=>a+(r.f.bal||0)*(r.f.fee||0),0)/b0:0;
-      let fee=wf,boost=0;
-      if(useTarget){
-        fee=b0?g.rows.reduce((a,r)=>{const bm=BENCH[r.f.type]||{acc:0.5};return a+(r.f.bal||0)*Math.min(r.f.fee||0,bm.acc);},0)/b0:0;
-        const eqNow=b0?g.rows.reduce((a,r)=>a+(r.f.bal||0)*fundEq(r.f),0)/b0:0;
-        boost=Math.max(0,(recEquity(pAge(g.own||'me'),fundYears(f0),riskKind(g.type))-eqNow)/100*3);
-      }
-      const depNet=d0*(1-((f0.feeDep||0)/100));
-      v+=compound(b0,depNet,yr,(net+wf)-fee+boost+rateAdj).final;
-    });
-    out.push(v);
-  }
+  const net=netAssumption(),P=fundGroups().map(groupParts),out=[];
+  const maxY=Math.max(1,...P.map(p=>Math.ceil(p.years)));
+  for(let y=0;y<=maxY;y++)out.push(P.reduce((a,p)=>
+    a+compound(p.b0,useTarget?p.dT:p.d,Math.min(y,p.years),net+(useTarget?p.up:0)+rateAdj).final,0));
   return out;
 }
 function savingRows(){
@@ -999,34 +1180,53 @@ function fundIndices(){
 function ownerBal(o){return fundsOf(o).reduce((a,f)=>a+(f.bal||0),0);}
 function ownerDep(o){return fundsOf(o).reduce((a,f)=>a+(f.dep||0),0);}
 function curYM(){const n=new Date();return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0');}
+/* תצלום נשמר רק כשהיתרות השתנו, או כשהמשתמש אישר עדכון חודשי.
+   תצלום אוטומטי של יתרות ישנות נראה כמו חודש שלם בלי תשואה. */
 function captureSnapshot(force){
   if(!S.funds.length)return;
   const ym=curYM();
   S.snapshots=S.snapshots||[];
-  const last=S.snapshots[S.snapshots.length-1];
-  if(last&&last.ym===ym&&!force)return;
-  const g={};
-  fundGroups().forEach(gr=>{const b=gr.rows.reduce((a,r)=>a+(r.f.bal||0),0); g[(gr.own||'me')+'|'+(gr.name||'')]=b;});
-  const snap={ym,ts:Date.now(),me:ownerBal('me'),p:ownerBal('p'),j:ownerBal('j'),
+  const last=S.snapshots[S.snapshots.length-1],same=last&&last.ym===ym,g={};
+  fundGroups().forEach(gr=>{g[gr.key]=(g[gr.key]||0)+gr.rows.reduce((a,r)=>a+(r.f.bal||0),0);});
+  const snap={v:2,ym,ts:Date.now(),me:ownerBal('me'),p:ownerBal('p'),j:ownerBal('j'),
               depMe:ownerDep('me'),depP:ownerDep('p'),depJ:ownerDep('j'),g};
   snap.total=snap.me+snap.p+snap.j;
-  if(last&&last.ym===ym)S.snapshots[S.snapshots.length-1]=snap; else S.snapshots.push(snap);
+  if(force||(same&&last.upd))snap.upd=1;
+  if(!force&&last&&sameBal(last,snap)&&(!same||JSON.stringify(last.g)===JSON.stringify(g)))return;
+  if(same)S.snapshots[S.snapshots.length-1]=snap; else S.snapshots.push(snap);
   if(S.snapshots.length>72)S.snapshots=S.snapshots.slice(-72);
   try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}
 }
+const sameBal=(a,b)=>['me','p','j'].every(k=>Math.abs((a[k]||0)-(b[k]||0))<1);
+/* התצלומים שבאמת אומרים משהו: בלי כפילות אוטומטית של יתרות שלא עודכנו */
+function goodSnaps(){
+  const out=[];
+  (S.snapshots||[]).forEach(x=>{if(x.total>0&&(!out.length||x.upd||!sameBal(out[out.length-1],x)))out.push(x);});
+  return out;
+}
+const snapDep=x=>(x.depMe||0)+(x.depP||0)+(x.depJ||0);
+const ymDiff=(a,b)=>{const p=a.split('-'),q=b.split('-');return (q[0]-p[0])*12+(q[1]-p[1]);};
+/* מה קרה בין שני תצלומים: הפקדות לכל חודש שעבר, קופות שנוספו או ירדו מהמעקב, והיתר הוא תשואה */
+function snapFlow(a,b){
+  const months=ymDiff(a.ym,b.ym),dep=(snapDep(a)+snapDep(b))/2*months;
+  const two=x=>{const o={}; Object.entries(x.g||{}).forEach(([k,v])=>{const n=a.v===b.v?k:k.split('|').slice(0,2).join('|'); o[n]=(o[n]||0)+v;}); return o;};
+  const A=two(a),B=two(b); let added=0;
+  if(Object.keys(A).length&&Object.keys(B).length){
+    Object.keys(B).forEach(k=>{if(!(A[k]>0))added+=B[k]||0;});
+    Object.keys(A).forEach(k=>{if(!(B[k]>0))added-=A[k]||0;});
+  }
+  const gain=b.total-a.total-dep-added,base=a.total+Math.min(0,added)+dep/2;
+  return {months,dep,added,gain,base};
+}
 function realReturn(){
-  const snaps=(S.snapshots||[]).filter(x=>x.total>0);
-  if(snaps.length<2)return null;
-  const a=snaps[0],b=snaps[snaps.length-1];
-  const months=(new Date(b.ym+'-01')-new Date(a.ym+'-01'))/(30.44*864e5);
-  if(months<1)return null;
-  const C=(b.depMe+b.depP+b.depJ)*months;
-  const gain=b.total-a.total-C;
-  const denom=a.total+C*0.5;
-  if(denom<=0)return null;
-  const rPeriod=gain/denom;
-  return {annual:(Math.pow(1+rPeriod,12/months)-1)*100,cumulative:rPeriod*100,
-          months:Math.round(months),reliable:months>=11,gain,start:a,end:b,points:snaps};
+  const snaps=goodSnaps(); if(snaps.length<2)return null;
+  const a=snaps[0],b=snaps[snaps.length-1],months=ymDiff(a.ym,b.ym); if(months<1)return null;
+  let k=1,gain=0;
+  for(let i=1;i<snaps.length;i++){const f=snapFlow(snaps[i-1],snaps[i]); if(f.base<=0)return null; k*=Math.max(0,1+f.gain/f.base); gain+=f.gain;}
+  const cumulative=(k-1)*100,annual=(Math.pow(k,12/months)-1)*100,reliable=months>=12;
+  /* פחות משנה: מציגים את מה שהיה, בלי למתוח חודשים בודדים לשנה שלמה */
+  return {annual,cumulative,months,reliable,gain,start:a,end:b,points:snaps,
+          show:reliable?annual:cumulative,label:reliable?'ממוצע שנתי':months===1?'בחודש אחד':`ב-${months} חודשים, לא שנתי`};
 }
 function agoText(ts){
   if(!ts)return null;
@@ -1039,7 +1239,8 @@ function agoText(ts){
 }
 const ownerSeries=o=>(S.snapshots||[]).map(x=>x[o]).filter(v=>isFinite(v)&&v>0);
 const totalSeries=()=>(S.snapshots||[]).map(x=>x.total).filter(v=>isFinite(v)&&v>0);
-const groupSeries=(own,name)=>{const k=(own||'me')+'|'+(name||'');return (S.snapshots||[]).map(x=>x.g&&x.g[k]).filter(v=>isFinite(v)&&v>0);};
+const groupSeries=g=>{const old=g.own+'|'+(g.name||''),solo=fundGroups(g.own).filter(x=>(x.name||'').trim()===(g.name||'').trim()).length===1;
+  return goodSnaps().map(x=>x.g&&(x.v===2?x.g[g.key]:solo?x.g[old]:undefined)).filter(v=>isFinite(v)&&v>0);};
 
 function dataQuality(){
   if(!S.funds.length)return {pct:0,miss:['לא הוזנו קופות']};
@@ -1081,7 +1282,7 @@ const RISK_DESC=[null,
    d:'לצד פוטנציאל צמיחה גבוה לטווח ארוך, קיימת חשיפה גבוהה לירידות חדות ולתקופות ממושכות של תשואה שלילית.',
    f:'מתאים לרוב לאופק ארוך מאוד וליכולת לשאת תנודות חדות בשווי החיסכון.',eq:'74%+ מניות'}
 ];
-const riskKind=type=>type==='קרן פנסיה'?'pension':'invest';
+const riskKind=type=>LOCKED.includes(type)?'pension':'invest';
 
 const QUESTIONS=[
   {id:'employment',q:'מה המצב התעסוקתי שלך כיום?',
@@ -1437,7 +1638,7 @@ function insights(){
 
   const unlinked=fundGroups().filter(g=>!g.rows.some(r=>r.f.mkt&&r.f.mkt.id));
   if(MKT&&unlinked.length)add({sev:'info',worth:0,cat:'נתונים',
-    title:`שייך ${unlinked.length} קופות למסלול בשוק`,
+    key:'link',title:unlinked.length===1?'שייך קופה אחת למסלול בשוק':`שייך ${unlinked.length} קופות למסלול בשוק`,
     why:'ברגע שקופה משויכת למסלול האמיתי שלה בגמל-נט/פנסיה-נט, הכלי יודע להשוות אותה לכל המסלולים המקבילים בישראל — דירוג, תשואות, דמי ניהול וחשיפה בפועל. בלי השיוך אין השוואה לשוק.',
     action:'פתח כל קופה ולחץ "שייך למסלול בשוק".',
     how:'החיפוש הוא לפי שם הקופה או מספר הקופה. המספר מופיע בדוח השנתי.',
@@ -1459,7 +1660,7 @@ function insights(){
     if(row.fee!=null&&f.fee>0&&Math.abs(row.fee-f.fee)>=0.15){
       const higher=f.fee>row.fee;
       add({own:ownerOf(f),sev:'info',worth:0,cat:'אימות',
-        title:`דמי הניהול שהזנת ב${esc(f.name||'קופה')} שונים מהממוצע בקופה`,
+        key:'feechk|'+(f.name||'')+'|'+f.type+'|'+row.id,title:`דמי הניהול שהזנת ב${esc(f.name||'קופה')} שונים מהממוצע בקופה`,
         why:`הזנת ${f.fee.toFixed(2)}% מצבירה, ואילו הממוצע בפועל במסלול "${esc(row.name)}" לפי דיווח הרשות ל-${periodLabel(MKT.period)} הוא ${row.fee.toFixed(2)}%. ${higher?'ייתכן שאתה משלם מעל הממוצע — כלומר יש מרווח למיקוח.':'ייתכן שהנתון שהזנת ישן, או שקיבלת הנחה אישית שאינה משתקפת בממוצע.'}`,
         action:'בדוק את הדוח הרבעוני האחרון ועדכן את השדה, או בקש הבהרה מהגוף המנהל.',
         how:'הממוצע שמדווח לרשות הוא ממוצע כל העמיתים במסלול — ההנחה האישית שלך יכולה להיות שונה לשני הכיוונים.'});
@@ -1468,7 +1669,7 @@ function insights(){
     const eqDecl=fundEq(f);
     if(row.eq!=null&&Math.abs(row.eq-eqDecl)>=12){
       add({own:ownerOf(f),sev:'med',worth:0,cat:'אימות',
-        title:`החשיפה המנייתית בפועל ב${esc(f.name||'קופה')} שונה ממה שהנחת`,
+        key:'eqchk|'+(f.name||'')+'|'+f.type+'|'+row.id,title:`החשיפה המנייתית בפועל ב${esc(f.name||'קופה')} שונה ממה שהנחת`,
         why:`הכלי הניח ${Math.round(eqDecl)}% מניות לפי שם המסלול, אבל לפי נתוני הרשות ל-${periodLabel(MKT.period)} החשיפה בפועל במסלול "${esc(row.name)}" היא ${row.eq}%. שמות מסלולים הם שיווקיים — התמהיל בפועל הוא מה שקובע את הסיכון והתשואה.`,
         action:`עדכן את שדה "% מניות" בקופה ל-${Math.round(row.eq)}% כדי שהתחזית והתובנות יהיו מדויקות.`,
         how:'אפשר ללחוץ על הכפתור בכרטיס הקופה שמושך את החשיפה בפועל ישירות מנתוני הרשות.'});
@@ -1478,8 +1679,8 @@ function insights(){
   /* ── ג. מיקוח דמי ניהול ────────────────────────────────────────── */
   const byFund={};
   savingRows().forEach(r=>{
-    const k=ownerOf(r.f)+'|'+(r.f.name||'קופה').trim();
-    if(!byFund[k])byFund[k]={name:(r.f.name||'קופה').trim(),own:ownerOf(r.f),years:r.years,cum:0,ann:0,rows:[]};
+    const k=ownerOf(r.f)+'|'+(r.f.name||'').trim()+'|'+r.f.type;
+    if(!byFund[k])byFund[k]={gk:k,name:(r.f.name||'קופה').trim(),own:ownerOf(r.f),years:r.years,cum:0,ann:0,rows:[]};
     byFund[k].cum+=r.cumSave; byFund[k].ann+=r.annSave; byFund[k].rows.push(r);
   });
   Object.values(byFund).forEach(g=>{
@@ -1490,7 +1691,7 @@ function insights(){
     const dNow=Math.max(...g.rows.map(r=>r.f.feeDep||0)),dTgt=Math.min(...g.rows.map(r=>r.tDep));
     const isDep=dNow>dTgt+0.1;
     const isPen=g.rows.some(r=>r.f.type==='קרן פנסיה');
-    add({own:g.own,sev:g.cum>50000?'high':'med',worth:g.cum,cat:'דמי ניהול',
+    add({own:g.own,sev:g.cum>50000?'high':'med',worth:g.cum,cat:'דמי ניהול',key:'fee|'+g.gk,
       title:`מקח את דמי הניהול ב${esc(g.name)}`,tag:ownTag(g.own),
       why:`אתה משלם ${wAcc.toFixed(2)}% מצבירה${isDep?` ו-${dNow.toFixed(2)}% מהפקדה`:''}, מול ${tAcc.toFixed(2)}%${isDep?` ו-${dTgt.toFixed(2)}%`:''} שגופים מסכימים להם בפועל מול לקוח שמבקש. הקופה רצה עוד ${g.years} שנה — ולכן ההפרש מצטבר ל-<b>${fmt(g.cum)}</b>, ${fmt(g.ann)} כבר בשנה הראשונה.${g.rows.length>1?` (מאחד את ${g.rows.length} המסלולים בקופה.)`:''}`,
       action:`התקשר לשירות הלקוחות ובקש הפחתה ל-${tAcc.toFixed(2)}% מצבירה${isDep?` ו-${dTgt.toFixed(2)}% מהפקדה`:''}.`,
@@ -1510,7 +1711,7 @@ function insights(){
     if(gap>=15&&yrs>=8){
       const boost=gap/100*3;
       const worth=compound(gb,0,yrs,net+boost).final-compound(gb,0,yrs,net).final;
-      add({own:g.own,sev:'med',worth,cat:'מסלול',
+      add({own:g.own,sev:'med',worth,cat:'מסלול',gk:g.key,key:'eqlow|'+g.key,
         title:`שקול מסלול מנייתי יותר ב${esc(g.name||'קופה')}`,tag:ownTag(g.own),
         why:`הקופה הזו נמשכת רק בעוד ${yrs} שנה, אבל מוחזקת ב-${Math.round(eq)}% מניות בלבד — לעומת ${rec}% שמתאימים ${src}. בטווח כזה יש מספיק זמן להתאושש מירידות, והמחיר של שמרנות עודפת הוא תשואה שלא נצברה. הפער שווה בערך <b>${fmt(worth)}</b> עד המשיכה — <span style="color:var(--ink-3)">בהנחה שפער של 100 נקודות חשיפה מנייתית שווה כ-3% תשואה שנתית, שזו הערכה מקובלת לפרמיית הסיכון המנייתית אך לא מספר מובטח.</span>`,
         action:'בדוק מעבר למסלול עם חשיפה מנייתית גבוהה יותר בתוך אותו גוף.',
@@ -1518,7 +1719,7 @@ function insights(){
         caveat:'זו לא המלצת השקעה. חשיפה מנייתית גבוהה יותר = תנודתיות גבוהה יותר. עשה זאת רק אם אתה יודע שלא תיבהל ותמכור בירידה — בדיוק שם נגרם הנזק האמיתי.'});
     }
     if(gap<=-20&&yrs<=3&&yrs>0){
-      add({own:g.own,sev:'med',worth:0,cat:'מסלול',
+      add({own:g.own,sev:'med',worth:0,cat:'מסלול',key:'eqhigh|'+g.key,
         title:`${esc(g.name||'קופה')} — חשיפה מנייתית גבוהה לטווח קצר`,tag:ownTag(g.own),
         why:`הקופה מיועדת למשיכה בעוד ${yrs} שנה בלבד, ומוחזקת ב-${Math.round(eq)}% מניות. ירידה חדה סמוך למועד המשיכה לא תספיק להתאושש, ותפגע בדיוק בכסף שאתה מתכוון להשתמש בו.`,
         action:'החלט קודם כל — האם אתה באמת מתכוון למשוך את הכסף במועד הזה?',
@@ -1544,9 +1745,9 @@ function insights(){
       const capped=Math.min(gapPct,2.5);             /* לא מניחים פער דמיוני */
       const yrs=fundYears(f);
       const worth=compound(bal,0,yrs,net+capped).final-compound(bal,0,yrs,net).final;
-      add({own:ownerOf(f),sev:pos>0.75?'high':'med',worth,cat:'דירוג',
+      add({own:ownerOf(f),sev:pos>0.75?'high':'med',worth,cat:'דירוג',gk:g.key,key:'rank|'+g.key+'|'+row.src+row.id,
         title:`${esc(f.name||'קופה')} מדורג ${row.rank} מתוך ${row.peerN} במסלולים המקבילים`,tag:ownTag(ownerOf(f)),
-        why:`המסלול "${esc(row.name)}" מדורג <b>#${row.rank} מתוך ${row.peerN}</b> בקבוצת ההשוואה שלו (${esc(row.cat)}, רמת סיכון ${RISK_NAMES[row.risk]||'—'}) — כלומר ברבע${pos>0.75?' התחתון':' התחתון-אמצעי'}. התשואה השנתית הממוצעת ל-${key==='a5'?'5':'3'} שנים שלו היא ${myA.toFixed(2)}%, מול ${topMed.toFixed(2)}% בחציון הרבע העליון. פער של ${gapPct.toFixed(2)}% בשנה, על ${fmt(bal)} ולאורך ${yrs} שנה, שווה בערך <b>${fmt(worth)}</b>.`,
+        why:`המסלול "${esc(row.name)}" מדורג <b>#${row.rank} מתוך ${row.peerN}</b> בקבוצת ההשוואה שלו (${esc(row.cat)}, רמת סיכון ${RISK_NAMES[row.risk]||'—'}) — כלומר ${pos>0.75?'ברבע התחתון':'בחצי התחתון'}. התשואה השנתית הממוצעת ל-${key==='a5'?'5':'3'} שנים שלו היא ${myA.toFixed(2)}%, מול ${topMed.toFixed(2)}% בחציון הרבע העליון. פער של ${gapPct.toFixed(2)}% בשנה, על ${fmt(bal)} ולאורך ${yrs} שנה, שווה בערך <b>${fmt(worth)}</b>.`,
         action:'פתח את לשונית "דירוג המסלולים", סנן לאותה קטגוריה ורמת סיכון, ובדוק את המסלולים המובילים.',
         how:'מעבר בין מסלולים באותו גוף, ואפילו בין גופים, אינו אירוע מס בקופות הפנסיוניות. הכסף עובר כמו שהוא.',
         caveat:'תשואות עבר אינן מבטיחות תשואות עתיד, ופער של שנה-שנתיים יכול להיות מקריות. הסתכל על 5 שנים, על יחס שארפ, ועל האם הפיגור עקבי — לא על חודש בודד.',
@@ -1559,45 +1760,58 @@ function insights(){
     const OT=ownTag(o);
     const hisht=fundsOf(o).filter(f=>f.type==='קרן השתלמות');
     if(!hisht.length)return;
+    const emp=o==='me'&&S.profile&&S.profile.a&&S.profile.a.employment; if(emp==='לא עובד'||emp==='גמלאי')return;
+    const capNote=new Date().getFullYear()>CAPS2026.year?`התקרה היא של ${CAPS2026.year}. צריך לבדוק את התקרה המעודכנת לשנה הנוכחית.`:null;
     const used=hisht.reduce((a,f)=>a+(f.dep||0)*12,0);
     const {cap,label}=hishtCeiling(o);
     const gap=cap-used;
     if(used>0&&gap>1000){
       const yrs=Math.max(...hisht.map(fundYears),1);
       const worth=(compound(0,gap/12,yrs,net).final-gap*yrs)*0.25;
-      add({own:o,sev:'high',worth,cat:'מס',title:'לא מנוצלת תקרת ההשתלמות',tag:OT,
+      add({own:o,sev:'med',worth,cat:'מס',key:'capgap'+CAPS2026.year,title:'לא מנוצלת תקרת ההשתלמות',tag:OT,
         why:`מפקיד ${fmt(used)} מתוך ${fmt(cap)} מותרים (${label}) — נשאר מקום של <b>${fmt(gap)}</b> בשנה. הרווחים על הכסף הזה פטורים ממס רווח הון (25%), וזו ההטבה הנדיבה ביותר בחיסכון הישראלי. הטבה שלא נוצלה השנה אבודה — אי אפשר להשלים אותה רטרואקטיבית.`,
         action:'בדוק מול המעסיק אם אפשר להגדיל את ההפרשה לקרן ההשתלמות עד התקרה.',
         how:`אצל שכיר ההפקדה נגזרת מהשכר (7.5% מעסיק + 2.5% עובד) עד תקרת שכר של ${fmt(CAPS2026.hishtSalaryCeil)} לחודש. אם שכרך נמוך מהתקרה — אין מה לעשות. אם הוא גבוה והמעסיק מפריש על בסיס נמוך יותר — זו שיחה שכדאי לנהל.`,
-        caveat:'שווי ההטבה תלוי בשנים שהכסף יישאר בקרן ובתשואה בפועל.'});
+        caveat:(capNote?capNote+' ':'')+'שווי ההטבה תלוי בשנים שהכסף יישאר בקרן ובתשואה בפועל.'});
     }
-    if(gap<-1000)add({own:o,sev:'high',worth:0,cat:'מס',title:'הפקדה מעל תקרת ההשתלמות',tag:OT,
+    if(gap<-1000)add({own:o,sev:'high',worth:0,cat:'מס',key:'capover'+CAPS2026.year,title:'הפקדה מעל תקרת ההשתלמות',tag:OT,
       why:`הפקדה של <b>${fmt(-gap)}</b> מעל התקרה. הרווחים על החלק העודף חייבים במס רווח הון ואינם פטורים — רוב האנשים לא מודעים לזה ומחזיקים כסף באפיק נחות בלי לדעת.`,
       action:'בדוק מול המעסיק את בסיס ההפרשה, ושקול להפנות את העודף לאפיק אחר.',
-      how:`גמל להשקעה נותן פטור מלא ממס אם מושכים כקצבה אחרי גיל 60, ותקרה גבוהה בהרבה (${fmt(CAPS2026.gemelInvest)} לשנה).`});
+      how:`גמל להשקעה נותן פטור מלא ממס אם מושכים כקצבה אחרי גיל 60, ותקרה גבוהה בהרבה (${fmt(CAPS2026.gemelInvest)} לשנה).`,caveat:capNote});
   });
 
   /* ── ז. שיעור ההפקדה לפנסיה ────────────────────────────────────── */
   const a=(S.profile&&S.profile.a)||{};
   if(a.depRate==='6'){
-    const pen=S.funds.filter(f=>f.type==='קרן פנסיה');
-    const bal=pen.reduce((x,f)=>x+(f.bal||0),0);
+    const pen=fundsOf('me').filter(f=>f.type==='קרן פנסיה');
     const dep=pen.reduce((x,f)=>x+(f.dep||0),0);
     if(dep>0){
       const yrs=Math.max(1,pRetire('me')-pAge('me'));
-      const extra=dep/6;                             /* 1% נוסף על בסיס 6% */
+      const extra=dep/18.5;                          /* ההפקדה כוללת 6% עובד, 6.5% מעסיק ו-6% פיצויים */
       const worth=compound(0,extra,yrs,net).final;
-      add({sev:'med',worth,cat:'הפקדות',title:'העלאת הפקדת העובד מ-6% ל-7%',
-        why:`ציינת בשאלון שאתה מפקיד 6% ומעוניין להעלות. כ-${fmt(extra)} נוספים בחודש, לאורך ${yrs} שנה עד הפרישה, מצטברים לכ-<b>${fmt(worth)}</b>. בנוסף, ההפקדה מזכה בהטבת מס שוטפת.`,
+      add({own:'me',sev:'med',worth,cat:'הפקדות',key:'dep7',title:'העלאת הפקדת העובד מ-6% ל-7%',
+        why:`ציינת בשאלון שאתה מפקיד 6% ומעוניין להעלות. כ-${fmt(extra)} נוספים בחודש, לאורך ${yrs} שנה עד הפרישה, מצטברים לכ-<b>${fmt(worth)}</b>. החישוב מניח שההפקדה שהזנת כוללת עובד, מעסיק ופיצויים (18.5% מהשכר). בנוסף, ההפקדה מזכה בהטבת מס שוטפת.`,
         action:'פנה למחלקת השכר או למשאבי אנוש ובקש לעדכן את שיעור הפקדת העובד ל-7%.',
         how:'זו בקשה טכנית שמבוצעת בתלוש. שים לב שההפקדה מקטינה את השכר נטו בחודש השוטף — הרווח הוא ארוך טווח.'});
     }
   }
 
   /* מזהה יציב לכל תובנה, כדי לזכור מה בוצע ומה נדחה */
-  R.forEach(r=>{r.id=((r.own||'')+'_'+(r.cat||'')+'_'+(r.title||'')).replace(/[^֐-׿a-zA-Z0-9_]/g,'').slice(0,50);});
+  const clean=t=>t.replace(/[^֐-׿a-zA-Z0-9_]/g,'');
+  R.forEach(r=>{
+    const old=clean((r.own||'')+'_'+(r.cat||'')+'_'+(r.title||'')).slice(0,50);
+    r.id=r.key?clean((r.own||'')+'_'+r.key.replace(/\|/g,'_')):old;
+    const st=S.recSt||{}; if(old!==r.id&&st[old]){if(!st[r.id])st[r.id]=st[old]; delete st[old];}          /* סימונים שנשמרו במזהה הישן */
+  });
   const sevN={high:2,med:1,info:0};
   return R.sort((x,y)=>(y.worth-x.worth)||(sevN[y.sev]-sevN[x.sev]));
+}
+/* סכום בלי ספירה כפולה: מעבר למסלול מנייתי יותר ומעבר למסלול מדורג יותר
+   הם שתי דרכים לאותו כסף, ולכן מכל קופה נספרת רק הגדולה מביניהן. */
+function insightsTotal(L){
+  const alt={}; let t=0;
+  L.forEach(r=>{const w=r.worth||0; if(r.gk&&(r.cat==='מסלול'||r.cat==='דירוג')){const o=alt[r.gk]=alt[r.gk]||{}; o[r.cat]=(o[r.cat]||0)+w;} else t+=w;});
+  return t+Object.values(alt).reduce((a,o)=>a+Math.max(o['מסלול']||0,o['דירוג']||0),0);
 }
 function openInsights(){
   const st=S.recSt||{},now=Date.now();
@@ -1608,7 +1822,7 @@ function openInsights(){
    11. גרפים משותפים
    ════════════════════════════════════════════════════════════════════ */
 function trendChart(){
-  const snaps=(S.snapshots||[]).filter(x=>x.total>0);
+  const snaps=goodSnaps();
   if(snaps.length<2)return null;
   const M=innerWidth<=640;
   const W=M?380:760,H=M?160:180,PL=M?58:70,PR=M?22:34,PT=14,PB=26;
@@ -1761,9 +1975,9 @@ let HOME_SEG='saving';
 function famStat(os){
   const F=fundsOfAny(...os);
   const b=F.reduce((a,f)=>a+(f.bal||0),0);
-  const pen=F.filter(f=>f.type==='קרן פנסיה').reduce((a,f)=>a+(f.bal||0),0);
+  const pen=F.filter(f=>LOCKED.includes(f.type)).reduce((a,f)=>a+(f.bal||0),0);
   const L={now:0,soon:0,unknown:0};
-  F.filter(f=>f.type!=='קרן פנסיה').forEach(f=>{const k=liquidity(f).k; if(k!=='locked')L[k]+=(f.bal||0);});
+  F.filter(f=>!LOCKED.includes(f.type)).forEach(f=>{const k=liquidity(f).k; if(k!=='locked')L[k]+=(f.bal||0);});
   const wfee=b?F.reduce((a,f)=>a+(f.bal||0)*(f.fee||0),0)/b:0;
   const dep=F.reduce((a,f)=>a+(f.dep||0),0);
   const eq=b?F.reduce((a,f)=>a+(f.bal||0)*fundEq(f),0)/b:0;
@@ -1772,17 +1986,17 @@ function famStat(os){
   return {b,pen,liq:b-pen,L,wfee,dep,eq,cost,fut,n:os.reduce((a,o)=>a+fundGroups(o).length,0)};
 }
 /* קרן צפויה בגיל הפרישה — כל הכסף נשאר מושקע עד אז */
+/* הכול לתאריך אחד: הפרישה של בעל החשבון. הפקדות של כל אחד נעצרות בגיל הפרישה שלו. */
+const yearsToRet=(o,shift)=>Math.max(1,pRetire(o)+(shift||0)-pAge(o));
+function potAt(y,net,shift){
+  return S.funds.reduce((a,f)=>{
+    const t=Math.min(y,yearsToRet(ownerOf(f),shift)),v=compound(f.bal||0,depNet(f),t,net).final;
+    return a+(y>t?compound(v,0,y-t,net).final:v);},0);
+}
+const depAt=y=>S.funds.reduce((a,f)=>a+(f.dep||0)*12*Math.min(y,yearsToRet(ownerOf(f))),0);
 function retirePot(){
-  const age=+S.settings.age||35,ret=+S.settings.retire||67;
-  const net=netAssumption();
-  const years=Math.max(1,ret-age);
-  let pot=0,contrib=0;
-  S.funds.forEach(f=>{
-    const b=f.bal||0,d=f.dep||0;
-    pot+=compound(b,d*(1-((f.feeDep||0)/100)),years,net).final;
-    contrib+=b+d*12*years;
-  });
-  return {pot,contrib,years,net,ret,age};
+  const net=netAssumption(),years=yearsToRet('me');
+  return {pot:potAt(years,net),contrib:S.funds.reduce((a,f)=>a+(f.bal||0),0)+depAt(years),years,net,ret:pRetire('me'),age:pAge('me')};
 }
 const potToIncome=pot=>pot*0.04/12;
 function pmtFor(fv,years,ratePct){
@@ -1791,6 +2005,252 @@ function pmtFor(fv,years,ratePct){
   return fv*r/(Math.pow(1+r,n)-1);
 }
 
+/* ════════════════════════════════════════════════════════════════════
+   הדרך לספסל: החיסכון כגבעה שמטפסים עליה, ובפסגה ספסל מול הים.
+   הגבעה היא גרף. גובה הרכס בכל גיל = הסכום באותו גיל (מאפס, קנה מידה ישר).
+   שלוש שכבות: מה שכבר נצבר, ההפקדות, הרווחים. הנתונים מ-potAt ו-depAt בלבד.
+   הזמן זורם מימין (היום) לשמאל (פרישה).
+   ════════════════════════════════════════════════════════════════════ */
+function ringData(){
+  const R=retirePot(),v=[],dep=[];
+  for(let y=0;y<=R.years;y++){v.push(potAt(y,R.net));dep.push(depAt(y));}
+  let cross=null;
+  for(let y=1;y<=R.years&&cross===null;y++){const d=dep[y]-dep[y-1]; if(d>0&&v[y]-v[y-1]-d>d)cross=y;}
+  return {...R,v,dep,cross};
+}
+const RG={y:null,grown:false,cv:null,gl:null,D:null,raf:0,g:1};
+const at=(a,t)=>{const i=Math.min(a.length-1,Math.floor(t)),j=Math.min(a.length-1,i+1);return a[i]+(a[j]-a[i])*(t-i);};
+/* 256 נקודות לאורך הדרך: גובה הרכס וגובה קו ההפקדות, 16 ביט לכל אחד */
+function ringTable(D){
+  const N=256,px=new Uint8Array(N*4),mx=Math.max(...D.v,1);
+  for(let i=0;i<N;i++){
+    const t=i/(N-1)*D.years,a=at(D.v,t)/mx,b=Math.min(a,(D.v[0]+at(D.dep,t))/mx);
+    [a,b].forEach((q,k)=>{const n=Math.round(clamp(q,0,1)*65535); px[i*4+k*2]=n>>8; px[i*4+k*2+1]=n&255;});
+  }
+  return {px,N,mx,base:Math.min(1,D.v[0]/mx)};
+}
+const RG_FS=`precision highp float;
+uniform vec2 uS; uniform float uPx,uX0,uX1,uHm,uV0,uG,uDark,uFade; uniform sampler2D uT;
+float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*n(p);p=mat2(1.6,1.2,-1.2,1.6)*p+7.1;a*=.5;}return s;}
+vec2 tb(float i){vec4 q=floor(texture2D(uT,vec2((i+.5)/256.,.5))*255.+.5);return (q.xz*256.+q.yw)/65535.;}
+vec2 cu1(float x){float t=clamp((uX0-x)/(uX0-uX1),0.,1.)*255.,i=floor(t);return mix(tb(i),tb(min(i+1.,255.)),t-i)*uHm;}
+vec2 cur(float x){return (cu1(x-7.)+cu1(x-3.5)+cu1(x)*2.+cu1(x+3.5)+cu1(x+7.))/6.;}
+void main(){
+  vec2 p=vec2(gl_FragCoord.x,uS.y*uPx-gl_FragCoord.y)/uPx; float W=uS.x,H=uS.y,hy=H*.42;
+  vec2 q=p/H; float day=smoothstep(0.,1.,uG);
+  /* שמיים: בוקר בתחילת הדרך, שעת זהב בסופה */
+  float k=clamp(p.y/hy,0.,1.);
+  vec3 top=mix(mix(vec3(.70,.84,.87),vec3(.62,.76,.78),day),mix(vec3(.09,.18,.20),vec3(.12,.17,.22),day),uDark);
+  vec3 bot=mix(mix(vec3(.93,.95,.90),vec3(1.,.83,.58),day),mix(vec3(.25,.38,.40),vec3(.80,.45,.27),day),uDark);
+  vec3 sky=mix(top,bot,pow(k,1.5));
+  vec2 sun=vec2(W*.60,mix(H*.17,hy-H*.052,day)); float ds=length(p-sun)/H;
+  vec3 sc=mix(vec3(1.,.97,.86),vec3(1.,.90,.66),day);
+  sky+=sc*(exp(-ds*5.5)*mix(.13,.34,day)+exp(-ds*17.)*.06)*mix(1.,.62,uDark);
+  vec2 cq=vec2(q.x*1.7,q.y*6.2); float cl=smoothstep(.50,.80,fbm(cq+3.)+.10*fbm(cq*3.));
+  float cl2=smoothstep(.50,.80,fbm(cq+3.+vec2(.05,.10))+.10*fbm(cq*3.));
+  vec3 cc=mix(mix(vec3(1.),vec3(1.,.90,.76),day),mix(vec3(.33,.46,.48),vec3(.88,.56,.42),day),uDark);
+  sky=mix(sky,cc-(cl2-cl)*.16,cl*.62);
+  sky=min(sky,vec3(1.,.95,.80)+.2*(1.-day)); sky=mix(sky,mix(vec3(1.,1.,.96),vec3(1.,.995,.87),day),(1.-smoothstep(.0350,.0375,ds)));
+  /* ים */
+  float dep=max(p.y-hy,0.)/H; float wv=n(vec2(q.x*26./(.25+dep*5.),pow(dep,.55)*95.))*.6+n(vec2(q.x*70./(.25+dep*5.),pow(dep,.55)*190.))*.4;
+  vec3 sea=mix(mix(vec3(.55,.74,.75),vec3(.60,.68,.62),day),mix(vec3(.17,.30,.32),vec3(.36,.30,.28),day),uDark);
+  vec3 seaD=mix(mix(vec3(.22,.48,.52),vec3(.20,.42,.46),day),mix(vec3(.05,.15,.17),vec3(.06,.13,.16),day),uDark);
+  sea=mix(sea,seaD,smoothstep(0.,.36,dep)); sea*=.93+.15*wv;
+  float gl=exp(-pow((p.x-sun.x)/(H*(.030+dep*.34)),2.))*smoothstep(.50,.74,wv+.16*exp(-dep*9.));
+  sea=mix(sea,sc,gl*mix(.50,.88,day));
+  /* כף רחוק באופק */
+  float cape=hy-H*(.050*smoothstep(W*.70,W*1.04,p.x)+.010*fbm(vec2(q.x*15.,1.))*smoothstep(W*.68,W*.76,p.x));
+  vec3 c=mix(sky,sea,smoothstep(hy-.6,hy+.6,p.y));
+  vec3 capeC=mix(bot,mix(vec3(.38,.55,.55),vec3(.14,.25,.27),uDark),.62);
+  c=mix(c,capeC,smoothstep(cape-.6,cape+.6,p.y)*(1.-smoothstep(hy-.4,hy+.6,p.y))*step(W*.68,p.x));
+  c=mix(c,bot,exp(-abs(p.y-hy)/(H*.022))*.42);
+  /* הגבעה */
+  vec2 r=cur(p.x); float up=H-p.y,yv=uV0*uHm;
+  float slope=(cur(p.x-5.).x-cur(p.x+5.).x)/10.;
+  float nx=n(vec2(p.x*1.15,2.))*.65+n(vec2(p.x*.42,9.))*.35, tuft=smoothstep(0.,14.,r.x-r.y);
+  float ridge=r.x+(nx-.35)*mix(1.2,4.6,tuft);
+  float hill=smoothstep(-.7,.7,ridge-up);
+  float big=fbm(q*5.+11.),fine=fbm(q*vec2(38.,30.)+4.);
+  float mott=.80+.30*big+.20*(fine-.5);
+  /* רווחים: שדה חיטה, השורות עוקבות אחרי צורת השכבה */
+  float kg=clamp((up-r.y)/max(r.x-r.y,1.),0.,1.);
+  float wob=fbm(vec2(q.x*7.,q.y*7.))*.9;
+  float row=.5+.5*sin((kg*8.+wob)*6.2832); float dt=smoothstep(4.,30.,r.x-r.y);
+  vec2 sp=vec2(p.x+up*.18+5.*fbm(q*9.),up+.7*p.x); float stalk=n(vec2(sp.x*.62,sp.y*.055))*.5+n(vec2(sp.x*1.4,sp.y*.12+9.))*.5; float sw=fbm(vec2(q.x*3.2+kg*1.4,kg*2.6+q.x*2.)+2.);
+  vec3 wh=mix(vec3(.70,.49,.17),vec3(.975,.815,.44),clamp(.06+.40*stalk+.13*(row-.5)*dt+.26*(kg-.4)+1.15*(sw-.28),0.,1.));
+  /* הפקדות: מדרגות ירוקות, שורה אחרי שורה */
+  float kd=clamp((up-yv)/max(r.y-yv,1.),0.,1.),dd=smoothstep(4.,24.,r.y-yv);
+  float dr=fract(kd*7.+wob*.35),bush=n(vec2(p.x*.33,floor(kd*7.+wob*.35)*7.3))*.5+n(p*.45)*.5;
+  vec3 gr=mix(vec3(.30,.42,.19),vec3(.585,.70,.375),clamp(.30+.55*bush+.45*(smoothstep(0.,.35,dr)-.6)*dd,0.,1.));
+  /* מה שכבר נצבר: האדמה הירוקה הכהה */
+  float tr=n(p*.20+3.)*.55+n(p*.50)*.45;
+  vec3 bs=mix(vec3(.105,.235,.175),vec3(.245,.440,.325),smoothstep(.22,.80,tr));
+  float e1=(fbm(vec2(q.x*22.,3.))-.5)*4.;
+  vec3 g=mix(bs,gr,smoothstep(-1.,1.,up-yv-e1*.6)*step(.6,r.y-yv));
+  g=mix(g,wh,smoothstep(-1.,1.,up-r.y-e1)*step(.6,r.x-r.y));
+  g*=mott;
+  float lit=clamp(.5+slope*.10,0.,1.);
+  g*=mix(.92,1.10,lit); g*=.80+.24*smoothstep(-H*.02,H*.30,up);
+  g=mix(g,g*mix(vec3(.97,1.,1.03),vec3(1.10,1.,.86),day),.8);
+  float rim=smoothstep(7.,0.,ridge-up)*exp(-abs(p.x-sun.x)/(W*.55));
+  g+=sc*rim*mix(.10,.30,day);
+  g*=mix(1.,.66,uDark);
+  /* מה שעוד לא הגיע נראה באובך */
+  float gx=mix(uX0,uX1,uG),fut=(1.-smoothstep(gx-26.,gx+3.,p.x))*(1.-step(.9995,uG));
+  float lum=dot(g,vec3(.3,.6,.1)); vec3 hz=mix(vec3(lum),g,.45);
+  hz=mix(hz,mix(mix(top,bot,.7),vec3(.21,.34,.34),uDark),mix(.60,.52,uDark));
+  g=mix(g,hz,fut);
+  c=mix(c,g,hill);
+  c+=(h(gl_FragCoord.xy)-.5)*.014;
+  float a=mix(1.,smoothstep(0.,H*.26,p.y),uFade);
+  gl_FragColor=vec4(clamp(c,0.,1.)*a,a);
+}`;
+function ringGL(){
+  const cv=document.createElement('canvas'); cv.setAttribute('aria-hidden','true');
+  const gl=cv.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false});
+  RG.cv=cv; RG.gl=null;
+  if(!gl)return;
+  const mk=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);
+    if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)&&!gl.isContextLost())console.warn('hill: shader',gl.getShaderInfoLog(o));return o;};
+  const P=gl.createProgram();
+  gl.attachShader(P,mk(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));
+  gl.attachShader(P,mk(gl.FRAGMENT_SHADER,RG_FS)); gl.linkProgram(P);
+  if(!gl.getProgramParameter(P,gl.LINK_STATUS)){   /* קנבס שכבר קיבל webgl לא ייתן 2d */
+    RG.cv=document.createElement('canvas'); return;}
+  gl.useProgram(P);
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  const al=gl.getAttribLocation(P,'a'); gl.enableVertexAttribArray(al); gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
+  gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+  [[gl.TEXTURE_MIN_FILTER,gl.NEAREST],[gl.TEXTURE_MAG_FILTER,gl.NEAREST],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]]
+    .forEach(a=>gl.texParameteri(gl.TEXTURE_2D,a[0],a[1]));
+  const U={}; ['uS','uPx','uX0','uX1','uHm','uV0','uG','uDark','uFade'].forEach(k=>U[k]=gl.getUniformLocation(P,k));
+  RG.u=U; RG.gl=gl;
+  cv.addEventListener('webglcontextlost',e=>{e.preventDefault(); cv.remove(); RG.gl=null; RG.cv=null;
+    if(CUR==='home')setTimeout(()=>RENDER.home(),300);});
+}
+/* x0 = היום, x1 = פרישה, xb = הספסל. בנייד x0 ו-x1 יושבים בדיוק מעל קצות המחוון */
+function ringGeo(st){
+  const w=st.clientWidth,h=st.clientHeight,m=isM();
+  return {w,h,m,x0:m?w-33:w-64,x1:m?112:w*.29,xb:m?56:w*.145,Hm:h*.63,k:m?1:1.25};
+}
+const ridgeAt=(G,f)=>G.h-at(RG.D.v,f*RG.D.years)/RG.T.mx*G.Hm;
+function ringDraw(){
+  const st=$('#rgStage'); if(!st||!RG.cv||!RG.D)return;
+  const G=ringGeo(st),dpr=Math.min(devicePixelRatio||1,2),cv=RG.cv,W=Math.round(G.w*dpr),H=Math.round(G.h*dpr);
+  if(!W||!H)return;
+  if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}
+  const gl=RG.gl,g=RG.g,dark=S.theme==='dark',gx=G.x0+(G.x1-G.x0)*g;
+  if(gl){
+    const u=RG.u; gl.viewport(0,0,W,H); gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.uniform2f(u.uS,G.w,G.h); gl.uniform1f(u.uPx,dpr); gl.uniform1f(u.uX0,G.x0); gl.uniform1f(u.uX1,G.x1);
+    gl.uniform1f(u.uHm,G.Hm); gl.uniform1f(u.uV0,RG.T.base); gl.uniform1f(u.uG,g);
+    gl.uniform1f(u.uDark,dark?1:0); gl.uniform1f(u.uFade,G.m?1:0);
+    gl.drawArrays(gl.TRIANGLES,0,3);
+  }else{                                         /* בלי WebGL: אותה גבעה, ציור שטוח */
+    const c=cv.getContext('2d'); if(!c)return; c.setTransform(dpr,0,0,dpr,0,0); c.clearRect(0,0,G.w,G.h);
+    const hy=G.h*.42,s=c.createLinearGradient(0,0,0,hy);
+    s.addColorStop(0,G.m?'rgba(255,214,150,0)':dark?'#1c3034':'#a9c8c8'); s.addColorStop(1,dark?'#a8674a':'#fbdcab');
+    c.fillStyle=s; c.fillRect(0,0,G.w,hy); c.fillStyle=dark?'#1d3a3e':'#6fa3a4'; c.fillRect(0,hy,G.w,G.h-hy);
+    const D=RG.D,mx=RG.T.mx,lay=(f,col)=>{c.beginPath(); c.moveTo(0,G.h);
+      for(let x=0;x<=G.w;x+=2){const t=clamp((G.x0-x)/(G.x0-G.x1),0,1)*D.years; c.lineTo(x,G.h-Math.min(f(t),at(D.v,t))/mx*G.Hm);}
+      c.lineTo(G.w,G.h); c.fillStyle=col; c.fill();};
+    lay(t=>at(D.v,t),'#e0ac4a'); lay(t=>D.v[0]+at(D.dep,t),'#7fa05a'); lay(()=>D.v[0],'#2f5d46');
+    if(g<1){c.save(); c.beginPath(); c.moveTo(0,G.h); for(let x=0;x<=gx;x+=2)c.lineTo(x,ridgeAt(G,clamp((G.x0-x)/(G.x0-G.x1),0,1))); c.lineTo(gx,G.h); c.clip();
+      c.fillStyle=dark?'rgba(35,58,58,.6)':'rgba(233,236,222,.62)'; c.fillRect(0,0,G.w,G.h); c.restore();}
+  }
+  /* הדמויות: הולכות על הרכס, ובגיל הפרישה יושבות */
+  const end=g>.9995,wk=$('#rgWalk'),bn=$('#rgBench'); if(!wk||!bn)return;
+  const wy=ridgeAt(G,g);
+  wk.style.transform=`translate(${gx}px,${wy+2}px) scale(${G.k})`;
+  wk.style.setProperty('--st',(Math.sin(g*RG.D.years*2.6)*24).toFixed(1)+'deg');
+  wk.style.opacity=end?0:1;
+  bn.style.transform=`translate(${G.xb}px,${ridgeAt(G,1)+3}px) scale(${G.k})`;
+  bn.classList.toggle('sit',end);
+}
+function ringLabels(){
+  const D=RG.D,y=RG.y,st=$('#rgStage'); if(!st)return;
+  const G=ringGeo(st),v=D.v[y],gain=v-D.v[0]-D.dep[y];
+  $('#rgWhen').textContent=y?`בגיל ${D.age+y}, בלי למשוך עד אז`:`היום, בגיל ${D.age}`;
+  $('#rgSum').textContent=fmt(v);
+  $('#rgInc').textContent=y===D.years?`קצבה משוערת: ${fmt(potToIncome(v))} בחודש`:y?`בעוד ${y===1?'שנה':y===2?'שנתיים':y+' שנים'}`:'מה שכבר נצבר';
+  $('#rgHint').style.display=y===D.years?'':'none';
+  $('#rgK0').textContent=fmtK(D.v[0]); $('#rgK1').textContent=fmtK(D.dep[y]); $('#rgK2').textContent=fmtK(gain);
+  const rs=$('#rgRange'); rs.value=y; rs.style.setProperty('--p',(y/D.years*100)+'%');
+  rs.setAttribute('aria-valuetext',`גיל ${D.age+y}, ${fmt(v)}`);
+  const tg=$('#rgTag'),pn=$('#rgPin'),show=D.cross&&y>=D.cross?1:0;
+  tg.style.opacity=pn.style.opacity=show;
+  if(D.cross){const f=D.cross/D.years,x=G.x0+(G.x1-G.x0)*f,ty=G.h*.47,top=ridgeAt(G,f);
+    const t0=Math.min(ty,top-62);
+    pn.style.left=x+'px'; pn.style.top=(t0+30)+'px'; pn.style.height=Math.max(0,top-t0-30)+'px';
+    tg.style.top=t0+'px'; tg.style.right=clamp(G.w-x-tg.offsetWidth/2,12,Math.max(12,G.w-tg.offsetWidth-12))+'px';}
+}
+/* ציור לפי דרישה בלבד. אין לולאת אנימציה ברקע, כדי לא לשרוף סוללה */
+function ringTo(y,ms){
+  const D=RG.D; y=clamp(Math.round(y),0,D.years); RG.y=y; ringLabels();
+  const to=y/D.years,from=RG.g; cancelAnimationFrame(RG.raf);
+  if(RM||!ms||Math.abs(to-from)<.0005){RG.g=to;ringDraw();return;}
+  let t0=null;
+  const step=t=>{if(t0===null)t0=t; const p=clamp((t-t0)/ms,0,1); RG.g=p<1?from+(to-from)*(1-Math.pow(1-p,3)):to; ringDraw();
+    if(p<1)RG.raf=requestAnimationFrame(step);};
+  RG.raf=requestAnimationFrame(step);
+}
+/* הולך אחד, פונה שמאלה. נקודת האפס היא כף הרגל */
+const walkerSVG=(x,shirt,hair,cane)=>`<g transform="translate(${x} 0)">
+  <path class="lg a" d="M0-17V0" stroke="#22352d" stroke-width="4.2" stroke-linecap="round"/><path class="lg b" d="M0-17V0" stroke="#31483d" stroke-width="4.2" stroke-linecap="round"/>
+  <path d="M-4.6-17.5C-5.6-25-5-32-1-33.5 4-34 5.4-27 4.8-17.5Z" fill="${shirt}"/>
+  ${cane?'<path d="M0-30-5.5-22-9-20" stroke="'+shirt+'" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M-9.5-21-11.5 0" stroke="#5a3a22" stroke-width="1.5" stroke-linecap="round"/>':'<path d="M1-30 3.5-24 0-19" stroke="'+shirt+'" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" style="filter:brightness(.86)"/>'}
+  <circle cx="-1" cy="-39" r="4.7" fill="#dba980"/>${hair}</g>`;
+const BENCH_P=(x,shirt,hair)=>`<g class="p" transform="translate(${x} 0)"><path d="M-14-19C-15-37-11-45-4-46.5H4C11-45 15-37 14-19Z" fill="${shirt}"/><path d="M-3.4-51H3.4V-44Q0-42-3.4-44Z" fill="#cf9c74"/>${hair}</g>`;
+function ringFigures(){
+  const two=hasPartner();
+  const h1='<path d="M-3.5-43.2C1-45.6 5-42.5 4.2-38 3.6-35.6 1.8-35.2 1-36.4 1.2-39.4-.6-41-4.6-41.6Z" fill="#e9ebe6"/>';
+  const h2='<path d="M-4.4-41.6C-3-45.4 4.6-45 4.4-39 4.4-36.6 2.6-35.6 1-36.6 1-39-.8-41-4.4-41.6Z" fill="#f3f1ea"/><circle cx="5.2" cy="-41.4" r="2.5" fill="#f3f1ea"/>';
+  const s1='<circle cx="-7.7" cy="-55" r="1.8" fill="#cf9c74"/><circle cx="7.7" cy="-55" r="1.8" fill="#cf9c74"/><path d="M-7.8-55C-8.5-66 8.5-66 7.8-55 7.5-48.6 4-47.4 0-47.4-4-47.4-7.5-48.6-7.8-55Z" fill="#dfe2dd"/><path d="M-4-62.6C-1-64.4 3.4-63.6 5.4-60.6" stroke="#fff" stroke-width="1.1" fill="none" opacity=".75"/>';
+  const s2='<path d="M-8-54C-8.8-65.6 8.8-65.6 8-54 7.6-47.6 4-46.6 0-46.6-4-46.6-7.6-47.6-8-54Z" fill="#f1efe8"/><circle cx="0" cy="-64.4" r="4.3" fill="#f1efe8"/><path d="M-3.4-61.6Q0-60 3.4-61.6" stroke="#c9c7be" stroke-width="1" fill="none"/>';
+  return `<svg class="rg-fig" id="rgBench" width="1" height="1" aria-hidden="true">
+      <path d="M-41 0V-33M41 0V-33" stroke="#3a261a" stroke-width="3.6" stroke-linecap="round"/><path d="M-43-15H43" stroke="#4d3221" stroke-width="4.6" stroke-linecap="round"/>
+      ${two?`<g class="p">${BENCH_P(-14,'#2f6b57',s1)}</g><g class="p">${BENCH_P(14,'#a8492f',s2)}</g>`:BENCH_P(0,'#2f6b57',s1)}
+      <path d="M-44-31H44M-44-23.5H44" stroke="#7d5232" stroke-width="5" stroke-linecap="round"/><path d="M-44-32.6H44M-44-25.1H44" stroke="#a87448" stroke-width="1.3" stroke-linecap="round"/>
+    </svg>
+    <svg class="rg-fig" id="rgWalk" width="1" height="1" aria-hidden="true">${two?walkerSVG(9,'#a8492f',h2,0)+walkerSVG(-5,'#2f6b57',h1,1):walkerSVG(0,'#2f6b57',h1,1)}</svg>`;
+}
+function ringHTML(D){
+  const late=[...new Set(S.funds.map(ownerOf))].some(o=>S.funds.some(f=>ownerOf(f)===o&&f.dep>0)&&yearsToRet(o)<D.years);
+  return `<div class="rg">
+    <div class="rg-txt"><div class="rg-when" id="rgWhen"></div><div class="rg-sum" id="rgSum"></div>
+      <div class="rg-inc"><span id="rgInc"></span><span id="rgHint">${iHint(`מניח שכל הכסף נשאר מושקע עד גיל ${D.ret}, שההפקדה החודשית (${fmt(S.funds.reduce((a,f)=>a+(f.dep||0),0))}) נמשכת${late?', ושההפקדות של כל אחד נעצרות בגיל הפרישה שלו':''}, ובתשואה שנתית של ${D.net.toFixed(1)}% אחרי דמי ניהול. זו הנחה לפי חלק המניות בקופות (4% בלי מניות, 7% כשהכול במניות, ואז יורדים דמי הניהול), ולא תשואת העבר שלהן. הסכום לא מנוכה אינפלציה. הקצבה היא הערכה גסה של משיכת 4% בשנה, ולא חישוב אקטוארי לפי מקדם ההמרה שלך.`)}</span></div></div>
+    <div class="rg-stage" id="rgStage"><div class="rg-pin" id="rgPin"></div>${ringFigures()}
+      <div class="rg-tag" id="rgTag">${D.cross?`מגיל ${D.age+D.cross} הרווחים גדולים מההפקדות`:''}</div></div>
+    <div class="rg-ctl"><input type="range" id="rgRange" min="0" max="${D.years}" step="1" aria-label="גיל להצגה">
+      <div class="rg-ends"><span>היום, ${D.age}</span><span>פרישה, ${D.age+D.years}</span></div></div>
+    <div class="rg-key"><span><i style="background:#2f5d46"></i>כבר נצבר <b id="rgK0"></b></span>
+      <span><i style="background:#7fa05a"></i>הפקדות <b id="rgK1"></b></span>
+      <span><i style="background:#e0ac4a"></i>רווחים <b id="rgK2"></b></span></div>
+  </div>`;
+}
+function ringMount(D){
+  const st=$('#rgStage'); if(!st)return;
+  RG.D=D; RG.T=ringTable(D);
+  if(!RG.cv)ringGL();
+  st.prepend(RG.cv);
+  if(RG.gl){const gl=RG.gl; gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,RG.T.N,1,0,gl.RGBA,gl.UNSIGNED_BYTE,RG.T.px);}
+  if(RG.y===null||RG.y>D.years)RG.y=D.years;
+  if(!RG.grown&&!RM){RG.grown=true; RG.g=0; ringDraw(); ringTo(RG.y,2100);}
+  else ringTo(RG.y,0);
+  $('#rgRange').oninput=e=>ringTo(+e.target.value,180);
+  let on=false,x0=0;
+  const pick=e=>{const b=st.getBoundingClientRect(),G=ringGeo(st);
+    const k=Math.round(clamp((G.x0-(e.clientX-b.left))/(G.x0-G.x1),0,1)*D.years); if(k!==RG.y)ringTo(k,140);};
+  st.onpointerdown=e=>{on=e.pointerType==='mouse'; x0=e.clientX; if(e.pointerType==='mouse'){try{st.setPointerCapture(e.pointerId);}catch(_){} pick(e);}};
+  st.onpointermove=e=>{if(!on&&e.pointerType!=='mouse'&&Math.abs(e.clientX-x0)>8)on=true; if(on)pick(e);};
+  st.onpointerup=e=>{if(on||e.pointerType!=='mouse')pick(e); on=false;};
+  st.onpointercancel=()=>{on=false;};
+}
+addEventListener('resize',()=>{if(CUR==='home'&&RG.D&&$('#rgStage')){ringLabels();ringDraw();}});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(RG.D&&$('#rgStage'))ringLabels();});
 RENDER.home=function(){
   const el=$('#v-home');
   const fam=famStat(['me','p','j']);
@@ -1816,7 +2276,7 @@ RENDER.home=function(){
       </div>
     </div>`:'')
     +`<div class="lav"><div class="center">${AISTAR}
-      <h1 class="page-h" style="color:var(--brand);margin-top:0">${lost?'או להתחיל מחדש':'בוא נתחיל — הכלי עוד ריק'}</h1>
+      <h1 class="page-h" style="color:var(--brand);margin-top:0">${lost?'או להתחיל מחדש':'מוסיפים קופה, והדרך מתחילה'}</h1>
       <p class="page-s">זה מעקב אישי. אתה מזין את נתוני הקופות שלך — יתרה, דמי ניהול ומסלול — והכלי מנתח אותם, משווה אותם לכל השוק ומראה לך מה שווה לעשות.</p>
       <div class="btnrow" style="justify-content:center">
         <button class="btn${lost?' ghost':''}" data-go2="funds">הוסף את הקופה הראשונה</button>
@@ -1835,36 +2295,27 @@ RENDER.home=function(){
     return;
   }
 
-  const R=retirePot();
-  const income=potToIncome(R.pot);
+  const R=ringData();
   const open=openInsights();
   const nAct=open.filter(r=>r.sev!=='info').length;
-  const worth=open.reduce((a,r)=>a+(r.worth||0),0);
+  const worth=insightsTotal(open);
   const rr=realReturn();
   const q=dataQuality();
 
-  const SEGS=[['saving','חיסכון פנסיוני'],['liquid','נזילות'],['forecast','תחזית']];
+  const SEGS=[['saving','עלויות וסיכון'],['liquid','נזילות'],['forecast','תחזית']];
   const segHTML=SEGS.map(s=>`<button class="seg${HOME_SEG===s[0]?' on':''}" data-seg="${s[0]}">${s[1]}</button>`).join('');
 
   let body='';
   if(HOME_SEG==='saving'){
     body=`<div class="card" style="margin:0">
-      <div class="card-h" style="margin-bottom:6px"><h4><span class="hico">${svgi('coins',2)}</span>סכום חד-פעמי</h4></div>
-      <div class="drow"><span class="lbl">חיסכון שצברת עד היום ${iHint('סך היתרות בכל הקופות שהזנת — השתלמות, פנסיה, גמל וגמל להשקעה, של כל בעלי החשבון.')}</span>
-        <span class="val xl"><span data-pre="₪" data-count="${Math.round(fam.b)}"></span></span></div>
-      <div class="drow"><span class="lbl">סכום שתצבור עד גיל ${R.ret} ${iHint(`מניח שכל הכסף נשאר מושקע עד הפרישה, שההפקדה החודשית הנוכחית (${fmt(fam.dep)}) נמשכת, ובתשואה שנתית של ${R.net.toFixed(1)}%. זו הנחה, לא הבטחה.`)}</span>
-        <span class="val xl"><span data-pre="₪" data-count="${Math.round(R.pot)}"></span></span></div>
-      <div class="drow"><span class="lbl">קצבה חודשית משוערת ${iHint('הערכה גסה לפי "כלל 4%" — משיכה של 4% מהקרן בשנה. אינה חישוב אקטוארי ואינה מתחשבת במקדם ההמרה של הקופה שלך בפועל.')}</span>
-        <span class="val">${fmt(income)}</span></div>
       <div class="drow"><span class="lbl">עלות דמי ניהול בשנה ${iHint('דמי ניהול מצבירה על כל היתרות, בתוספת דמי ניהול מהפקדה על ההפקדות השנתיות.')}</span>
         <span class="val" style="color:var(--bad)">${fmt(fam.cost)}</span></div>
-    </div>
-    <div class="stats" style="margin-top:14px">
+    <div class="stats" style="border-top:0">
       <div class="stat"><div class="l">דמי ניהול משוקלל</div><div class="stat-v">${fam.wfee.toFixed(2)}%</div><div class="s">מצבירה</div></div>
       <div class="stat"><div class="l">חשיפה מנייתית</div><div class="stat-v">${Math.round(fam.eq)}%</div><div class="s">${(()=>{const rec=Math.round(S.funds.reduce((a,f)=>a+(f.bal||0)*recEquity(pAge(ownerOf(f)),fundYears(f),riskKind(f.type)),0)/Math.max(1,fam.b));const g=Math.round(fam.eq)-rec;return Math.abs(g)<=8?`מותאם (${rec}%)`:`מותאם לך ${rec}% · ${g<0?'שמרני':'אגרסיבי'} ב-${Math.abs(g)} נק׳`;})()}</div></div>
-      <div class="stat"><div class="l">הפקדה חודשית</div><div class="stat-v">${fmt(fam.dep)}</div><div class="s">${fam.n} קופות</div></div>
-      <div class="stat"><div class="l">תשואה בפועל</div><div class="stat-v ${rr&&rr.annual>=0?'pos':rr?'neg':''}">${rr?pct(rr.annual,1):'—'}</div><div class="s">${rr?`על ${rr.months} חודשים`:'נדרשים 2 תצלומים'}</div></div>
-    </div>`;
+      <div class="stat"><div class="l">הפקדה חודשית</div><div class="stat-v">${fmt(fam.dep)}</div><div class="s">${fam.n===1?'קופה אחת':fam.n+' קופות'}</div></div>
+      <div class="stat"><div class="l">תשואה בפועל</div><div class="stat-v ${rr&&rr.show>=0?'pos':rr?'neg':''}">${rr?pct(rr.show,1):'—'}</div><div class="s">${rr?rr.label:'אחרי שני עדכונים חודשיים'}</div></div>
+    </div></div>`;
   }else if(HOME_SEG==='liquid'){
     body=`<div class="card" style="margin:0">
       <div class="card-h" style="margin-bottom:4px"><div><h4><span class="hico">${svgi('drop',2)}</span>מתי כל כסף נפתח</h4>
@@ -1887,7 +2338,7 @@ RENDER.home=function(){
       <div class="stats" style="margin:14px 0 18px">
         <div class="stat"><div class="l">סך הכל במועדי המשיכה</div><div class="stat-v">${fmt(totVal)}</div><div class="s">${fmt(contrib)} הפקדות · ${fmt(totVal-contrib)} רווחים</div></div>
         <div class="stat"><div class="l">אחרי תיקון</div><div class="stat-v" style="color:var(--ok)">${fmt(totBetter)}</div><div class="s">${totBetter-totVal>1000?'+'+fmt(totBetter-totVal)+' פוטנציאל':'זהה — אין מה לתקן'}</div></div>
-        <div class="stat"><div class="l">הנחת תשואה</div><div class="stat-v">${R.net.toFixed(1)}%</div><div class="s">${weightedRet()>0?'משוקלל מהתשואות שהזנת':'ברירת מחדל'}</div></div>
+        <div class="stat"><div class="l">הנחת תשואה</div><div class="stat-v">${R.net.toFixed(1)}%</div><div class="s">לפי % המניות, אחרי דמי ניהול</div></div>
       </div>
       ${coneChart()}
       <div style="margin-top:18px">${groups.map(g=>{
@@ -1902,40 +2353,24 @@ RENDER.home=function(){
             <span>${when} <span style="opacity:.75">(${esc(g.src)})</span></span>
             <span>היום ${fmt(g.bal0)}${g.better-g.val>1000?` · אחרי תיקון ${fmt(g.better)}`:''}</span></div>
         </div>`;}).join('')}</div>
-      <div class="note"><b>לכל קופה אופק משלה</b> — ולכן גם תחזית משלה. ברירות המחדל: פנסיה עד גיל הפרישה, השתלמות עד הבשלת 6 השנים, גמל להשקעה עד גיל 60. אם אתה מתכוון למשוך במועד אחר — עדכן "שנים עד משיכה" בכרטיס הקופה.
+      <div class="note"><b>לכל קופה אופק משלה</b> — ולכן גם תחזית משלה. ברירות המחדל: פנסיה, קופת גמל וביטוח מנהלים עד גיל הפרישה, השתלמות עד הבשלת 6 השנים, גמל להשקעה עד גיל 60. אם אתה מתכוון למשוך במועד אחר — עדכן "שנים עד משיכה" בכרטיס הקופה.
       <br>הרצועה בגרף היא תשואה נמוכה או גבוהה ב-2% מההנחה. <b>הקו הבודד הוא לא הבטחה.</b></div>
     </div>`;
   }
 
   const trend=trendChart();
   el.innerHTML=`
+    ${ringHTML(R)}
+    ${nAct?`<div class="act">
+      <h2>${worth>=1000?`${fmt(worth)} על השולחן`:nAct===1?'פעולה אחת מחכה לך':`${nAct} פעולות מחכות לך`}</h2>
+      <p>${worth>=1000?`${nAct===1?'פעולה פתוחה אחת':`${nAct} פעולות פתוחות`}, מצטבר עד מועד המשיכה של כל קופה`:'לפי הנתונים שהזנת'}</p>
+      <ol>${open.filter(r=>r.sev!=='info').slice(0,3).map(r=>`<li><span>${r.title}</span>${r.worth>1000?`<b>${fmtK(r.worth)}</b>`:''}</li>`).join('')}</ol>
+      <button class="btn" data-go2="insights">מה כדאי לעשות</button></div>`
+    :`<div class="act"><h2>אין פעולה פתוחה</h2><p>לפי הנתונים שהזנת לא נמצאה פעולה כדאית. בדוק שוב אחרי העדכון החודשי הבא.</p></div>`}
     ${monthlyBanner()}
-    <div class="lav">
-      <div class="center">${AISTAR}
-        <h1 class="page-h" style="color:var(--brand);margin:0 0 6px">הסיכום החכם — תמונה ברורה במבט אחד</h1>
-        <p class="page-s" style="margin-bottom:0">${hasPartner()?`${esc(ownerName('me'))} ו${esc(ownerName('p'))} · `:''}${fam.n} קופות · עודכן ${agoText(S.lastEdit)||'עכשיו'}</p>
-      </div>
-      <div class="segbar">${segHTML}</div>
-      ${body}
-      <p class="center" style="font-size:11.5px;color:var(--ink-3);margin:14px 0 0">כל המספרים מבוססים על הנתונים שהזנת. תחזיות הן הערכה בלבד.</p>
-    </div>
-
-    ${nAct?`<div class="card" style="background:var(--n-900);border-color:var(--n-900);color:#fff;position:relative;overflow:hidden">
-      <div style="position:absolute;inset-inline-end:-40px;top:-40px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,rgba(130,60,236,.55),transparent 70%)"></div>
-      <div style="position:relative">
-        <div class="eyebrow" style="color:rgba(255,255,255,.7)">על השולחן</div>
-        ${worth>=1000
-          ? `<div style="font-size:36px;font-weight:800;letter-spacing:-1.5px;margin:6px 0 2px"><span data-pre="₪" data-count="${Math.round(worth)}"></span></div>
-             <div style="font-size:14px;opacity:.82;margin-bottom:18px">${nAct} תובנות פתוחות — מצטבר עד מועד המשיכה של כל קופה</div>`
-          : `<div style="font-size:30px;font-weight:800;letter-spacing:-1.2px;margin:6px 0 2px">${nAct} תובנות פתוחות</div>
-             <div style="font-size:14px;opacity:.82;margin-bottom:18px">לבדיקה</div>`}
-        <button class="btn" style="background:#fff;color:#222" data-go2="insights">מה כדאי לעשות ${svgi('back',2.2)}</button>
-      </div></div>`
-    :`<div class="card" style="background:var(--ok-soft);border-color:color-mix(in srgb,var(--ok) 26%,transparent)">
-        <div class="eyebrow">על השולחן</div>
-        <div style="font-size:20px;font-weight:800;color:var(--ok);margin-top:4px">אין תובנה פתוחה — הכול נקי</div>
-        <div style="font-size:13.5px;color:var(--ink-2);margin-top:4px">לפי הנתונים שהזנת לא נמצאה פעולה כדאית. בדוק שוב אחרי העדכון החודשי הבא.</div>
-      </div>`}
+    <div class="segbar">${segHTML}</div>
+    ${body}
+    <p style="font-size:13.5px;color:var(--ink-2);margin:12px 0 26px">${hasPartner()?`${esc(ownerName('me'))} ו${esc(ownerName('p'))}, `:''}${fam.n===1?'קופה אחת':fam.n+' קופות'}. עודכן ${agoText(S.lastEdit)||'עכשיו'}. התחזיות הן הערכה לפי הנתונים שהזנת.</p>
 
     ${q.pct<100?`<div class="card tight">
       <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
@@ -1949,11 +2384,11 @@ RENDER.home=function(){
     ${trend?`<div class="card">
       <div class="card-h"><div><h4><span class="hico">${svgi('trend',2)}</span>מגמת החיסכון שלך</h4>
         <p class="hint">${(S.snapshots||[]).length} תצלומים חודשיים נשמרו</p></div>
-        ${rr?`<div style="text-align:start"><div style="font-size:12px;color:var(--ink-3);font-weight:700">תשואה בפועל (שנתי)</div>
-          <div style="font-size:24px;font-weight:800;letter-spacing:-.8px;color:var(--${rr.annual>=0?'ok':'bad'})">${pct(rr.annual,1)}</div></div>`:''}
+        ${rr?`<div style="text-align:start"><div style="font-size:12px;color:var(--ink-3);font-weight:700">תשואה בפועל, ${rr.label}</div>
+          <div style="font-size:24px;font-weight:800;letter-spacing:-.8px;color:var(--${rr.show>=0?'ok':'bad'})">${pct(rr.show,1)}</div></div>`:''}
       </div>
       ${trend}
-      <div class="note">${rr?`התשואה מחושבת בשיטת Modified Dietz — שווי סופי פחות ההפקדות, ביחס להון הממוצע בתקופה. זו התשואה <b>שלך</b> בפועל, אחרי דמי ניהול, ולא המספר המפורסם של הקופה.`:'הגרף מציג את סך החיסכון בכל תצלום חודשי.'}</div>
+      <div class="note">${rr?`התשואה מחושבת בשיטת Modified Dietz, מתצלום לתצלום: שינוי היתרה פחות ההפקדות ופחות קופות שנוספו למעקב, ביחס להון הממוצע. זו התשואה <b>שלך</b> בפועל, אחרי דמי ניהול, ולא המספר המפורסם של הקופה.`:'הגרף מציג את סך החיסכון בכל תצלום חודשי.'}</div>
     </div>`:`<div class="card">
       <div class="card-h"><h4><span class="hico">${svgi('trend',2)}</span>מגמת החיסכון שלך</h4></div>
       <div class="empty">הכלי שומר תצלום של היתרות פעם בחודש. אחרי חודש-חודשיים תופיע כאן עקומת המגמה בפועל, ו<b>התשואה האמיתית שלך</b> — כמה הכסף באמת עשה אחרי דמי ניהול.
@@ -1964,6 +2399,7 @@ RENDER.home=function(){
     ${simulatorCard()}
   `;
   el.querySelectorAll('[data-seg]').forEach(b=>b.onclick=()=>{HOME_SEG=b.dataset.seg;RENDER.home();});
+  ringMount(R);
   wireGo(el);
   animateCounters(el);
   if(_coneWire)requestAnimationFrame(_coneWire);
@@ -1981,7 +2417,7 @@ function personCards(){
     return `<div class="card" style="margin:0">
       <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px">
         <div style="font-weight:800;font-size:17px">${esc(ownerName(o))}</div>
-        <div style="font-size:12px;color:var(--ink-3)">${st.n} קופות</div></div>
+        <div style="font-size:12px;color:var(--ink-3)">${st.n===1?'קופה אחת':st.n+' קופות'}</div></div>
       <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-top:8px">
         <div style="font-size:30px;font-weight:800;letter-spacing:-1.3px">${fmt(st.b)}</div>
         <div>${spark(ownerSeries(o),72,30,'var(--brand)')}</div></div>
@@ -1993,39 +2429,26 @@ function personCards(){
   ${fundGroups('j').length?`<div class="card" style="margin:0">
       <div style="font-weight:800;font-size:17px">משותף</div>
       <div style="font-size:30px;font-weight:800;letter-spacing:-1.3px;margin-top:8px">${fmt(famStat(['j']).b)}</div>
-      <div style="font-size:12.5px;color:var(--ink-3);margin-top:4px">${fundGroups('j').length} קופות משותפות</div>
+      <div style="font-size:12.5px;color:var(--ink-3);margin-top:4px">${fundGroups('j').length===1?'קופה משותפת אחת':fundGroups('j').length+' קופות משותפות'}</div>
     </div>`:''}</div>`;
 }
 
 /* ── סימולטור "מה יקרה אם" ── */
 let SIM=null;
 function simBaseline(){
-  const net=netAssumption();
-  const bal=S.funds.reduce((a,f)=>a+(f.bal||0),0);
+  const net=netAssumption(),bal=S.funds.reduce((a,f)=>a+(f.bal||0),0);
   const wfee=bal?S.funds.reduce((a,f)=>a+(f.bal||0)*(f.fee||0),0)/bal:0;
-  return {ret:+(net+wfee).toFixed(1),fee:+wfee.toFixed(2),extra:0,shift:0};
+  return {ret:net+wfee,fee:wfee,extra:0,shift:0};
 }
+/* אותו חישוב של המספר בראש המסך, כדי ש"בלי שינוי" ייתן בדיוק אותו סכום */
 function simValue(p){
-  let v=0;
-  OWNERS.forEach(o=>{
-    fundGroups(o).forEach(g=>{
-      const f0=g.rows[0].f;
-      const years=(f0.type==='קרן פנסיה')?Math.max(1,(pRetire(o)+p.shift)-pAge(o)):fundYears(f0);
-      const b0=g.rows.reduce((a,r)=>a+(r.f.bal||0),0);
-      const d0=g.rows.reduce((a,r)=>a+(r.f.dep||0),0);
-      v+=compound(b0,d0,years,p.ret-p.fee).final;
-    });
-  });
-  if(p.extra>0){
-    const yrs=Math.max(1,(pRetire('me')+p.shift)-pAge('me'));
-    v+=compound(0,p.extra,yrs,p.ret-p.fee).final;
-  }
-  return v;
+  const y=yearsToRet('me',p.shift),net=p.ret-p.fee;
+  return potAt(y,net,p.shift)+(p.extra>0?compound(0,p.extra,y,net).final:0);
 }
 function simulatorCard(){
   if(!S.funds.length)return '';
   const base=simBaseline();
-  if(!SIM)SIM={...base};
+  const bk=JSON.stringify(base); if(!SIM||SIM._b!==bk)SIM={...base,_b:bk};
   const baseVal=simValue(base),sv=simValue(SIM),diff=sv-baseVal;
   const sl=(k,label,min,max,step,val,f)=>`
     <div style="margin-bottom:16px">
@@ -2069,7 +2492,7 @@ function wireSim(){
     if(b)b.textContent=fmt(sv*0.04/12);
     if(c){c.textContent=(d>=0?'+':'')+fmt(d)+' מול המצב הנוכחי'; c.style.color='var(--'+(d>=0?'ok':'bad')+')';}
   });
-  const rs=$('#simReset'); if(rs)rs.onclick=()=>{SIM={...simBaseline()};RENDER.home();};
+  const rs=$('#simReset'); if(rs)rs.onclick=()=>{SIM=null;RENDER.home();};
 }
 
 /* ════════════════════════════════════════════════════════════════════
@@ -2087,7 +2510,7 @@ RENDER.insights=function(){
   const hidden=all.filter(r=>{const x=st[r.id]; return x&&(x.s==='done'||(x.s==='snooze'&&x.until>now));});
   const R=all.filter(r=>!hidden.includes(r));
   const acts=R.filter(r=>r.sev!=='info'), infos=R.filter(r=>r.sev==='info');
-  const tot=R.reduce((a,r)=>a+(r.worth||0),0);
+  const tot=insightsTotal(R);
   const TONE={high:['bad','דחוף'],med:['warn','שווה בדיקה'],info:['brand','השלמת נתונים']};
 
   const card=(r,i)=>`<div class="insight sev-${r.sev} rv">
@@ -2113,7 +2536,7 @@ RENDER.insights=function(){
       ${tot>1000?`<div class="card" style="margin:22px auto 0;max-width:520px;text-align:center">
         <div class="eyebrow">שווי כל התובנות</div>
         <div style="font-size:38px;font-weight:800;letter-spacing:-1.6px;color:var(--ok);margin:4px 0 2px">${fmt(tot)}</div>
-        <div style="font-size:13.5px;color:var(--ink-2)">מצטבר עד מועד המשיכה של כל קופה. התובנה הראשונה היא המשתלמת ביותר.</div></div>`:''}
+        <div style="font-size:13.5px;color:var(--ink-2)">מצטבר עד מועד המשיכה של כל קופה. כשיש שתי דרכים לשפר את אותה קופה, נספרת רק הגדולה.</div></div>`:''}
     </div>
     ${acts.length?acts.map(card).join(''):`<div class="card" style="background:var(--ok-soft);border-color:color-mix(in srgb,var(--ok) 26%,transparent)">
       <div style="font-size:19px;font-weight:800;color:var(--ok)">אין פעולה פתוחה</div>
@@ -2455,7 +2878,7 @@ RENDER.funds=function(){
     const flags=[...new Set(g.rows.flatMap(r=>fundFlags(r.f).filter(x=>x[0]!=='ok').map(x=>x[0]+'|'+x[1])))];
     const linked=g.rows.map(r=>mktRow(r.f.mkt)).filter(Boolean);
     const bestRank=linked.length?linked.reduce((a,r)=>(r.rank!=null&&(a==null||r.rank<a.rank))?r:a,null):null;
-    return `<div class="card rv" style="cursor:pointer" data-open="${gi}" data-owner="${esc(owner||g.own)}">
+    return `<div class="card rv" style="cursor:pointer" data-open="${gi}" data-owner="${esc(owner||'')}">
       <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start">
         <div style="min-width:0">
           <div style="font-weight:800;font-size:17.5px;letter-spacing:-.4px;line-height:1.3">${esc(g.name||'ללא שם')}${ownTag(g.own)}</div>
@@ -2465,7 +2888,7 @@ RENDER.funds=function(){
       </div>
       <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-top:14px">
         <div style="font-size:25px;font-weight:800;letter-spacing:-1px">${fmt(b)}</div>
-        <div style="display:flex;align-items:center;gap:10px">${spark(groupSeries(g.own,g.name),58,24,'var(--brand)')}
+        <div style="display:flex;align-items:center;gap:10px">${spark(groupSeries(g),58,24,'var(--brand)')}
           <span style="font-size:13px;font-weight:700;color:var(--ink-2)">${Math.round(eq)}% מניות</span></div>
       </div>
       <div style="height:8px;border-radius:5px;background:var(--surface-3);overflow:hidden;margin:10px 0 12px">
@@ -2503,12 +2926,13 @@ RENDER.funds=function(){
       <button class="btn" data-add="me">${svgi('plus',2.2)}הוסף קופה</button>
       ${hasPartner()||S.settings.nameP?`<button class="btn ghost" data-add="p">קופה של ${esc(ownerName('p'))}</button>`:''}
       <button class="btn ghost" data-add="j">קופה משותפת</button>
+      <button class="btn ghost" onclick="openMislaka()">קליטה מקובץ המסלקה</button>
       ${!S.funds.length?`<button class="btn ghost" id="fSeed">מלא דוגמה</button>`:''}
     </div>
     <details class="adv" style="margin-top:18px"><summary>מדריך קצר — דמי ניהול, % מניות ותשואה</summary>
-      <div class="note"><b>שני סוגי דמי ניהול:</b> <b>מצבירה</b> נגבה כל שנה מכל הכסף שצברת (המקסימום החוקי 1.05% בפנסיה, 2% בגמל/השתלמות) — זה הרכיב שכואב לאורך זמן. <b>מהפקדה</b> נגבה רק מכל הפקדה חדשה (מקסימום 6% בפנסיה) — רלוונטי רק אם עדיין מפקידים. שניהם מופיעים בדוח השנתי ובאתר הקופה.</div>
+      <div class="note"><b>שני סוגי דמי ניהול:</b> <b>מצבירה</b> נגבה כל שנה מכל הכסף שצברת (המקסימום החוקי: 0.5% בקרן פנסיה מקיפה, 1.05% בקופת גמל ובגמל להשקעה, 2% בקרן השתלמות) — זה הרכיב שכואב לאורך זמן. <b>מהפקדה</b> נגבה רק מכל הפקדה חדשה (מקסימום 6% בפנסיה) — רלוונטי רק אם עדיין מפקידים. שניהם מופיעים בדוח השנתי ובאתר הקופה.</div>
       <div class="note"><b>עמודת "% מניות"</b> — כל מסלול מגיע עם חשיפה מנייתית מוגדרת מראש, והמספר האפור בשדה הוא ברירת המחדל. אם שייכת את הקופה למסלול בשוק, אפשר למשוך את החשיפה בפועל בלחיצה — וזה תמיד מדויק יותר משם המסלול.</div>
-      <div class="note brand"><b>אין לך את התשואה השנתית?</b> אפשר להשאיר ריק — היא לא משפיעה על שום חישוב חוץ מהנחת התשואה בתחזית. אם שייכת את הקופה לשוק, הנתון מוצג ממילא בלשונית הדירוג.</div>
+      <div class="note brand"><b>מאיפה הנחת התשואה בתחזית?</b> מ-% המניות של כל קופה: 4% בשנה לכסף בלי מניות, 7% לכסף שכולו במניות, ואז מורידים את דמי הניהול. תשואות עבר לא נכנסות לתחזית, כי שנה טובה הייתה מנפחת אותה. אפשר לבדוק הנחה אחרת בסימולטור.</div>
     </details>`;
 
   el.querySelectorAll('[data-fown]').forEach(b=>b.onclick=()=>{FOWNER=b.dataset.fown;RENDER.funds();});
@@ -2554,7 +2978,8 @@ function openFundSheet(gi,owner){
       </div>
       <details class="adv"><summary>מתקדם</summary>
         ${row('% מניות','ריק = לפי שם המסלול. דייק לפי הדוח הרבעוני או משוך מהשוק',numi(i,'eq',f.eq,TRACKDEF[f.track]?TRACKDEF[f.track].eq:50))}
-        ${row('תשואה שנתית %','משפיע רק על הנחת התשואה בתחזית',numi(i,'ret',f.ret))}
+        ${row('תשואה שנתית %','לידיעה בלבד. התחזית נשענת על % המניות ולא על תשואות עבר',numi(i,'ret',f.ret))}
+        ${f.ytd!=null?`<div class="note">לפי קובץ המסלקה מ-${esc(ymShow(String(f.asof||'').slice(0,4)+'-'+String(f.asof||'').slice(4,6)))}, התשואה נטו שדווחה היא ${pct(+f.ytd)}. הדיווח הוא מתחילת השנה, ולא ל-12 חודשים.</div>`:''}
       </details></div>`;
   };
   openSheet(`
@@ -2602,6 +3027,7 @@ function openFundSheet(gi,owner){
     const i=+b.dataset.pullfee,mr=mktRow(S.funds[i].mkt);
     if(mr&&mr.fee!=null){S.funds[i].fee=mr.fee; re(); toast('דמי הניהול עודכנו לממוצע המדווח');}});
   $('#shAdd').onclick=()=>{
+    if(!(g.name||'').trim()){toast('קודם נותנים שם לקופה, ואז מוסיפים מסלול','clock');return;}
     const last=g.rows[g.rows.length-1];
     S.funds.splice(last.i+1,0,{own:g.own,name:g.name,type:g.type,track:'כללי',bal:0,dep:0,
       fee:last.f.fee||0,feeDep:last.f.feeDep||0,ret:0,opened:last.f.opened,yrs:last.f.yrs});
@@ -2627,7 +3053,7 @@ function openFundSheet(gi,owner){
 /* בורר מסלול-שוק לקופה */
 function pickTrackForFund(fundIdx,after){
   const f=S.funds[fundIdx]; if(!f)return;
-  const guessCat={'קרן השתלמות':'קרן השתלמות','קרן פנסיה':'קרן פנסיה מקיפה','גמל להשקעה':'גמל להשקעה','תיק פרטי':''}[f.type]||'';
+  const guessCat={'קרן השתלמות':'קרן השתלמות','קרן פנסיה':'קרן פנסיה מקיפה','קופת גמל':'קופת גמל (תגמולים)','גמל להשקעה':'גמל להשקעה','תיק פרטי':''}[f.type]||'';
   let cat=guessCat;
   const render=q=>{
     const res=mktSearch(q,cat,40);
@@ -2714,7 +3140,7 @@ RENDER.profile=function(){
           .map(c=>`<div class="card"><h4 style="margin:0 0 6px;font-size:16.5px;font-weight:800">${c[0]}</h4>
             <p style="margin:0;color:var(--ink-2);font-size:14px;line-height:1.6">${c[1]}</p></div>`).join('')}
       </div>`;
-      $('#qStart').onclick=()=>{QIDX=Math.min(answered,QUESTIONS.length-1);RENDER.profile();};
+      $('#qStart').onclick=()=>{QIDX=Math.max(0,QUESTIONS.findIndex(q=>A[q.id]===undefined));RENDER.profile();};
       return;
     }
     /* מסך תוצאות */
@@ -2824,12 +3250,377 @@ function monthlyBanner(){
   const last=(S.snapshots||[]).filter(x=>x.total>0).slice(-1)[0];
   return `<div class="card" style="background:var(--brand-soft);border-color:color-mix(in srgb,var(--brand) 30%,transparent);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center">
     <div style="min-width:0"><div style="display:flex;align-items:center;gap:9px;font-weight:800;font-size:16.5px;color:var(--violet-800)">
-      <span class="hico" style="background:var(--brand);color:#fff">${svgi('calendar',2)}</span>הגיע הזמן לעדכון החודשי</div>
+      <span class="hico" style="background:none;color:var(--brand)">${svgi('calendar',2)}</span>הגיע הזמן לעדכון החודשי</div>
       <div style="font-size:13.5px;color:var(--ink-2);margin-top:5px">עדכן את היתרות, משוך את נתוני השוק החדשים, וראה מה השתנה${last?` מאז ${last.ym.split('-')[1]}/${last.ym.split('-')[0].slice(2)}`:''}.</div></div>
     <button class="btn violet" id="mUpdate" style="white-space:nowrap">התחל עדכון</button></div>`;
 }
+/* ════════════════════════════════════════════════════════════════════
+   קובץ המסלקה הפנסיונית
+   הקובץ נקרא כאן, בדפדפן. הוא לא נשמר ולא נשלח לשום מקום.
+   שמות השדות לפי ההגדרה הרשמית של ממשק אחזקות (גרסה 008, רשות שוק ההון).
+   נשמרים רק: סכומים, דמי ניהול, מסלול, תאריכים ו-4 ספרות אחרונות של החשבון.
+   ════════════════════════════════════════════════════════════════════ */
+const MIS_TYPE={1:'ביטוח מנהלים',2:'קרן פנסיה',3:'קופת גמל',4:'קרן השתלמות',5:'תיק פרטי',9:'גמל להשקעה'};
+const MIS_SKIP={6:'ביטוח סיכון, בלי חיסכון',7:'ביטוח חיים למשכנתה, בלי חיסכון',8:'ביטוח קבוצתי, בלי חיסכון',10:'חיסכון לכל ילד. הכסף של הילד, ולכן לא נספר'};
+const LSMIS=LS+'_pre_mislaka';
+
+/* ── ZIP, כולל סיסמה (ZipCrypto ו-AES) ── */
+const CRCT=(()=>{const t=new Uint32Array(256); for(let i=0;i<256;i++){let c=i; for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1; t[i]=c>>>0;} return t;})();
+const crc32=b=>{let c=0xFFFFFFFF; for(let i=0;i<b.length;i++)c=CRCT[(c^b[i])&255]^(c>>>8); return (c^0xFFFFFFFF)>>>0;};
+function misErr(msg,pw){const e=new Error(msg); e.pw=pw; e.mis=1; return e;}
+function zipList(u){
+  const d=new DataView(u.buffer,u.byteOffset,u.byteLength); let e=u.length-22;
+  while(e>=0&&d.getUint32(e,true)!==0x06054b50)e--;
+  if(e<0)throw misErr('קובץ ה-ZIP פגום או לא ירד עד הסוף. מורידים אותו שוב.');
+  const n=d.getUint16(e+10,true); let p=d.getUint32(e+16,true); const out=[];
+  for(let i=0;i<n;i++){
+    if(p+46>u.length||d.getUint32(p,true)!==0x02014b50)throw misErr('קובץ ה-ZIP פגום או לא ירד עד הסוף. מורידים אותו שוב.');
+    const nl=d.getUint16(p+28,true),xl=d.getUint16(p+30,true),cl=d.getUint16(p+32,true);
+    const o={flag:d.getUint16(p+8,true),method:d.getUint16(p+10,true),time:d.getUint16(p+12,true),crc:d.getUint32(p+16,true),
+      csize:d.getUint32(p+20,true),usize:d.getUint32(p+24,true),off:d.getUint32(p+42,true),name:new TextDecoder().decode(u.subarray(p+46,p+46+nl))};
+    for(let x=p+46+nl,end=x+xl;x+4<=end;){const id=d.getUint16(x,true),sz=d.getUint16(x+2,true); if(id===0x9901)o.aes={ver:d.getUint16(x+4,true),strength:u[x+8],method:d.getUint16(x+9,true)}; x+=4+sz;}
+    const lo=o.off; if(lo+30>u.length)throw misErr('קובץ ה-ZIP פגום או לא ירד עד הסוף. מורידים אותו שוב.');
+    const s=lo+30+d.getUint16(lo+26,true)+d.getUint16(lo+28,true); o.data=u.subarray(s,s+o.csize);
+    out.push(o); p+=46+nl+xl+cl;
+  }
+  return out;
+}
+async function inflateRaw(b){
+  if(typeof DecompressionStream==='undefined')throw misErr('הדפדפן הזה ישן מדי לפתיחת ZIP. מעדכנים אותו, או פותחים את ה-ZIP במחשב ובוחרים כאן את קובצי ה-XML.');
+  return new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
+}
+function zipCrypto(o,pw){
+  let a=0x12345678,b=0x23456789,c=0x34567890;
+  const up=x=>{a=(CRCT[(a^x)&255]^(a>>>8))>>>0; b=(Math.imul((b+(a&255))>>>0,134775813)+1)>>>0; c=(CRCT[(c^(b>>>24))&255]^(c>>>8))>>>0;};
+  pw.forEach(up); const out=new Uint8Array(o.data.length);
+  for(let i=0;i<out.length;i++){const t=(c|2)&0xFFFF; out[i]=o.data[i]^((Math.imul(t,t^1)>>>8)&255); up(out[i]);}
+  if(out[11]!==(o.flag&8?o.time>>>8:o.crc>>>24))throw misErr('הסיסמה לא נכונה',1);
+  return out.subarray(12);
+}
+async function zipAes(o,pw){
+  if(!(window.crypto&&crypto.subtle))throw misErr('פתיחת קובץ עם סיסמה עובדת רק באתר עצמו (https).');
+  const kl=[0,16,24,32][o.aes.strength],sl=kl/2,D=o.data;
+  const k0=await crypto.subtle.importKey('raw',pw,'PBKDF2',false,['deriveBits']);
+  const dk=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt:D.slice(0,sl),iterations:1000,hash:'SHA-1'},k0,(kl*2+2)*8));
+  if(dk[kl*2]!==D[sl]||dk[kl*2+1]!==D[sl+1])throw misErr('הסיסמה לא נכונה',1);
+  const body=D.slice(sl+2,D.length-10);
+  const hk=await crypto.subtle.importKey('raw',dk.slice(kl,kl*2),{name:'HMAC',hash:'SHA-1'},false,['sign']);
+  const mac=new Uint8Array(await crypto.subtle.sign('HMAC',hk,body));
+  for(let i=0;i<10;i++)if(mac[i]!==D[D.length-10+i])throw misErr('הסיסמה לא נכונה, או שהקובץ פגום',1);
+  /* המונה ב-ZIP הוא little-endian וב-WebCrypto הוא הפוך, ולכן מצפינים מונה-מונה */
+  const ck=await crypto.subtle.importKey('raw',dk.slice(0,kl),'AES-CBC',false,['encrypt']),iv=new Uint8Array(16),n=Math.ceil(body.length/16);
+  for(let s=0;s<n;s+=2048)await Promise.all(Array.from({length:Math.min(2048,n-s)},async(_,j)=>{
+    const i=s+j,ctr=new Uint8Array(16); new DataView(ctr.buffer).setUint32(0,i+1,true);
+    const ks=new Uint8Array(await crypto.subtle.encrypt({name:'AES-CBC',iv},ck,ctr));
+    for(let q=i*16,e=Math.min(q+16,body.length),z=0;q<e;q++,z++)body[q]^=ks[z];
+  }));
+  return body;
+}
+async function zipOpen(o,pw){
+  let b=o.data,m=o.method;
+  if(o.flag&1){
+    if(!pw.length)throw misErr('הקובץ נעול בסיסמה. מקלידים אותה בשדה הסיסמה ומנסים שוב.',1);
+    if(o.aes){b=await zipAes(o,pw); m=o.aes.method;}else b=zipCrypto(o,pw);
+  }
+  if(m!==0&&m!==8)throw misErr('סוג הדחיסה של ה-ZIP לא נתמך. פותחים אותו במחשב ובוחרים כאן את קובצי ה-XML.');
+  if(m===8)try{b=await inflateRaw(b);}catch(e){if(e.mis)throw e; throw misErr(o.flag&1?'הסיסמה לא נכונה, או שהקובץ פגום':'קובץ ה-ZIP פגום. מורידים אותו שוב.',o.flag&1);}
+  if(!(o.aes&&o.aes.ver===2)&&crc32(b)!==o.crc)throw misErr(o.flag&1?'הסיסמה לא נכונה, או שהקובץ פגום':'קובץ ה-ZIP פגום. מורידים אותו שוב.',o.flag&1);
+  return b;
+}
+function misText(u){
+  if(u[0]===0xFF&&u[1]===0xFE)return new TextDecoder('utf-16le').decode(u);
+  if(u[0]===0xFE&&u[1]===0xFF)return new TextDecoder('utf-16be').decode(u);
+  const m=/encoding=["']([\w-]+)["']/i.exec(String.fromCharCode(...u.subarray(0,200)));
+  try{return new TextDecoder(m?m[1]:'utf-8').decode(u);}catch(e){return new TextDecoder().decode(u);}
+}
+/* כל קובצי ה-XML שבקבצים שנבחרו, גם מתוך ZIP בתוך ZIP */
+async function misCollect(u,name,pw,depth,out){
+  if(u[0]===0x50&&u[1]===0x4B){
+    const L=zipList(u);
+    if(L.some(o=>o.name==='[Content_Types].xml'))throw misErr(`${name} הוא קובץ אקסל. מהמסלקה צריך להוריד את קובץ ה-XML.`);
+    for(const o of L){if(/\/$/.test(o.name)||!o.usize)continue;
+      if(/\.pdf$/i.test(o.name)){out.other++;continue;}
+      if(depth<3)await misCollect(await zipOpen(o,pw),o.name,pw,depth+1,out);}
+    return;
+  }
+  let i=0; if(u[0]===0xEF)i=3; while(i<u.length&&u[i]<33)i++;
+  if(u[i]===0x3C||(u[0]===0xFF&&u[1]===0xFE)||(u[0]===0xFE&&u[1]===0xFF))out.xml.push({name,text:misText(u)});
+  else out.other++;
+}
+
+/* ── קריאת ה-XML ── */
+const mAll=(e,n)=>e?[...e.getElementsByTagNameNS('*',n)]:[];
+const mTxt=(e,n)=>{const x=e&&e.getElementsByTagNameNS('*',n)[0]; return x?x.textContent.trim():'';};
+const mNum=(e,n)=>{const v=parseFloat(mTxt(e,n).replace(/,/g,'')); return isFinite(v)?v:null;};
+const mYM=v=>{const m=/^((?:19|20)\d\d)(0[1-9]|1[0-2])/.exec(v||''); return m?m[1]+'-'+m[2]:'';};
+const mSum=(a,f)=>a.reduce((s,x)=>s+(f(x)||0),0);
+const ymShow=v=>v?v.split('-').reverse().join('/'):'';
+function misParse(x,out){
+  const doc=new DOMParser().parseFromString(x.text,'text/xml');
+  if(doc.getElementsByTagName('parsererror').length)throw misErr(`הקובץ ${x.name} פגום ולא ניתן לקריאה. מורידים אותו שוב.`);
+  if(!doc.documentElement||doc.documentElement.localName!=='Mimshak'||!mAll(doc,'HeshbonOPolisa').length){out.other++;return;}
+  mAll(doc,'YeshutYatzran').forEach(y=>{
+    const co=mTxt(y,'SHEM-YATZRAN'),cid=mTxt(y,'KOD-MEZAHE-YATZRAN');
+    mAll(y,'Mutzar').forEach(mz=>{
+      const kind=mTxt(mz,'SUG-MUTZAR'),cust=mAll(mz,'YeshutLakoach')[0];
+      if(cust){const id=mTxt(cust,'MISPAR-ZIHUY-LAKOACH').replace(/^0+/,''); if(id)out.who.set(id,mTxt(cust,'SHEM-PRATI'));}
+      mAll(mz,'HeshbonOPolisa').forEach(a=>{
+        const p=misAccount(a,kind,co),k=cid+'|'+kind+'|'+p.acct,old=out.acc.get(k);
+        if(!old||p.date>=old.date)out.acc.set(k,p);          /* אותו חשבון בשני קבצים: המאוחר קובע */
+      });
+    });
+  });
+}
+/* כמה שיעורים שונים לאותו מסלול (למשל פיצויים ותגמולים): ממוצע לפי הכסף, עם הערה */
+function misRate(rows,comp){
+  if(!rows.length)return {v:null};
+  const vals=[...new Set(rows.map(r=>r.v))]; if(vals.length===1)return {v:vals[0]};
+  const w=rows.map(r=>r.comp&&r.comp!=='0'?(comp[r.comp]||0):0),t=w.reduce((a,b)=>a+b,0);
+  return {v:+(t?rows.reduce((a,r,i)=>a+r.v*w[i],0)/t:rows.reduce((a,r)=>a+r.v,0)/rows.length).toFixed(4),mix:vals};
+}
+function misAccount(a,kind,co){
+  const st=mTxt(a,'STATUS-POLISA-O-CHESHBON'),acct=mTxt(a,'MISPAR-POLISA-O-HESHBON'),date=mTxt(a,'TAARICH-NECHONUT').slice(0,8);
+  const P={co,kind,type:MIS_TYPE[kind]||'',plan:mTxt(a,'SHEM-TOCHNIT'),acct,last4:acct.replace(/\D/g,'').slice(-4),st,date,warn:[],stop:[],tracks:[]};
+  if(!P.type)P.skip=MIS_SKIP[kind]||'סוג מוצר שהאפליקציה לא מכירה';
+  else if(st==='3')P.skip='החשבון מבוטל'; else if(st==='7')P.skip='תום תקופה';
+  const W=(t,stop)=>{const L=stop?P.stop:P.warn; if(!L.includes(t))L.push(t);};
+  const parts=mAll(a,'PirteiTaktziv'),T=new Map(),comp={},feesM=[];
+  let yit=0,hasYit=false;
+  const status=parts.map(p=>mTxt(p,'STATUS-MAASIK'));
+  if(status.includes('2')&&status.includes('3'))W('הקובץ מפרט גם מעסיקים קודמים וגם סיכום שלהם, ולכן ייתכן שהיתרה נספרה פעמיים',1);
+  parts.forEach(p=>{
+    mAll(p,'PerutMasluleiHashkaa').forEach(m=>{
+      const code=mTxt(m,'KOD-MASLUL-HASHKAA'),name=mTxt(m,'SHEM-MASLUL-HASHKAA'),id=/^\d+$/.test(code)&&+code.slice(-6)>0?String(+code.slice(-6)):'';
+      const k=id||name||'?'; if(!T.has(k))T.set(k,{id,name,bal:0,cur:[],fA:[],fD:[],ytd:null,comp:{}});
+      const t=T.get(k),c=mTxt(m,'KOD-SUG-HAFRASHA'),b=mNum(m,'SCHUM-TZVIRA-BAMASLUL')||0;
+      if(!t.name)t.name=name;
+      if(mTxt(m,'KOD-SUG-MASLUL')==='2')t.cur.push({c,pct:mNum(m,'ACHUZ-HAFKADA-LEHASHKAA')||0,p});
+      else{t.bal+=b; t.comp[c]=(t.comp[c]||0)+b;}
+      const fa=mNum(m,'SHEUR-DMEI-NIHUL-HISACHON'),fd=mNum(m,'SHEUR-DMEI-NIHUL-HAFKADA'),y=mNum(m,'TSUA-NETO');
+      if(fa!=null)t.fA.push({v:fa,comp:c}); if(fd!=null)t.fD.push({v:fd,comp:c}); if(y!=null&&t.ytd==null)t.ytd=y;
+    });
+    mAll(p,'PerutYitrot').forEach(r=>{const v=mNum(r,'TOTAL-CHISACHON-MTZBR'); if(v!=null){hasYit=true; yit+=v; const c=mTxt(r,'KOD-SUG-HAFRASHA'); comp[c]=(comp[c]||0)+v;}});
+    mAll(p,'PerutMivneDmeiNihul').forEach(r=>{
+      const s=mTxt(r,'SUG-HOTZAA'),v=mNum(r,'SHEUR-DMEI-NIHUL'),own=mTxt(r,'KOD-MASLUL-HASHKAA-BAAL-DMEI-NIHUL-YECHUDIIM');
+      if(mTxt(r,'MEAFYENEI-MASLUL-DMEI-NIHUL')==='10'){W('דמי הניהול נקבעים לפי כמה פרמטרים, והקובץ לא נותן אחוז אחד');return;}
+      if((s==='1'||s==='2')&&v!=null)feesM.push({s,v,comp:mTxt(r,'OFEN-HAFRASHA'),id:/^\d+$/.test(own)&&+own.slice(-6)>0?String(+own.slice(-6)):''});
+    });
+  });
+  /* יתרה: סכום המסלולים מול היתרה הכוללת של החשבון */
+  const L=[...T.values()],sum=mSum(L,t=>t.bal); P.total=hasYit?yit:sum;
+  if(hasYit&&Math.abs(sum-yit)>Math.max(50,yit*0.01)){
+    if(sum<1&&L.length===1){L[0].bal=yit; L[0].comp=comp;}
+    else if(sum<1&&!L.length)L.push({id:'',name:'',bal:yit,cur:[],fA:[],fD:[],ytd:null,comp});
+    else W(`סכום המסלולים בקובץ (${fmt(sum)}) שונה מהיתרה הכוללת (${fmt(yit)})`,1);
+  }
+  /* הפקדה: החודש האחרון שדווח, שוטפת בלבד, בלי הרכיב שהולך לביטוח */
+  const E=[]; parts.forEach(p=>mAll(p,'PerutPirteiHafkadaAchrona').forEach(h=>{if(mTxt(h,'SUG-HAFKADA')==='1')E.push({p,h,ym:mYM(mTxt(h,'TAARICH-HAFKADA-ACHARON'))});}));
+  const last=E.map(e=>e.ym).sort().pop()||'',ref=mYM(date)||curYM(); let dep=0; const byC=[];
+  E.filter(e=>e.ym===last).forEach(({p,h})=>{
+    const freq=mTxt(p,'TADIRUT-TASHLUM'),div={1:12,2:6,3:3,4:1}[freq];
+    const D=mAll(h,'PerutHafkadaAchrona').map(r=>({c:mTxt(r,'SUG-HAFRASHA'),v:mNum(r,'SCHUM-HAFKADA-SHESHULAM')||0}));
+    const tot=mNum(h,'TOTAL-HAFKADA'),all=D.length?mSum(D,d=>d.v):(tot||0),near=n=>{const v=mNum(h,n); return v!=null&&Math.abs(v-all)<=1;};
+    if(D.length&&tot!=null&&!near('TOTAL-HAFKADA')&&!near('TOTAL-HAFKADA-ACHRONA'))W(`פירוט ההפקדה (${fmt(all)}) לא מסתכם לסך שדווח (${fmt(tot)})`);
+    if(freq==='5'){W('ההפקדה האחרונה חד פעמית, ולכן לא נספרה כהפקדה חודשית');return;}
+    if(div>1)W(`ההפקדה משולמת פעם ב-${div} חודשים, וחולקה לסכום חודשי`);
+    if(!div&&all)W('הקובץ לא אומר כל כמה זמן מפקידים. הנחתי פעם בחודש');
+    (D.length?D:[{c:'',v:all}]).filter(d=>d.c!=='5'&&d.c!=='11').forEach(d=>{const v=d.v/(div||1); dep+=v; byC.push({p,c:d.c,v});});
+  });
+  if(dep>0&&(st==='2'||st==='6')){W('החשבון לא פעיל, ולכן ההפקדה נרשמה כ-0'); dep=0;}
+  else if(dep>0&&(!last||ymDiff(last,ref)>3)){W(last?`ההפקדה האחרונה הייתה ב-${ymShow(last)}, ולכן ההפקדה החודשית נרשמה כ-0`:'אין תאריך להפקדה האחרונה, ולכן היא לא נספרה'); dep=0;}
+  P.depYM=last; P.dep=dep;
+  L.forEach(t=>{t.dep=0;});
+  if(dep>0){
+    byC.forEach(b=>{
+      const R=L.flatMap(t=>t.cur.filter(q=>q.p===b.p&&q.c===b.c&&q.pct>0).map(q=>({t,w:q.pct}))),s=mSum(R,r=>r.w);
+      const Q=s>0?R:L.map(t=>({t,w:t.bal})),z=mSum(Q,r=>r.w);
+      if(z>0)Q.forEach(r=>{r.t.dep+=b.v*r.w/z;}); else if(L.length)L[0].dep+=b.v;
+      if(!(s>0)&&L.length>1)W('הקובץ לא אומר לאיזה מסלול נכנסת ההפקדה. חילקתי אותה לפי היתרות');
+    });
+  }
+  /* דמי ניהול: השיעור השנתי מההסכם, בבקרה מול מה שנגבה בפועל בחודש הדיווח */
+  const mon=mAll(a,'HotzaotBafoalLehodeshDivoach').map(h=>mNum(h,'SHEUR-DMEI-NIHUL-TZVIRA')).filter(v=>v>0);
+  const y0=mNum(mAll(a,'Tsua')[0],'SHEUR-TSUA-NETO');
+  L.forEach(t=>{
+    const pick=s=>{const R=feesM.filter(r=>r.s===s),own=t.id?R.filter(r=>r.id===t.id):[],gen=R.filter(r=>!r.id); return own.length?own:gen;};
+    const cw=Object.keys(t.comp).length?t.comp:comp;
+    let A=misRate(pick('1'),cw),D=misRate(pick('2'),cw);
+    if(A.v==null||(!A.v&&t.fA.some(f=>f.v>0)))A=misRate(t.fA,cw);
+    if(D.v==null||(!D.v&&t.fD.some(f=>f.v>0)))D=misRate(t.fD,cw);
+    if(A.mix)W(`יש כמה שיעורי דמי ניהול מצבירה (${A.mix.join('%, ')}%). נרשם ממוצע`);
+    if(D.mix)W(`יש כמה שיעורי דמי ניהול מהפקדה (${D.mix.join('%, ')}%). נרשם ממוצע`);
+    if(A.v>2){W(`דמי ניהול מצבירה של ${A.v}% גבוהים מהמותר בחוק, ולכן לא נקלטו`); A.v=null;}
+    if(D.v>6){W(`דמי ניהול מהפקדה של ${D.v}% גבוהים מהמותר בחוק, ולכן לא נקלטו`); D.v=null;}
+    if(A.v!=null&&mon.length===1){const y=mon[0]*12; if(Math.abs(y-A.v)>Math.max(0.06,A.v*0.3))W(`בחודש הדיווח נגבו דמי ניהול בקצב של ${y.toFixed(2)}% בשנה, מול ${A.v}% שרשומים בהסכם. שווה לבדוק מול הגוף המנהל`);}
+    t.fee=A.v; t.feeDep=D.v; if(t.ytd==null)t.ytd=y0;
+  });
+  /* ותק */
+  const first=mYM(mTxt(a,'TAARICH-HITZTARFUT-RISHON')),join=mYM(mTxt(a,'TAARICH-HITZTARFUT-MUTZAR'));
+  P.opened=first&&(!join||first<=join)?first:join;
+  const liq=mAll(a,'NesilutTag').map(n=>mYM(mTxt(n,'MOED-NEZILUT-TAGMULIM'))).filter(Boolean).sort().pop();
+  if(kind==='4'&&liq&&P.opened){
+    const at=v=>(+v.slice(0,4)+6)+v.slice(4),fit=v=>v&&Math.abs(ymDiff(at(v),liq))<=2;
+    if(!fit(P.opened)&&fit(join))P.opened=join;      /* התאריך שמתאים למועד הנזילות שבקובץ */
+    const e=at(P.opened); if(!fit(P.opened))W(`לפי הקובץ הקרן נזילה ב-${ymShow(liq)}, ולפי תאריך ההצטרפות ב-${ymShow(e)}. שווה לבדוק`);}
+  if(kind==='2'&&mTxt(a,'PENSIA-VATIKA-O-HADASHA')==='1')W('קרן פנסיה ותיקה: הקצבה נקבעת לפי זכויות ולא לפי יתרה, ולכן התחזית כאן לא מתאימה לה');
+  if(kind==='1')W('בביטוח מנהלים יש לפעמים מקדם קצבה מובטח. לא מעבירים כסף משם בלי לבדוק אותו');
+  P.tracks=L.filter(t=>t.bal>=1||t.dep>=1);
+  if(!P.skip&&!P.tracks.length)P.skip='אין בו יתרה ואין הפקדות';
+  return P;
+}
+
+/* ── שיוך: למסלול בשוק ולשורה קיימת באפליקציה ── */
+const MIS_GEN=/^(בעמ|חברה|חברת|לניהול|ניהול|קופות|קופת|קרנות|קרן|גמל|וגמל|פנסיה|ופנסיה|פנסיוני|לביטוח|ביטוח|השתלמות|להשקעה|השקעה|השקעות|בית|מקיפה|כללית|חדשה|ישראל|הישראלית|קבוצת|תגמולים|פיצויים|בניהול|מסלול)$/;
+const misWords=t=>String(t||'').replace(/["'׳״.]/g,'').split(/[^֐-׿a-zA-Z0-9]+/).filter(w=>w.length>1&&!MIS_GEN.test(w));
+const misSame=(a,b)=>{const B=misWords(b); return misWords(a).some(w=>B.some(z=>z===w||(w.length>3&&z.length>3&&(z.startsWith(w)||w.startsWith(z)))));};
+const MIS_CAT={'קרן השתלמות':['קרן השתלמות'],'קרן פנסיה':['קרן פנסיה מקיפה','קרן פנסיה כללית'],'גמל להשקעה':['גמל להשקעה'],'קופת גמל':['קופת גמל (תגמולים)','מרכזית לפיצויים']};
+function misMarket(P,t){
+  const cats=MIS_CAT[P.type]; if(!t.id||!cats)return null;
+  const r=mktRow({id:t.id,src:P.type==='קרן פנסיה'?'p':'g'});
+  return r&&cats.includes(r.cat)&&misSame(P.co+' '+P.plan+' '+t.name,r.mgr+' '+r.ctrl)?r:null;
+}
+function misTrack(n){
+  const t=String(n||'').replace(/["'׳״]/g,'').replace(/בני/g,'');
+  if(/s\s*&?\s*p|500/i.test(t))return 'עוקב מדד S&P 500';
+  if(/(מדד|עוקב|מחקה|פסיבי)/.test(t)&&/(עולמי|world|msci)/i.test(t))return 'עוקב מדד עולמי';
+  if(/50\s*(-|–|עד)\s*60|60\s*(-|–)\s*50/.test(t))return 'תלוי גיל — 50 עד 60';
+  if(/(עד|מתחת ל)\s*-?\s*(גיל\s*)?50|50\s*ומטה/.test(t))return 'תלוי גיל — עד 50';
+  if(/60\s*(ומעלה|\+|פלוס)|(מעל|מ)\s*-?\s*(גיל\s*)?60/.test(t))return 'תלוי גיל — 60 ומעלה';
+  if(/ללא מניות|בלי מניות|כספי|שקלי/.test(t))return 'אג״ח / אשראי (ללא מניות)';
+  if(/עד\s*25/.test(t))return 'אג״ח ומניות — עד 25% מניות';
+  if(/סולידי|אגח|אשראי/.test(t))return 'סולידי / אג״ח';
+  if(/מניות|מנייתי|מניתי/.test(t))return 'מנייתי';
+  return /כללי/.test(t)?'כללי':'אחר';
+}
+function misMatch(L,own){
+  const C=[];
+  L.forEach((x,n)=>S.funds.forEach((f,i)=>{
+    const o=ownerOf(f); if(o!==own&&o!=='j')return;
+    const gemel=f.type==='גמל להשקעה'&&x.P.type==='קופת גמל'; if(f.type!==x.P.type&&!gemel)return;
+    const acc=f.acct&&f.acct===x.P.last4,mk=x.mr&&f.mkt&&String(f.mkt.id)===x.mr.id,co=misSame(f.name,x.P.co+' '+(x.mr?x.mr.mgr:''));
+    if(!acc&&!mk&&!co)return;
+    let s=(acc?50:0)+(mk?40:0)+(co?20:0)-(gemel?8:0)-(f.acct&&!acc?30:0);
+    if(f.trk&&f.trk===x.t.id)s+=40;
+    if(f.track===x.track||(TRACKDEF[f.track]&&Math.abs(fundEq(f)-x.eq)<=10))s+=12;
+    if(f.bal>0&&Math.abs(f.bal-x.t.bal)<=f.bal*0.2)s+=8;
+    if(s>=20)C.push({n,i,s});
+  }));
+  const un=new Set(),ui=new Set();
+  C.sort((a,b)=>b.s-a.s).forEach(c=>{if(un.has(c.n)||ui.has(c.i))return; un.add(c.n); ui.add(c.i); L[c.n].to=c.i;});
+}
+/* מה ישתנה בשורה. ערך שלא היה בקובץ נשאר כמו שהוא */
+function misPatch(x,f){
+  const {P,t,mr}=x,r2=v=>Math.round(v*100)/100,p={bal:Math.round(t.bal),dep:Math.round(t.dep)};
+  if(t.fee!=null)p.fee=r2(t.fee); if(t.feeDep!=null)p.feeDep=r2(t.feeDep);
+  if(P.opened&&(!f||!f.opened||P.type==='קרן השתלמות'))p.opened=P.opened;
+  p.type=P.type;
+  if(!f||(x.track!=='אחר'&&f.track!==x.track&&Math.abs((TRACKDEF[f.track]||{eq:50}).eq-TRACKDEF[x.track].eq)>10))p.track=x.track;
+  if(mr){p.mkt={src:mr.src,id:mr.id}; if(mr.eq!=null)p.eq=Math.round(mr.eq);}
+  else if(f&&p.track)p.eq=undefined;
+  p.acct=P.last4; p.trk=t.id||undefined; p.asof=P.date;
+  if(t.ytd!=null)p.ytd=t.ytd;
+  return p;
+}
+function misNewName(x,own,used){
+  const w=misWords(x.P.co),n=(x.mr&&misWords(x.mr.mgr)[0])||w[0]||x.P.co||'קופה',clash=(m,a)=>m===n+'|'+x.P.type&&a!==x.P.last4;
+  const hit=S.funds.some(f=>ownerOf(f)===own&&clash((f.name||'').trim()+'|'+f.type,f.acct||''))||used.some(u=>clash(u.n+'|'+u.t,u.a));
+  used.push({n,t:x.P.type,a:x.P.last4});
+  return hit?`${n} ${x.P.last4}`:n;
+}
+
+/* ── המסכים ── */
+let MIS=null;
+function openMislaka(){
+  const nm=S.settings.nameMe||'שלי',np=S.settings.nameP||'בן או בת הזוג';
+  openModal(`<h3>עדכון מקובץ המסלקה</h3>
+    <p class="mis-p">בוחרים את הקובץ שהגיע מהמסלקה הפנסיונית. לפני שמשהו משתנה תראה כאן מה היה ומה יהיה, ותאשר.</p>
+    <div class="field"><label>של מי הקובץ</label><select id="misOwn"><option value="">בחירה</option><option value="me">${esc(nm)}</option><option value="p">${esc(np)}</option></select></div>
+    <div class="field"><label>הקובץ <span class="sub">ZIP או XML, אפשר כמה יחד</span></label><input type="file" id="misFile" multiple accept=".zip,.xml,.dat,application/zip,text/xml"></div>
+    <div class="field"><label>סיסמה <span class="sub">רק אם הקובץ נעול. היא לא נשמרת</span></label><input type="password" id="misPw" autocomplete="off"></div>
+    <div class="note warn" id="misErr" role="alert" hidden></div>
+    <div class="btnrow"><button class="btn block" id="misGo">קרא את הקובץ</button></div>
+    <details class="adv" style="margin-top:14px"><summary>איך משיגים את הקובץ</summary>
+      <div class="note">באתר swiftness.co.il מבקשים דוח על כל הגופים, ומורידים אותו כ-XML. אפשר גם להירשם לקבלה קבועה למייל. לכל אחד מבני הזוג צריך בקשה נפרדת.</div></details>
+    <div class="note"><b>פרטיות:</b> הקובץ נקרא במכשיר הזה בלבד ולא נשמר. לאפליקציה נכנסים סכומים, דמי ניהול, מסלולים, תאריכים ו-4 הספרות האחרונות של החשבון. תעודת זהות, כתובת ומוטבים לא נשמרים.</div>`,true);
+  $('#misGo').onclick=misRead;
+}
+async function misRead(){
+  const er=$('#misErr'),b=$('#misGo'),say=t=>{er.hidden=!t; er.textContent=t||'';};
+  const own=$('#misOwn').value,files=[...$('#misFile').files]; say('');
+  if(!own)return say('צריך לבחור של מי הקובץ.');
+  if(!files.length)return say('צריך לבחור קובץ.');
+  b.disabled=true; b.innerHTML='<span class="spin"></span>&nbsp;קורא';
+  try{
+    const pw=new TextEncoder().encode($('#misPw').value),out={xml:[],other:0,acc:new Map(),who:new Map()};
+    for(const f of files)await misCollect(new Uint8Array(await f.arrayBuffer()),f.name,pw,0,out);
+    out.xml.forEach(x=>misParse(x,out));
+    if(!out.acc.size)throw misErr(out.other&&!out.xml.length?'לא נמצא כאן קובץ XML. PDF ואקסל של המסלקה לא נקראים, צריך להוריד את ה-XML.':'זה לא קובץ אחזקות של המסלקה.');
+    if(out.who.size>1)throw misErr('בקבצים יש יותר מאדם אחד. מעלים כל פעם קבצים של אדם אחד.');
+    if(!MKT)try{b.innerHTML='<span class="spin"></span>&nbsp;טוען נתוני שוק'; await fetchMarket();}catch(e){}
+    misReview([...out.acc.values()],own,[...out.who.values()][0]||'');
+  }catch(e){say(e.mis?e.message:'הקובץ לא נקרא: '+e.message); if(e.pw)$('#misPw').focus();}
+  if(b.isConnected){b.disabled=false; b.textContent='קרא את הקובץ';}
+}
+function misReview(acc,own,who){
+  const L=[]; acc.filter(P=>!P.skip).forEach(P=>P.tracks.forEach(t=>{
+    const mr=misMarket(P,t),track=misTrack(t.name||(mr&&mr.name)); L.push({P,t,mr,track,eq:mr&&mr.eq!=null?mr.eq:TRACKDEF[track].eq,to:'new'});}));
+  misMatch(L,own); L.forEach(x=>{if(x.P.stop.length)x.to='skip';});
+  MIS={L,own,who,skip:acc.filter(P=>P.skip)};
+  misDraw();
+}
+const misOpt=i=>{const f=S.funds[i]; return `${f.name||'ללא שם'}, ${f.type}, ${f.track}, ${fmt(f.bal||0)}`;};
+function misDiff(x){
+  if(x.to==='skip')return '<p class="mis-p">לא ייכנס לאפליקציה.</p>';
+  const f=x.to==='new'?null:S.funds[x.to],p=misPatch(x,f),pc=v=>(+v).toFixed(2)+'%',R=[];
+  const row=(k,l,s)=>{if(!(k in p)||(k==='eq'&&p.eq===undefined))return; const a=f?f[k]:undefined,has=a!==undefined&&a!==null&&a!=='',same=has&&String(a)===String(p[k]);
+    R.push(`<div class="mis-r${same?' same':''}"><span>${l}</span><span>${f&&!same?(has?`<s>${esc(s(a))}</s>`:'<i>חסר</i>'):''}<b>${esc(s(p[k]))}</b></span></div>`);};
+  row('bal','יתרה',fmt); row('dep','הפקדה חודשית',fmt); row('fee','דמי ניהול מצבירה',pc); row('feeDep','דמי ניהול מהפקדה',pc);
+  row('track','מסלול',v=>v); row('eq','מניות',v=>Math.round(v)+'%'); row('opened','תאריך פתיחה',ymShow);
+  if(f&&f.type!==p.type)row('type','סוג',v=>v);
+  return R.join('');
+}
+function misDraw(){
+  const {L,own,who,skip}=MIS,d=v=>v.length>=8?`${+v.slice(6,8)}.${+v.slice(4,6)}.${v.slice(0,4)}`:'';
+  const cand=S.funds.map((f,i)=>i).filter(i=>{const o=ownerOf(S.funds[i]); return o===own||o==='j';});
+  const taken=L.map(x=>x.to).filter(t=>t!=='new'&&t!=='skip'),dup=taken.some((t,i)=>taken.indexOf(t)!==i);
+  const miss=cand.filter(i=>!taken.includes(i)),n=L.filter(x=>x.to!=='skip').length,tot=mSum(L,x=>x.to==='skip'?0:x.t.bal);
+  const top=$('#modalBox').scrollTop;
+  openModal(`<h3>מה ישתנה</h3>
+    <p class="mis-p">${who?`הקובץ על שם <b>${esc(who)}</b>, ונכנס אל <b>${esc(ownerName(own))}</b>. `:''}${n===1?'שורה אחת':n+' שורות'} שמסתכמות ב-<b>${fmt(tot)}</b>. עדיין לא השתנה דבר.</p>
+    ${L.map((x,k)=>`<section class="mis"><h4>${esc(x.P.co)}</h4>
+      <p class="mis-p">${esc(x.P.type)}, ${esc(x.t.name||'מסלול לא ידוע')}${x.P.last4?`, חשבון שמסתיים ב-<bdi>${esc(x.P.last4)}</bdi>`:''}${d(x.P.date)?`. נכון ל-${d(x.P.date)}`:''}</p>
+      <select data-mis="${k}" aria-label="לאן נכנסת השורה">${cand.map(i=>`<option value="${i}" ${x.to===i?'selected':''}>מעדכן: ${esc(misOpt(i))}</option>`).join('')}
+        <option value="new" ${x.to==='new'?'selected':''}>קופה חדשה</option><option value="skip" ${x.to==='skip'?'selected':''}>לא להכניס</option></select>
+      ${misDiff(x)}
+      ${x.P.stop.map(w=>`<div class="note bad">${esc(w)}. השורה לא תיכנס אלא אם תבחר אחרת.</div>`).join('')}
+      ${(L.findIndex(y=>y.P===x.P)===k?x.P.warn:[]).map(w=>`<div class="note warn">${esc(w)}.</div>`).join('')}
+      ${x.to!=='skip'&&x.t.fee==null?`<div class="note warn">${x.to!=='new'&&S.funds[x.to].fee!=null?'דמי הניהול מצבירה לא נקלטו מהקובץ, ולכן נשאר הערך הקודם.':'דמי הניהול מצבירה לא נקלטו מהקובץ. עד שתשלים אותם בכרטיס הקופה, החישוב מתייחס אליהם כאל 0 והתחזית יוצאת גבוהה מדי.'}</div>`:''}
+      ${MIS_CAT[x.P.type]&&!x.mr?`<div class="note">המסלול לא זוהה בנתוני השוק. אפשר לשייך אותו ידנית מכרטיס הקופה.</div>`:''}</section>`).join('')||'<div class="empty">אין בקובץ חשבון שאפשר להכניס.</div>'}
+    ${skip.length?`<div class="note"><b>לא נכנסו:</b> ${skip.map(P=>`${esc(P.co)}${P.last4?` (${esc(P.last4)})`:''}: ${esc(P.skip)}`).join('. ')}.</div>`:''}
+    ${miss.length?`<div class="note"><b>לא מופיעות בקובץ, ויישארו כמו שהן:</b> ${miss.map(i=>esc(misOpt(i))).join('. ')}.</div>`:''}
+    ${dup?'<div class="note bad">שתי שורות מהקובץ מעדכנות את אותה קופה. צריך לשנות אחת מהן.</div>':''}
+    <div class="btnrow"><button class="btn block" id="misOk" ${dup||!n?'disabled':''}>${n===1?'עדכן שורה אחת':`עדכן ${n} שורות`}</button>
+      <button class="btn ghost block" onclick="closeModal()">בטל</button></div>`,true);
+  $('#modalBox').scrollTop=top;
+  $$('[data-mis]').forEach(s=>s.onchange=()=>{const v=s.value; MIS.L[+s.dataset.mis].to=v==='new'||v==='skip'?v:+v; misDraw();});
+  $('#misOk').onclick=misApply;
+}
+function misApply(){
+  const {L,own}=MIS,prev=goodSnaps().filter(x=>x.ym<curYM()).slice(-1)[0],used=[];
+  try{localStorage.setItem(LSMIS,JSON.stringify({ts:Date.now(),raw:JSON.stringify(S)}));}
+  catch(e){toast('אין מקום לשמור עותק של הנתונים הקודמים, ולכן לא עדכנתי','clock');return;}
+  const fresh=[];
+  L.forEach(x=>{
+    if(x.to==='skip')return;
+    if(x.to==='new')fresh.push(Object.assign({own,name:misNewName(x,own,used)},misPatch(x,null)));
+    else Object.assign(S.funds[x.to],misPatch(x,S.funds[x.to]));
+  });
+  S.funds.push(...fresh); MIS=null;
+  S.monthly=S.monthly||{}; S.monthly.lastYM=curYM(); S.monthly.prevTotal=prev?prev.total:null;
+  captureSnapshot(true); save(); closeModal(); renderAll(); monthlyReport(prev);
+}
 function startMonthly(){
-  const prev=(S.snapshots||[]).filter(x=>x.total>0).slice(-1)[0];
+  const prev=goodSnaps().filter(x=>x.ym<curYM()).slice(-1)[0];
   const GR=fundGroups();
   const rowFor=(g,gi)=>{
     const b=g.rows.reduce((a,r)=>a+(r.f.bal||0),0);
@@ -2847,11 +3638,12 @@ function startMonthly(){
   };
   openModal(`<h3>עדכון חודשי — ${new Date().toLocaleDateString('he-IL',{month:'long',year:'numeric'})}</h3>
     <p style="color:var(--ink-2);font-size:14px;margin:0 0 4px">עדכן את היתרות מהאזור האישי של כל גוף, או מ"הר הכסף". שדה שלא תיגע בו יישאר כמו שהוא.</p>
+    <button class="btn ghost block" style="margin-top:12px" onclick="openMislaka()">במקום להקליד: קליטה מקובץ המסלקה</button>
     <div style="max-height:44vh;overflow-y:auto;margin:14px 0">${GR.map(rowFor).join('')}</div>
     <div class="note" style="margin-top:0" data-mktstatus>${mktStatusHTML()}</div>
     <div class="btnrow">
       <button class="btn block" id="mSave">שמור ורענן נתוני שוק</button>
-      <button class="btn ghost block" id="mSkip">רק סמן שעדכנתי</button>
+      <button class="btn ghost block" id="mSkip">שמור בלי לרענן את השוק</button>
       <button class="btn ghost block" onclick="closeModal()">בטל</button>
     </div>`,true);
   const collect=()=>{
@@ -2874,11 +3666,10 @@ function monthlyReport(prev){
   const now=(S.snapshots||[]).filter(x=>x.total>0).slice(-1)[0];
   if(!now){toast('העדכון נשמר');return;}
   const diff=prev?now.total-prev.total:0;
-  const depMonthly=(now.depMe+now.depP+now.depJ);
-  const growth=prev?diff-depMonthly:null;
+  const flow=prev?snapFlow(prev,now):null,growth=flow?flow.gain:null;
   const open=openInsights();
   const nAct=open.filter(r=>r.sev!=='info').length;
-  const worth=open.reduce((a,r)=>a+(r.worth||0),0);
+  const worth=insightsTotal(open);
   const moved=[];
   if(MKT)S.funds.forEach(f=>{
     const r=mktRow(f.mkt); if(!r||r.rank==null)return;
@@ -2890,10 +3681,11 @@ function monthlyReport(prev){
     S.funds.forEach(f=>{const r=mktRow(f.mkt); if(r&&r.rank!=null)S.monthly.ranks[r.src+':'+r.id]=r.rank;});
     save();
   }
-  openModal(`<div class="center">${AISTAR}<h3 style="text-align:center">מה השתנה החודש</h3></div>
+  openModal(`<div class="center">${AISTAR}<h3 style="text-align:center">${flow&&flow.months>1?`מה השתנה ב-${flow.months} חודשים`:'מה השתנה החודש'}</h3></div>
     ${prev?`<div class="drow"><span class="lbl">שינוי בסך החיסכון</span>
       <span class="val ${diff>=0?'pos':'neg'}">${diff>=0?'+':''}${fmt(diff)}</span></div>
-      <div class="drow"><span class="lbl">מזה הפקדות</span><span class="val">${fmt(depMonthly)}</span></div>
+      <div class="drow"><span class="lbl">מזה הפקדות${flow.months>1?` (${flow.months} חודשים)`:''}</span><span class="val">${fmt(flow.dep)}</span></div>
+      ${Math.abs(flow.added)>=1?`<div class="drow"><span class="lbl">${flow.added>0?'קופות שנוספו למעקב':'קופות שירדו מהמעקב'}</span><span class="val">${fmt(flow.added)}</span></div>`:''}
       <div class="drow"><span class="lbl">מזה תשואה (מוערך)</span>
       <span class="val ${growth>=0?'pos':'neg'}">${growth>=0?'+':''}${fmt(growth)}</span></div>`
       :`<div class="note">זה התצלום הראשון. מהחודש הבא תראה כאן בדיוק מה השתנה.</div>`}
@@ -2952,6 +3744,7 @@ RENDER.more=function(){
       <div class="card-h"><div><h4><span class="hico">${svgi('calendar',2)}</span>מעקב חודשי</h4>
         <p class="hint">${monthlyDue()?'מומלץ לעדכן — טרם עודכן החודש':'עודכן החודש ✓'}</p></div>
         <button class="btn ${monthlyDue()?'violet':'ghost'} sm" id="moreMonthly">${monthlyDue()?'התחל עדכון':'עדכן שוב'}</button></div>
+      <button class="btn block" style="margin:4px 0 14px" onclick="openMislaka()">עדכון מקובץ המסלקה</button>
       <div class="note">בכל חודש: מעדכנים יתרות, מרעננים את נתוני השוק, והכלי מציג מה השתנה — כמה נכנס מהפקדות, כמה מתשואה, ואם הדירוג של המסלולים שלך זז. נשמרו ${(S.snapshots||[]).length} תצלומים.</div>
     </div>
     <div class="sec-h">נתונים וגיבוי</div>
@@ -2960,10 +3753,12 @@ RENDER.more=function(){
         <button class="btn ghost" id="mSettings">${svgi('sliders',2)}הגדרות</button>
         <button class="btn ghost" id="mExport">ייצוא גיבוי</button>
         <button class="btn ghost" id="mImport">ייבוא</button>
+        ${preData()?'<button class="btn ghost" id="mPre">חזרה לנתונים שלפני העדכון</button>':''}
+        ${preData(LSMIS)?'<button class="btn ghost" id="mMisUndo">ביטול העדכון מהמסלקה</button>':''}
         <button class="btn ghost" id="mHelp">איך זה עובד</button>
       </div>
       <input type="file" id="mFile" accept="application/json" style="display:none">
-      <div class="note">הנתונים האישיים נשמרים רק בדפדפן של המכשיר הזה. הגיבוי הוא קובץ JSON שאפשר לייבא לכל מכשיר. לסנכרון אוטומטי בין מכשירים — הגדר קוד סנכרון בהגדרות.</div>
+      <div class="note">הנתונים האישיים נשמרים רק בדפדפן של המכשיר הזה. הגיבוי הוא קובץ JSON שאפשר לייבא לכל מכשיר. הוא כולל את היתרות ואת קוד הסנכרון, אז כדאי לשמור אותו במקום פרטי. לסנכרון אוטומטי בין מכשירים — הגדר קוד סנכרון בהגדרות.</div>
     </div>`;
   wireGo(el);
   const r=$('#moreRefresh'); if(r)r.onclick=()=>fetchMarket().then(()=>{RENDER.more();toast('נתוני השוק עודכנו');}).catch(e=>toast(e.message,'clock'));
@@ -2971,6 +3766,8 @@ RENDER.more=function(){
   $('#mSettings').onclick=openSettings;
   $('#mHelp').onclick=openHelp;
   $('#mExport').onclick=exportData;
+  if($('#mPre'))$('#mPre').onclick=()=>restorePre();
+  if($('#mMisUndo'))$('#mMisUndo').onclick=()=>restorePre(LSMIS);
   $('#mImport').onclick=()=>$('#mFile').click();
   $('#mFile').onchange=importData;
   reveals();
@@ -3032,8 +3829,8 @@ RENDER.retire=function(){
           <span class="hico" style="width:30px;height:30px;font-weight:800">${i+1}</span>
           <div><b>${x[0]}</b><div style="color:var(--ink-2);font-size:13.5px;margin-top:2px">${x[1]}</div></div></div>`).join('')}
     </div>`:''}
-    <div class="note">${rr?`התחזית מניחה תשואה של ${R.net.toFixed(1)}% בשנה — קרובה לתשואה שלך בפועל (${pct(rr.annual,1)}). `:`התחזית מניחה תשואה של ${R.net.toFixed(1)}% בשנה. `}הקצבה החודשית היא הערכה לפי "כלל 4%" ולא חישוב אקטוארי — הקצבה בפועל תלויה במקדם ההמרה של הקופה בזמן הפרישה. זהו כלי הכוונה, לא ייעוץ פנסיוני.</div>
-    <div class="note brand"><b>ההנחה כאן שונה מכרטיס התחזית בתמונת המצב:</b> שם כל קופה נמשכת במועד שלה (השתלמות בעוד 6 שנים וכו׳). כאן מוקרן <b>הכל עד גיל הפרישה</b>, כי זו השאלה של "כמה יהיה לי כשאפרוש".</div>`;
+    <div class="note">${rr?`התחזית מניחה תשואה של ${R.net.toFixed(1)}% בשנה. בפועל עשית עד היום ${pct(rr.show,1)}, ${rr.label}. `:`התחזית מניחה תשואה של ${R.net.toFixed(1)}% בשנה. `}הקצבה החודשית היא הערכה לפי "כלל 4%" ולא חישוב אקטוארי — הקצבה בפועל תלויה במקדם ההמרה של הקופה בזמן הפרישה. זהו כלי הכוונה, לא ייעוץ פנסיוני.</div>
+    <div class="note brand"><b>ההנחה כאן שונה מכרטיס התחזית בתמונת המצב:</b> שם, תחת "תחזית", כל קופה נמשכת במועד שלה (השתלמות בעוד 6 שנים וכו׳). כאן, וגם במספר שבראש תמונת המצב, מוקרן <b>הכל עד גיל הפרישה</b>, כי זו השאלה של "כמה יהיה לי כשאפרוש".</div>`;
   const g=$('#retGoal'); if(g)g.onchange=()=>{S.settings.incomeGoal=parseFloat(g.value)||0;save();RENDER.retire();};
 };
 
@@ -3071,7 +3868,7 @@ RENDER.report=function(){
       <div class="stats" style="margin-bottom:22px">
         ${[['נזיל (לא פנסיה)',fmt(fam.liq)],['פנסיה',fmt(fam.pen)],['דמי ניהול משוקלל',fam.wfee.toFixed(2)+'%'],
            ['חשיפה מנייתית',Math.round(fam.eq)+'%'],['עלות שנתית',fmt(fam.cost)],['תחזית סוף הטווח',fmt(fam.fut)],
-           ['תשואה בפועל',rr?pct(rr.annual,1):'—'],['הנחת תשואה',net.toFixed(1)+'%'],
+           ['תשואה בפועל',rr?`${pct(rr.show,1)} (${rr.label})`:'—'],['הנחת תשואה',net.toFixed(1)+'%'],
            ['פרופיל סיכון',profileDone()?`${RISK_NAMES[profileLevel('pension')]} / ${RISK_NAMES[profileLevel('invest')]}`:'לא מולא']]
           .map(k=>`<div class="stat"><div class="l">${k[0]}</div><div class="stat-v" style="font-size:19px">${k[1]}</div></div>`).join('')}
       </div>
@@ -3292,7 +4089,7 @@ function openHelp(){
   openModal(`<h3>איך עובדים עם הכלי</h3>
     <div class="note brand" style="margin-top:0"><b>הרעיון בקצרה:</b> את נתוני הקופות <b>אתה מזין</b> (מהר הכסף או מדוחות הגופים), והכלי מנתח אותם — ומשווה אותם לנתוני <b>כל שוק החיסכון הפנסיוני בישראל</b> שנשלפים אוטומטית מרשות שוק ההון.</div>
     <div class="sec-h" style="margin-top:18px;font-size:16px">4 צעדים להתחיל</div>
-    ${[['הוסף את הקופות שלך','בלשונית "הקופות שלי" — יתרה, דמי ניהול ומסלול. את המספרים תמצא ב<b>הר הכסף</b> או באפליקציה של הגוף המנהל.'],
+    ${[['הוסף את הקופות שלך','בלשונית "הקופות שלי" — יתרה, דמי ניהול ומסלול. את המספרים תמצא ב<b>הר הכסף</b> או באפליקציה של הגוף המנהל. אפשר גם לקלוט הכול בבת אחת מקובץ המסלקה הפנסיונית.'],
        ['שייך כל קופה למסלול בשוק','בכרטיס הקופה לחץ "שייך למסלול בשוק". מהרגע הזה הכלי יודע את הדירוג, התשואות והחשיפה האמיתית שלה.'],
        ['מלא את שאלון פרופיל הסיכון','9 שאלות. התוצאה קובעת איזו חשיפה מנייתית מתאימה לך — לפנסיה ולכספים הנזילים בנפרד.'],
        ['עבור על התובנות','כל תובנה מנומקת ומתומחרת בשקלים. סמן "ביצעתי" או דחה לחצי שנה.']]
@@ -3301,7 +4098,7 @@ function openHelp(){
         <div style="font-size:14px;color:var(--ink-2);line-height:1.6">${s[0]}<br><span style="color:var(--ink-3)">${s[1]}</span></div></div>`).join('')}
     <div class="sec-h" style="font-size:16px">מאיפה כל נתון מגיע</div>
     <div class="tw"><table><tbody>
-      <tr><td style="font-weight:700">יתרות, דמי ניהול, מסלולים</td><td>אתה מזין — מהר הכסף או מדוחות הגופים</td></tr>
+      <tr><td style="font-weight:700">יתרות, דמי ניהול, מסלולים</td><td>מקובץ המסלקה הפנסיונית, או בהזנה ידנית מהר הכסף</td></tr>
       <tr><td style="font-weight:700">דירוגים, תשואות, חשיפה בפועל</td><td>גמל-נט ופנסיה-נט, רשות שוק ההון (data.gov.il) — אוטומטי, בחינם</td></tr>
       <tr><td style="font-weight:700">פרופיל סיכון</td><td>השאלון שבתוך הכלי</td></tr>
       <tr><td style="font-weight:700">מחירי מדדים חיים</td><td>Twelve Data — אופציונלי, דורש מפתח חינמי</td></tr>
@@ -3324,10 +4121,14 @@ function importData(e){
   const r=new FileReader();
   r.onload=()=>{
     try{
-      S=Object.assign(JSON.parse(JSON.stringify(DEF)),JSON.parse(r.result));
-      S.profile=S.profile||{}; S.monthly=S.monthly||{};
+      const o=JSON.parse(r.result);
+      if(!o||typeof o!=='object'||!Array.isArray(o.funds)||o.funds.some(x=>!x||typeof x!=='object'))throw new Error('not a backup');
+      if(S.funds.length&&!confirm(`הייבוא יחליף את ${S.funds.length} השורות שיש כאן ב-${o.funds.length} שורות מהקובץ. להמשיך?`)){e.target.value='';return;}
+      S=Object.assign(JSON.parse(JSON.stringify(DEF)),o);
+      S.profile=S.profile||{}; S.monthly=S.monthly||{}; S.settings=Object.assign({},DEF.settings,S.settings||{});
       save(); applyTheme(); renderAll(); toast('הנתונים יובאו בהצלחה');
-    }catch(err){toast('קובץ לא תקין','clock');}
+    }catch(err){toast('הקובץ אינו גיבוי של האפליקציה','clock');}
+    e.target.value='';
   };
   r.readAsText(f);
 }
@@ -3374,14 +4175,15 @@ if(!MKT&&S.funds.length)setTimeout(()=>{
 })();
 
 /* גשר לסנכרון הענן */
+window.__synced=function(ts,c,write){S._ts=ts; S._sc=c; if(write)try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}};
 window.__applyCloud=function(obj){
   if(!obj||typeof obj!=='object')return;
   applyingRemote=true;
   try{
     S=Object.assign(JSON.parse(JSON.stringify(DEF)),obj);
-    S.profile=S.profile||{}; S.monthly=S.monthly||{};
+    S.profile=S.profile||{}; S.monthly=S.monthly||{}; S.settings=Object.assign({},DEF.settings,S.settings||{});
     try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}
-    applyTheme(); renderAll();
+    _cs=contentSig(); applyTheme(); renderAll();
   }finally{applyingRemote=false;}
 };
 </script>
@@ -3399,20 +4201,21 @@ const FB={
   appId:"1:659863179746:web:804ea0dc03cb02819aa9bb"
 };
 const LS='shukhon_v1';
-let db=null,unsub=null,ready=false,lastTs=0,gotFirst=false,timer=null,cloudHasData=false;
+let waiting=false,db=null,unsub=null,ready=false,lastTs=0,gotFirst=false,timer=null,cloudHasData=false;
 const st=(t,c)=>{const e=document.getElementById('syncStatus');if(e){e.textContent=t;if(c)e.style.color=c;}};
 const code=()=>{try{return (JSON.parse(localStorage.getItem(LS))||{}).settings?.syncCode||'';}catch(e){return '';}};
 const hasData=o=>o&&Array.isArray(o.funds)&&o.funds.length>0;
 
 async function connect(){
   if(unsub){unsub();unsub=null;}
-  gotFirst=false; cloudHasData=false;
+  gotFirst=false; cloudHasData=false; waiting=false;
   const c=code();
   if(!c){st('הזן קוד סנכרון בהגדרות','#b5851f');return;}
   try{
     if(!ready){const app=initializeApp(FB);await signInAnonymously(getAuth(app));db=getFirestore(app);ready=true;}
     st('מתחבר…','#b5851f');
     unsub=onSnapshot(doc(db,'vaults',c),snap=>{
+      if(snap.metadata&&snap.metadata.fromCache&&!snap.exists())return;   /* אין רשת: זה לא אומר שהענן ריק */
       const first=!gotFirst; gotFirst=true;
       if(snap.exists()){
         const d=snap.data();
@@ -3423,11 +4226,15 @@ async function connect(){
         /* ענן ריק לעולם לא ידרוס מכשיר שיש בו נתונים. בלי התנאי הזה, מכשיר
            אחד שדחף בטעות מצב ריק עם חותמת זמן חדשה היה מוחק את כל השאר. */
         const safe=cloudHasData||!localHas;
-        if(newer&&safe&&((local._ts||0)<d.ts||(cloudHasData&&!localHas))){
+        const joined=cloudHasData&&local._sc&&local._sc!==c;            /* המכשיר עבר לקוד אחר: הענן קובע */
+        const unsent=first&&!joined&&localHas&&local._sc===c&&(local._edit||0)>d.ts;
+        if(unsent){waiting=false; push();}
+        else if(newer&&safe&&((local._ts||0)<d.ts||joined||(cloudHasData&&!localHas))){
+          waiting=false;
           lastTs=d.ts;
-          if(window.__applyCloud)window.__applyCloud(d.data);
+          if(window.__applyCloud)window.__applyCloud(d.data); if(window.__synced)window.__synced(d.ts,c,1);
           st('התקבל עדכון מהענן ✓','#16a245');
-        }else st(cloudHasData||localHas?'מחובר ✓':'מחובר — הענן ריק','#16a245');
+        }else{st(cloudHasData||localHas?'מחובר ✓':'מחובר — הענן ריק','#16a245'); if(waiting){waiting=false;push();}}
       }else{
         cloudHasData=false;
         let local={}; try{local=JSON.parse(localStorage.getItem(LS)||'{}');}catch(e){}
@@ -3439,9 +4246,10 @@ async function connect(){
 function push(){
   if(!ready||!db)return;
   const c=code(); if(!c)return;
+  if(!gotFirst){waiting=true;return;}
   let obj={}; try{obj=JSON.parse(localStorage.getItem(LS)||'{}');}catch(e){return;}
   if(!hasData(obj)&&cloudHasData){st('ממתין לנתונים מהמכשיר השני…','#b5851f');return;}
-  const ts=Date.now(); obj._ts=ts;
+  const ts=Date.now(); obj._ts=ts; obj._sc=c; if(window.__synced)window.__synced(ts,c);
   try{localStorage.setItem(LS,JSON.stringify(obj));}catch(e){}
   lastTs=ts;
   setDoc(doc(db,'vaults',c),{data:obj,ts}).then(()=>st('מסונכרן ✓','#16a245')).catch(()=>st('שמירה נכשלה','#e21d41'));
