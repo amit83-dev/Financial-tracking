@@ -1270,10 +1270,11 @@ function captureSnapshot(force){
   if(!S.funds.length)return;
   const ym=curYM();
   S.snapshots=S.snapshots||[];
-  const last=S.snapshots[S.snapshots.length-1],same=last&&last.ym===ym,g={};
-  fundGroups().forEach(gr=>{g[gr.key]=(g[gr.key]||0)+gr.rows.reduce((a,r)=>a+(r.f.bal||0),0);});
+  const last=S.snapshots[S.snapshots.length-1],same=last&&last.ym===ym,g={},gd={};
+  fundGroups().forEach(gr=>{g[gr.key]=(g[gr.key]||0)+gr.rows.reduce((a,r)=>a+(r.f.bal||0),0);
+    gd[gr.key]=(gd[gr.key]||0)+gr.rows.reduce((a,r)=>a+(r.f.dep||0),0);});
   const snap={v:2,ym,ts:Date.now(),me:ownerBal('me'),p:ownerBal('p'),j:ownerBal('j'),
-              depMe:ownerDep('me'),depP:ownerDep('p'),depJ:ownerDep('j'),g};
+              depMe:ownerDep('me'),depP:ownerDep('p'),depJ:ownerDep('j'),g,gd};
   snap.total=snap.me+snap.p+snap.j;
   if(force||(same&&last.upd))snap.upd=1;
   if(!force&&last&&sameBal(last,snap)&&(!same||JSON.stringify(last.g)===JSON.stringify(g)))return;
@@ -1290,27 +1291,56 @@ function goodSnaps(){
 }
 const snapDep=x=>(x.depMe||0)+(x.depP||0)+(x.depJ||0);
 const ymDiff=(a,b)=>{const p=a.split('-'),q=b.split('-');return (q[0]-p[0])*12+(q[1]-p[1]);};
-/* מה קרה בין שני תצלומים: הפקדות לכל חודש שעבר, קופות שנוספו או ירדו מהמעקב, והיתר הוא תשואה */
+/* מה קרה בין שני תצלומים: הפקדות לכל חודש שעבר, קופות שנוספו או ירדו מהמעקב, והיתר הוא תשואה.
+   odd = קופות שהיתרה שלהן השתנתה יותר ממה שהשוק מסוגל לתת. זה תיקון של נתון, הפקדה חד פעמית
+   או העברה, ולכן בתקופה כזאת אין מספר תשואה. */
+function maxMove(eq,months){return ((1+3.5*eq/100)*3*Math.sqrt(months)+months)/100;}   /* כ-3 סטיות תקן */
 function snapFlow(a,b){
-  const months=ymDiff(a.ym,b.ym),dep=(snapDep(a)+snapDep(b))/2*months;
-  const two=x=>{const o={}; Object.entries(x.g||{}).forEach(([k,v])=>{const n=a.v===b.v?k:k.split('|').slice(0,2).join('|'); o[n]=(o[n]||0)+v;}); return o;};
-  const A=two(a),B=two(b); let added=0;
-  if(Object.keys(A).length&&Object.keys(B).length){
-    Object.keys(B).forEach(k=>{if(!(A[k]>0))added+=B[k]||0;});
+  const months=ymDiff(a.ym,b.ym),two=o=>{const r={}; Object.entries(o||{}).forEach(([k,v])=>{const n=a.v===b.v?k:k.split('|').slice(0,2).join('|'); r[n]=(r[n]||0)+v;}); return r;};
+  const A=two(a.g),B=two(b.g),full=Object.keys(A).length>0&&Object.keys(B).length>0,odd=[]; let added=0,dep=(snapDep(a)+snapDep(b))/2*months;
+  if(full){
+    const G=fundGroups(),name=k=>k.split('|')[1]||'קופה בלי שם',grp=k=>G.filter(g=>g.key===k||g.key.startsWith(k+'|')),sum=(L,fn)=>L.reduce((t,g)=>t+g.rows.reduce((q,r)=>q+fn(r.f),0),0);
+    const cur=k=>sum(grp(k),f=>f.dep||0),da=a.gd?two(a.gd):null,db=b.gd?two(b.gd):null;
+    dep=0;
+    Object.keys(B).forEach(k=>{
+      if(!(A[k]>0)){added+=B[k]||0;return;}
+      if(!(B[k]>0))return;
+      const d1=db?db[k]||0:cur(k),d0=da?da[k]||0:d1,d=(d0+d1)/2*months,L=grp(k),bal=sum(L,f=>f.bal||0),eq=bal?sum(L,f=>(f.bal||0)*fundEq(f))/bal:60;
+      dep+=d;
+      if(Math.abs(B[k]-A[k]-d)>maxMove(eq,Math.max(1,months))*(A[k]+d/2)+Math.max(d0,d1)+500)odd.push(name(k));
+    });
     Object.keys(A).forEach(k=>{if(!(B[k]>0))added-=A[k]||0;});
   }
   const gain=b.total-a.total-dep-added,base=a.total+Math.min(0,added)+dep/2;
-  return {months,dep,added,gain,base};
+  return {months,dep,added,gain,base,odd,ok:full&&!odd.length&&base>0};
 }
+/* הרצף האחרון של תצלומים שאפשר לסמוך עליו. תקופה עם נתון שתוקן לא נכנסת לחישוב. */
 function realReturn(){
   const snaps=goodSnaps(); if(snaps.length<2)return null;
-  const a=snaps[0],b=snaps[snaps.length-1],months=ymDiff(a.ym,b.ym); if(months<1)return null;
-  let k=1,gain=0;
-  for(let i=1;i<snaps.length;i++){const f=snapFlow(snaps[i-1],snaps[i]); if(f.base<=0)return null; k*=Math.max(0,1+f.gain/f.base); gain+=f.gain;}
+  let k=1,gain=0,i=snaps.length-1;
+  for(;i>0;i--){const f=snapFlow(snaps[i-1],snaps[i]); if(!f.ok)break; k*=1+f.gain/f.base; gain+=f.gain;}
+  const a=snaps[i],b=snaps[snaps.length-1],months=ymDiff(a.ym,b.ym); if(months<1)return null;
   const cumulative=(k-1)*100,annual=(Math.pow(k,12/months)-1)*100,reliable=months>=12;
-  /* פחות משנה: מציגים את מה שהיה, בלי למתוח חודשים בודדים לשנה שלמה */
-  return {annual,cumulative,months,reliable,gain,start:a,end:b,points:snaps,
+  return {annual,cumulative,months,reliable,gain,start:a,end:b,points:snaps.slice(i),
           show:reliable?annual:cumulative,label:reliable?'ממוצע שנתי':months===1?'בחודש אחד':`ב-${months} חודשים, לא שנתי`};
+}
+/* למה אין מספר */
+function returnWhy(){
+  const s=goodSnaps(); if(s.length<2)return 'התשואה תופיע אחרי שני עדכונים חודשיים.';
+  const o=snapFlow(s[s.length-2],s[s.length-1]).odd;
+  return (o.length?`היתרה ב${o.map(x=>`"${x}"`).join(', ')} השתנתה יותר ממה שהשוק מסוגל לתת. כנראה תוקן נתון, או שהייתה הפקדה חד פעמית או העברה.`:'העדכונים הקודמים לא כללו פירוט לפי קופה.')+' לכן לא מוצגת תשואה מהיתרות לתקופה הזאת, והיא תחושב מהעדכון החודשי הבא.';
+}
+/* התשואה שהגופים מדווחים לרשות שוק ההון, 12 חודשים, משוקללת לפי היתרות של היום */
+function trackReturn(){
+  let w=0,v=0,all=0;
+  S.funds.forEach(f=>{const b=f.bal||0,r=mktRow(f.mkt); all+=b; if(r&&r.y12!=null&&!r.unrated){w+=b;v+=b*r.y12;}});
+  return all>0&&w/all>=0.5?{v:v/w,cover:w/all}:null;
+}
+function returnTile(){
+  const t=trackReturn(),r=realReturn();
+  if(t)return {l:'תשואת המסלולים',v:t.v,s:'12 חודשים, לפני דמי ניהול'+(t.cover<0.995?`, על ${Math.round(t.cover*100)}% מהכסף`:'')};
+  if(r)return {l:'תשואה לפי היתרות',v:r.show,s:r.label};
+  return {l:'תשואה',v:null,s:goodSnaps().length<2?'אחרי שני עדכונים חודשיים':'צריך לשייך את הקופות למסלול בשוק'};
 }
 function agoText(ts){
   if(!ts)return null;
@@ -2143,7 +2173,7 @@ RENDER.home=function(){
       <div class="stat"><div class="l">דמי ניהול משוקלל</div><div class="stat-v">${fam.wfee.toFixed(2)}%</div><div class="s">מצבירה</div></div>
       <div class="stat"><div class="l">מניות</div><div class="stat-v">${Math.round(fam.eq)}%</div><div class="s">מכל הכסף</div></div>
       <div class="stat"><div class="l">הפקדה חודשית</div><div class="stat-v">${fmt(fam.dep)}</div><div class="s">${fam.n===1?'קופה אחת':fam.n+' קופות'}</div></div>
-      <div class="stat"><div class="l">תשואה בפועל</div><div class="stat-v ${rr&&rr.show>=0?'pos':rr?'neg':''}">${rr?pct(rr.show,1):'—'}</div><div class="s">${rr?rr.label:'אחרי שני עדכונים חודשיים'}</div></div>
+      ${(t=>`<div class="stat"><div class="l">${t.l}</div><div class="stat-v ${t.v==null?'':t.v>=0?'pos':'neg'}">${t.v==null?'-':pct(t.v,1)}</div><div class="s">${t.s}</div></div>`)(returnTile())}
     </div></div>`;
   }else if(HOME_SEG==='liquid'){
     body=`<div class="card" style="margin:0">
@@ -2209,11 +2239,11 @@ RENDER.home=function(){
     ${trend?`<div class="card">
       <div class="card-h"><div><h4><span class="hico">${svgi('trend',2)}</span>מגמת החיסכון שלך</h4>
         <p class="hint">${(S.snapshots||[]).length} תצלומים חודשיים נשמרו</p></div>
-        ${rr?`<div style="text-align:start"><div style="font-size:12px;color:var(--ink-3);font-weight:700">תשואה בפועל, ${rr.label}</div>
+        ${rr?`<div style="text-align:start"><div style="font-size:12px;color:var(--ink-3);font-weight:700">תשואה לפי היתרות, ${rr.label}</div>
           <div style="font-size:24px;font-weight:800;letter-spacing:-.8px;color:var(--${rr.show>=0?'ok':'bad'})">${pct(rr.show,1)}</div></div>`:''}
       </div>
       ${trend}
-      <div class="note">${rr?`התשואה מחושבת בשיטת Modified Dietz, מתצלום לתצלום: שינוי היתרה פחות ההפקדות ופחות קופות שנוספו למעקב, ביחס להון הממוצע. זו התשואה <b>שלך</b> בפועל, אחרי דמי ניהול, ולא המספר המפורסם של הקופה. משיכה, העברה ועלות הביטוח נראות כאן כמו ירידה בתשואה.`:'הגרף מציג את סך החיסכון בכל תצלום חודשי.'}</div>
+      <div class="note">${rr?`התשואה מחושבת מהיתרות שעדכנת: השינוי ביתרה, פחות ההפקדות ופחות קופות שנוספו למעקב, ביחס לכסף הממוצע (שיטת Modified Dietz). היא תלויה בדיוק של היתרות וההפקדות שהוזנו. משיכה, העברה ועלות הביטוח נראות כאן כמו ירידה בתשואה.`:'הגרף מציג את סך החיסכון בכל עדכון. '+esc(returnWhy())}</div>
     </div>`:''}
 
     <details class="more"><summary>מה יקרה אם אשנה משהו</summary><div id="simWrap">${simulatorCard()}</div></details>
@@ -2731,7 +2761,7 @@ RENDER.funds=function(){
     <details class="adv" style="margin-top:18px"><summary>מדריך קצר — דמי ניהול, % מניות ותשואה</summary>
       <div class="note"><b>שני סוגי דמי ניהול:</b> <b>מצבירה</b> נגבה כל שנה מכל הכסף שצברת (המקסימום החוקי: 0.5% בקרן פנסיה מקיפה, 1.05% בקופת גמל ובגמל להשקעה, 2% בקרן השתלמות) — זה הרכיב שכואב לאורך זמן. <b>מהפקדה</b> נגבה רק מכל הפקדה חדשה (מקסימום 6% בפנסיה) — רלוונטי רק אם עדיין מפקידים. שניהם מופיעים בדוח השנתי ובאתר הקופה.</div>
       <div class="note"><b>עמודת "% מניות"</b> — כל מסלול מגיע עם חשיפה מנייתית מוגדרת מראש, והמספר האפור בשדה הוא ברירת המחדל. אם שייכת את הקופה למסלול בשוק, אפשר למשוך את החשיפה בפועל בלחיצה — וזה תמיד מדויק יותר משם המסלול.</div>
-      <div class="note brand"><b>מאיפה הנחת התשואה בתחזית?</b> מ-% המניות של כל קופה: 4% בשנה לכסף בלי מניות, 7% לכסף שכולו במניות, ואז מורידים את דמי הניהול. תשואות עבר לא נכנסות לתחזית, כי שנה טובה הייתה מנפחת אותה. אפשר לבדוק הנחה אחרת בסימולטור.</div>
+      <div class="note brand"><b>מאיפה הנחת התשואה בתחזית?</b> מ-% המניות של כל קופה: 1.6% בשנה לכסף בלי מניות ועד 4% לכסף שכמחציתו או יותר במניות, מעל האינפלציה, ואז מורידים את דמי הניהול. תשואות עבר לא נכנסות לתחזית, כי שנה טובה הייתה מנפחת אותה. אפשר לבדוק הנחה אחרת בסימולטור.</div>
     </details>`;
 
   el.querySelectorAll('[data-fown]').forEach(b=>b.onclick=()=>{FOWNER=b.dataset.fown;RENDER.funds();});
@@ -3485,7 +3515,7 @@ function monthlyReport(prev){
       <span class="val ${diff>=0?'pos':'neg'}">${diff>=0?'+':''}${fmt(diff)}</span></div>
       <div class="drow"><span class="lbl">מזה הפקדות${flow.months>1?` (${flow.months} חודשים)`:''}</span><span class="val">${fmt(flow.dep)}</span></div>
       ${Math.abs(flow.added)>=1?`<div class="drow"><span class="lbl">${flow.added>0?'קופות שנוספו למעקב':'קופות שירדו מהמעקב'}</span><span class="val">${fmt(flow.added)}</span></div>`:''}
-      <div class="drow"><span class="lbl">מזה תשואה (מוערך)</span>
+      <div class="drow"><span class="lbl">${flow.ok?'מזה תשואה (מוערך)':'שינוי שאינו מהפקדות. כולל תיקוני נתונים, ולא רק תשואה'}</span>
       <span class="val ${growth>=0?'pos':'neg'}">${growth>=0?'+':''}${fmt(growth)}</span></div>`
       :`<div class="note">זה התצלום הראשון. מהחודש הבא תראה כאן בדיוק מה השתנה.</div>`}
     <div class="drow"><span class="lbl">סך החיסכון עכשיו</span><span class="val xl">${fmt(now.total)}</span></div>
@@ -3606,7 +3636,7 @@ RENDER.report=function(){
       <div class="stats" style="margin-bottom:22px">
         ${[['זמין עכשיו',fmt(fam.L.now)],['פנסיה',fmt(fam.pen)],['דמי ניהול משוקלל',fam.wfee.toFixed(2)+'%'],
            ['חשיפה מנייתית',Math.round(fam.eq)+'%'],['עלות שנתית',fmt(fam.cost)],['צפוי בפרישה, בכסף של היום',fmt(fam.fut)],...familyForecast().people.map(p=>[`קצבה חודשית, ${esc(p.name)}`,fmt(p.pension)]),
-           ['תשואה בפועל',rr?`${pct(rr.show,1)} (${rr.label})`:'—'],['תשואה מעל האינפלציה',net.toFixed(1)+'%'],
+           (t=>[t.l,t.v==null?'-':`${pct(t.v,1)} (${t.s})`])(returnTile()),['תשואה מעל האינפלציה',net.toFixed(1)+'%'],
            ['פרופיל סיכון',profileDone()?`${RISK_NAMES[profileLevel('pension')]} / ${RISK_NAMES[profileLevel('invest')]}`:'לא מולא']]
           .map(k=>`<div class="stat"><div class="l">${k[0]}</div><div class="stat-v" style="font-size:19px">${k[1]}</div></div>`).join('')}
       </div>
