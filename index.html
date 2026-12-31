@@ -703,6 +703,7 @@ body:has(#v-home.on .hh) .iconbtn{background:rgba(255,255,255,.16); color:#fff}
 @media(min-width:861px){.hq-c:last-child:nth-child(odd){grid-column:auto; min-height:200px} .hq:has(.hq-c:nth-child(3):last-child){grid-template-columns:repeat(3,1fr)}}
 .drow .lbl:has(small){display:block}
 @media(max-width:860px){[data-sky="day"] #sky img{height:350px}}
+.cmp{width:100%; border-collapse:collapse; margin-top:10px; font-size:14.5px; font-variant-numeric:tabular-nums lining-nums} .cmp th,.cmp td{padding:9px 4px; border-bottom:1px solid var(--line); text-align:start; font-weight:400} .cmp th{font-weight:600} .cmp td:first-child{color:var(--ink-2)} .cmp .b td{font-weight:600; color:var(--ink)}
 </style>
 </head>
 <body>
@@ -820,7 +821,7 @@ function load(){
 let S=load();
 S.profile=S.profile||{}; S.monthly=S.monthly||{}; S.settings=Object.assign({},DEF.settings,S.settings||{});
 let applyingRemote=false;
-function fundsSig(){return S.funds.map(f=>[f.own||'me',f.name,f.type,f.track,f.bal,f.dep,f.fee,f.feeDep,f.eq,f.opened,f.yrs].join('~')).join('|');}
+function fundsSig(){return S.funds.map(f=>[f.own||'me',f.name,f.type,f.track,f.bal,f.dep,f.fee,f.feeDep,f.eq,f.opened,f.yrs,f.conv,f.old].join('~')).join('|');}
 /* רק שינוי בתוכן נחשב עריכה. החלפת ערכת צבע במכשיר ישן לא תדרוס ענן חדש */
 const contentSig=()=>JSON.stringify(['funds','holdings','watch','journal','checks','recSt','profile','monthly','settings'].map(k=>S[k]));
 let _cs=contentSig();
@@ -1034,7 +1035,7 @@ const TRACKDEF={
 const TRACKS=Object.keys(TRACKDEF);
 const FTYPES=['קרן השתלמות','קרן פנסיה','קופת גמל','ביטוח מנהלים','גמל להשקעה','תיק פרטי'];
 const LOCKED=['קרן פנסיה','קופת גמל','ביטוח מנהלים'];
-const NUMK=['bal','dep','fee','feeDep','ret','eq'];
+const NUMK=['bal','dep','fee','feeDep','ret','eq','conv','old'];
 const OWNERS=['me','p','j'];
 const IDXNAME={SPY:'S&P 500',URTH:'MSCI World',ACWI:'MSCI All Country World',AOR:'תמהיל 60/40',AOM:'תמהיל 40/60',AOK:'תמהיל 30/70',AGG:'אג״ח ארה״ב מצרפי'};
 
@@ -1047,7 +1048,7 @@ const ownerName=o=>o==='p'?(S.settings.nameP||'בת הזוג'):o==='j'?'משות
 const fundsOf=o=>S.funds.filter(f=>ownerOf(f)===o);
 const fundsOfAny=(...os)=>S.funds.filter(f=>os.includes(ownerOf(f)));
 const hasPartner=()=>S.funds.some(f=>ownerOf(f)!=='me');
-function pAge(o){return o==='p'?(+S.settings.ageP||+S.settings.age||35):(+S.settings.age||35);}
+function pAge(o){if(birthOf(o))return Math.floor(ageX(o)+1e-9); return o==='p'?(+S.settings.ageP||+S.settings.age||35):(+S.settings.age||35);}
 function pRetire(o){return o==='p'?(+S.settings.retireP||65):(+S.settings.retire||67);}
 function pStatus(o){return o==='p'?(S.settings.statusP||S.settings.status||'שכיר'):(S.settings.status||'שכיר');}
 const ownTag=o=>hasPartner()?` <span class="tag">${esc(ownerName(o))}</span>`:'';
@@ -1149,13 +1150,20 @@ function fundFlags(f){
    הכול בכסף של היום, אחרי דמי ניהול, לפני מס.
    תשואה ריאלית ברוטו: 1.6% לכסף בלי מניות, ועוד 5% כפול חלק המניות, ולא יותר מ-4%.
      1.6% ו-6.6%: ממוצע ארוך טווח של אג"ח ומניות (UBS/DMS, ארה"ב 1900-2025, ריאלי).
-     4%: ההנחה שהגופים משתמשים בה בתחזית שבדוח השנתי.
+     4%, ובקרן פנסיה מקיפה 4.26%: ההנחות שרשות שוק ההון קבעה לתחזית שבדוח השנתי (חוזר 2020-9-22).
+     בקרן פנסיה 30% מהכסף בהשלמת תשואה של 5.15%, ולכן גם מסלול בלי מניות מקבל שם יותר.
    הקצבה: היתרה בקופות הקצבה חלקי מקדם ההמרה מתקנון של קרן פנסיה מקיפה (יוני 2025),
      לפי שנת לידה, גיל פרישה ולוח. קצבת שאירים 60% לבן הזוג, בלי תקופה מובטחת. */
 const PT={"years":[1965,1970,1975,1980,1985,1990,1995,2000],"conv":{"m":{"60":[215.07,216.21,217.23,218.18,219.06,219.89,220.68,221.43],"61":[211.88,213.04,214.08,215.04,215.95,216.81,217.62,218.38],"62":[208.57,209.75,210.82,211.8,212.73,213.6,214.43,215.22],"63":[205.15,206.35,207.43,208.44,209.39,210.29,211.14,211.94],"64":[201.61,202.82,203.93,204.95,205.93,206.85,207.72,208.54],"65":[197.94,199.18,200.3,201.35,202.35,203.29,204.18,205.02],"66":[194.16,195.41,196.55,197.62,198.64,199.6,200.51,201.37],"67":[190.25,191.51,192.67,193.77,194.81,195.79,196.72,197.6],"68":[186.21,187.49,188.67,189.79,190.85,191.85,192.8,193.69],"69":[182.05,183.35,184.55,185.68,186.76,187.78,188.75,189.66],"70":[177.77,179.07,180.29,181.45,182.54,183.58,184.56,185.49],"71":[173.36,174.67,175.91,177.08,178.19,179.24,180.24,181.18],"72":[168.83,170.15,171.4,172.59,173.71,174.78,175.78,176.74],"73":[164.18,165.51,166.77,167.97,169.1,170.18,171.2,172.16],"74":[159.41,160.75,162.02,163.22,164.36,165.45,166.47,167.44],"75":[154.53,155.87,157.14,158.35,159.5,160.59,161.61,162.59]},"f":{"60":[214.17,215.27,216.25,217.16,218.01,218.81,219.56,220.26],"61":[210.83,211.95,212.97,213.9,214.78,215.6,216.37,217.09],"62":[207.38,208.52,209.56,210.52,211.42,212.27,213.06,213.8],"63":[203.8,204.97,206.03,207.02,207.94,208.81,209.63,210.39],"64":[200.11,201.3,202.39,203.4,204.34,205.24,206.07,206.85],"65":[196.29,197.5,198.61,199.64,200.62,201.53,202.39,203.19],"66":[192.34,193.57,194.71,195.76,196.76,197.7,198.57,199.39],"67":[188.26,189.52,190.67,191.75,192.77,193.73,194.62,195.46],"68":[184.06,185.33,186.51,187.61,188.65,189.62,190.54,191.4],"69":[179.73,181.01,182.21,183.33,184.39,185.38,186.32,187.19],"70":[175.26,176.56,177.77,178.91,179.99,181.0,181.95,182.84],"71":[170.65,171.97,173.2,174.35,175.45,176.47,177.43,178.34],"72":[165.91,167.24,168.48,169.65,170.76,171.79,172.77,173.69],"73":[161.04,162.37,163.63,164.81,165.92,166.97,167.96,168.88],"74":[156.03,157.37,158.63,159.82,160.94,162.0,162.99,163.92],"75":[150.89,152.23,153.49,154.69,155.81,156.87,157.87,158.8]}},"widow":{"m":{"25":[null,null,null,null,null,null,null,291.09],"26":[null,null,null,null,null,null,null,290.15],"27":[null,null,null,null,null,null,null,289.18],"28":[null,null,null,null,null,null,null,288.17],"29":[null,null,null,null,null,null,null,287.12],"30":[null,null,null,null,null,null,285.57,286.03],"31":[null,null,null,null,null,null,284.42,284.9],"32":[null,null,null,null,null,null,283.23,283.72],"33":[null,null,null,null,null,null,282.0,282.51],"34":[null,null,null,null,null,null,280.73,281.25],"35":[null,null,null,null,null,278.83,279.41,279.94],"36":[null,null,null,null,null,277.45,278.04,278.59],"37":[null,null,null,null,null,276.01,276.62,277.19],"38":[null,null,null,null,null,274.53,275.15,275.73],"39":[null,null,null,null,null,272.99,273.63,274.23],"40":[null,null,null,null,270.69,271.4,272.06,272.67],"41":[null,null,null,null,269.03,269.75,270.43,271.06],"42":[null,null,null,null,267.31,268.05,268.75,269.4],"43":[null,null,null,null,265.54,266.3,267.01,267.68],"44":[null,null,null,null,263.7,264.49,265.22,265.9],"45":[null,null,null,260.96,261.82,262.62,263.37,264.07],"46":[null,null,null,259.0,259.87,260.69,261.46,262.18],"47":[null,null,null,256.97,257.87,258.7,259.49,260.23],"48":[null,null,null,254.89,255.8,256.65,257.46,258.21],"49":[null,null,null,252.75,253.68,254.55,255.37,256.14],"50":[null,null,249.54,250.55,251.49,252.38,253.21,254.0],"51":[null,null,247.26,248.29,249.25,250.15,251.0,251.8],"52":[null,null,244.93,245.97,246.94,247.85,248.72,249.53],"53":[null,null,242.53,243.58,244.57,245.5,246.37,247.2],"54":[null,null,240.08,241.14,242.13,243.07,243.96,244.8],"55":[null,236.41,237.56,238.63,239.64,240.59,241.49,242.34],"56":[null,233.83,234.99,236.06,237.08,238.04,238.94,239.8],"57":[null,231.19,232.35,233.43,234.45,235.42,236.33,237.2],"58":[null,228.5,229.66,230.74,231.76,232.73,233.65,234.52],"59":[null,225.76,226.91,228.0,229.02,229.99,230.92,231.79],"60":[221.74,222.97,224.12,225.2,226.22,227.19,228.11,228.98],"61":[218.92,220.14,221.28,222.35,223.36,224.33,225.25,226.12],"62":[216.06,217.26,218.39,219.44,220.45,221.41,222.32,223.18],"63":[213.16,214.34,215.45,216.49,217.48,218.43,219.33,220.18],"64":[210.23,211.39,212.46,213.49,214.46,215.39,216.28,217.11],"65":[207.28,208.4,209.45,210.45,211.4,212.31,213.17,213.99],"66":[204.31,205.39,206.41,207.37,208.3,209.18,210.02,210.82]},"f":{"25":[null,null,null,null,null,null,null,279.8],"26":[null,null,null,null,null,null,null,278.47],"27":[null,null,null,null,null,null,null,277.1],"28":[null,null,null,null,null,null,null,275.67],"29":[null,null,null,null,null,null,null,274.19],"30":[null,null,null,null,null,null,271.94,272.65],"31":[null,null,null,null,null,null,270.33,271.06],"32":[null,null,null,null,null,null,268.67,269.41],"33":[null,null,null,null,null,null,266.94,267.71],"34":[null,null,null,null,null,null,265.16,265.95],"35":[null,null,null,null,null,262.47,263.32,264.13],"36":[null,null,null,null,null,260.55,261.43,262.26],"37":[null,null,null,null,null,258.57,259.47,260.32],"38":[null,null,null,null,null,256.54,257.46,258.33],"39":[null,null,null,null,null,254.45,255.39,256.29],"40":[null,null,null,null,251.31,252.33,253.28,254.2],"41":[null,null,null,null,249.12,250.15,251.12,252.05],"42":[null,null,null,null,246.87,247.92,248.92,249.86],"43":[null,null,null,null,244.59,245.65,246.66,247.62],"44":[null,null,null,null,242.25,243.33,244.35,245.32],"45":[null,null,null,238.71,239.87,240.95,241.99,242.98],"46":[null,null,null,236.27,237.44,238.53,239.58,240.58],"47":[null,null,null,233.79,234.96,236.06,237.12,238.13],"48":[null,null,null,231.26,232.43,233.54,234.6,235.62],"49":[null,null,null,228.69,229.86,230.98,232.04,233.07],"50":[null,null,224.82,226.08,227.25,228.36,229.43,230.46],"51":[null,null,222.17,223.42,224.59,225.7,226.77,227.8],"52":[null,null,219.49,220.73,221.89,222.99,224.06,225.09],"53":[null,null,216.78,218.0,219.15,220.25,221.31,222.33],"54":[null,null,214.04,215.24,216.37,217.46,218.51,219.52],"55":[null,210.0,211.27,212.45,213.57,214.64,215.68,216.68],"56":[null,207.25,208.49,209.64,210.73,211.79,212.81,213.79],"57":[null,204.49,205.7,206.81,207.88,208.91,209.9,210.87],"58":[null,201.85,203.0,204.07,205.1,206.1,207.07,208.0],"59":[null,199.2,200.29,201.32,202.3,203.26,204.2,205.1],"60":[195.42,196.55,197.58,198.56,199.5,200.42,201.31,202.17],"61":[192.87,193.91,194.88,195.8,196.7,197.57,198.42,199.24],"62":[190.35,191.32,192.22,193.08,193.92,194.75,195.54,196.32],"63":[187.88,188.77,189.61,190.41,191.19,191.96,192.71,193.43],"64":[185.5,186.31,187.07,187.81,188.53,189.24,189.93,190.59],"65":[180.65,181.48,182.26,183.03,183.77,184.5,185.21,185.9],"66":[175.64,176.49,177.3,178.08,178.85,179.6,180.33,181.04]}},"death":{"m":{"25":[null,null,null,null,null,null,null,1.34],"26":[null,null,null,null,null,null,null,1.28],"27":[null,null,null,null,null,null,null,1.24],"28":[null,null,null,null,null,null,null,1.22],"29":[null,null,null,null,null,null,null,1.2],"30":[null,null,null,null,null,null,1.29,1.17],"31":[null,null,null,null,null,null,1.23,1.13],"32":[null,null,null,null,null,null,1.2,1.1],"33":[null,null,null,null,null,null,1.18,1.08],"34":[null,null,null,null,null,null,1.18,1.08],"35":[null,null,null,null,null,1.34,1.21,1.1],"36":[null,null,null,null,null,1.36,1.24,1.13],"37":[null,null,null,null,null,1.42,1.29,1.18],"38":[null,null,null,null,null,1.49,1.36,1.24],"39":[null,null,null,null,null,1.58,1.44,1.33],"40":[null,null,null,null,1.87,1.68,1.54,1.42],"41":[null,null,null,null,1.98,1.81,1.65,1.53],"42":[null,null,null,null,2.17,1.98,1.81,1.69],"43":[null,null,null,null,2.37,2.16,1.98,1.85],"44":[null,null,null,null,2.62,2.39,2.2,2.06],"45":[null,null,null,3.23,2.92,2.66,2.46,2.31],"46":[null,null,null,3.53,3.23,2.95,2.73,2.57],"47":[null,null,null,3.91,3.57,3.27,3.04,2.86],"48":[null,null,null,4.3,3.92,3.6,3.36,3.16],"49":[null,null,null,4.69,4.28,3.94,3.69,3.47],"50":[null,null,5.68,5.14,4.69,4.34,4.07,3.82],"51":[null,null,6.14,5.61,5.13,4.76,4.47,4.2],"52":[null,null,6.76,6.18,5.66,5.27,4.95,4.65],"53":[null,null,7.5,6.86,6.29,5.88,5.52,5.18],"54":[null,null,8.3,7.59,6.98,6.54,6.14,5.77],"55":[null,10.15,9.16,8.37,7.73,7.25,6.81,6.4],"56":[null,11.05,10.08,9.22,8.55,8.03,7.54,7.08],"57":[null,12.13,11.07,10.14,9.44,8.87,8.33,7.82],"58":[null,13.16,12.02,11.03,10.3,9.68,9.09,8.54],"59":[null,14.26,13.03,11.99,11.23,10.55,9.9,9.3],"60":[17.07,15.28,13.96,12.9,12.1,11.36,10.67,10.02],"61":[18.21,16.51,15.1,14.01,13.15,12.35,11.6,10.9],"62":[19.64,17.83,16.32,15.2,14.28,13.41,12.59,11.83],"63":[21.15,19.22,17.64,16.48,15.48,14.54,13.66,12.83],"64":[22.55,20.51,18.88,17.68,16.61,15.6,14.66,13.77],"65":[23.76,21.64,20.0,18.76,17.62,16.56,15.55,14.61],"66":[25.0,22.81,21.16,19.87,18.67,17.54,16.47,15.47]},"f":{"25":[null,null,null,null,null,null,null,0.39],"26":[null,null,null,null,null,null,null,0.37],"27":[null,null,null,null,null,null,null,0.36],"28":[null,null,null,null,null,null,null,0.36],"29":[null,null,null,null,null,null,null,0.37],"30":[null,null,null,null,null,null,0.44,0.39],"31":[null,null,null,null,null,null,0.46,0.42],"32":[null,null,null,null,null,null,0.49,0.44],"33":[null,null,null,null,null,null,0.52,0.47],"34":[null,null,null,null,null,null,0.55,0.5],"35":[null,null,null,null,null,0.66,0.59,0.53],"36":[null,null,null,null,null,0.68,0.62,0.56],"37":[null,null,null,null,null,0.73,0.66,0.6],"38":[null,null,null,null,null,0.8,0.72,0.66],"39":[null,null,null,null,null,0.87,0.78,0.71],"40":[null,null,null,null,1.05,0.94,0.85,0.78],"41":[null,null,null,null,1.11,1.01,0.91,0.84],"42":[null,null,null,null,1.19,1.08,0.98,0.9],"43":[null,null,null,null,1.27,1.15,1.05,0.97],"44":[null,null,null,null,1.35,1.22,1.12,1.03],"45":[null,null,null,1.6,1.43,1.3,1.19,1.1],"46":[null,null,null,1.68,1.52,1.38,1.26,1.17],"47":[null,null,null,1.78,1.61,1.46,1.34,1.25],"48":[null,null,null,1.9,1.72,1.56,1.44,1.34],"49":[null,null,null,2.03,1.84,1.68,1.55,1.44],"50":[null,null,2.42,2.17,1.97,1.8,1.67,1.55],"51":[null,null,2.57,2.33,2.11,1.94,1.8,1.67],"52":[null,null,2.79,2.53,2.3,2.12,1.96,1.82],"53":[null,null,3.01,2.73,2.49,2.29,2.13,1.97],"54":[null,null,3.22,2.92,2.67,2.47,2.29,2.12],"55":[null,3.87,3.46,3.14,2.87,2.66,2.47,2.29],"56":[null,4.11,3.73,3.38,3.1,2.87,2.67,2.47],"57":[null,4.44,4.03,3.66,3.37,3.12,2.89,2.68],"58":[null,4.83,4.38,3.98,3.67,3.41,3.16,2.93],"59":[null,5.27,4.78,4.36,4.03,3.74,3.47,3.21],"60":[6.49,5.78,5.24,4.79,4.44,4.12,3.82,3.54],"61":[7.06,6.37,5.77,5.3,4.91,4.55,4.22,3.92],"62":[7.87,7.1,6.45,5.94,5.51,5.11,4.74,4.39],"63":[8.81,7.95,7.23,6.68,6.19,5.74,5.33,4.94],"64":[9.87,8.92,8.13,7.52,6.98,6.47,6.0,5.56],"65":[11.07,10.01,9.16,8.48,7.87,7.3,6.77,6.28],"66":[12.43,11.25,10.33,9.58,8.88,8.24,7.64,7.09]}},"dis":{"m":[3.16,3.34,3.55,3.79,4.05,4.4,4.71,5.04,5.4,5.78,6.14,6.63,7.16,7.73,8.35,8.68,9.47,10.24,11.09,12.01,13.02,14.18,15.44,16.94,18.55,18.89,20.65,22.33,24.06,25.61,27.1,28.79,30.36,31.74,32.79,32.98,32.96,32.07,29.99,26.31,17.43,3.78],"f":[2.41,2.86,3.34,3.79,4.24,4.73,5.2,5.74,6.31,6.78,7.25,7.91,8.59,9.3,9.96,10.81,11.53,12.37,13.26,14.19,15.06,16.17,17.34,18.57,19.86,21.19,22.56,23.94,25.33,26.69,27.98,29.22,30.31,31.17,31.72,31.7,26.57,18.31,11.88,9.53,6.75,3.39]},"orph":{"m":[29.92,37.53,45.85,55.97,65.36,77.07,87.19,96.17,103.31,109.46,114.56,117.38,118.87,123.95,124.31,123.21,121.88,119.91,115.71,112.36,107.93,102.63,96.94,90.62,84.48,76.71,70.31,62.12,54.93,47.7,41.07,34.5,28.46,23.09,18.79,13.82,11.06,8.69,7.2,5.76,4.61,3.87],"f":[59.14,68.74,78.3,87.39,98.16,106.11,113.81,118.31,121.5,124.21,125.08,124.28,123.39,125.75,123.89,119.73,115.5,110.16,105.34,97.49,90.09,82.13,74.23,65.94,57.15,49.29,41.64,34.45,27.39,21.87,16.32,12.8,9.41,6.94,4.9,3.25,2.21,1.55,1.12,0.76,0.55,0.38]}};
 const RR={base:1.6,eq:5,cap:4};
 const RATE=18.5;                         /* הפקדה מלאה: 6% עובד, 6.5% מעסיק, 6% פיצויים */
 const grossReal=eq=>Math.min(RR.cap,RR.base+RR.eq*clamp(eq,0,100)/100);
+const GUAR={share:0.3,rate:5.15,cap:4.26};
+const grossOf=f=>f.type==='קרן פנסיה'?Math.min(GUAR.cap,GUAR.share*GUAR.rate+(1-GUAR.share)*grossReal(fundEq(f))):grossReal(fundEq(f));
+/* גיל מדויק לפי חודש הלידה. בלי תאריך לידה: הגיל שהוזן בהגדרות */
+const birthOf=o=>{const b=S.settings[o==='p'?'birthP':'birthMe']; return /^(19|20)\d\d-\d\d$/.test(b||'')?b:'';};
+const ageFrom=b=>{const d=new Date(); return d.getFullYear()-+b.slice(0,4)+(d.getMonth()+1-+b.slice(5,7))/12;};
+const ageX=o=>birthOf(o)?ageFrom(birthOf(o)):pAge(o);
 const tblOf=o=>o==='p'?(S.settings.tblP||(pRetire('p')<67?'f':'m')):(S.settings.tblMe||(S.settings.gender==='female'?'f':'m'));
 function ptVal(row,born){
   const Y=PT.years,ok=Y.map((y,i)=>[y,row[i]]).filter(x=>x[1]!=null);
@@ -1163,7 +1171,7 @@ function ptVal(row,born){
   for(let i=1;i<ok.length;i++)if(born<=ok[i][0]){const a=ok[i-1],b=ok[i]; return a[1]+(b[1]-a[1])*(born-a[0])/(b[0]-a[0]);}
   return ok[ok.length-1][1];
 }
-const bornOf=o=>new Date().getFullYear()-pAge(o);
+const bornOf=o=>birthOf(o)?+birthOf(o).slice(0,4):new Date().getFullYear()-pAge(o);
 const convOf=(o,age)=>ptVal(PT.conv[tblOf(o)][clamp(Math.round(age),60,75)],bornOf(o));
 /* עלות חודשית של כיסוי נכות ושאירים בקרן פנסיה, לפי תעריפי התקנון. עד 35% מההפקדה. */
 function insMonth(o,age,dep,bal){
@@ -1181,30 +1189,40 @@ function projCore(c){
     b=b*(1+c.g(m))*(1-c.fee/1200)+d*(1-c.feeDep/100)-k; paid+=d; ins+=k;
     if(m%12===0)pts.push(b);
   }
+  if(c.N%12>0)pts.push(b);
   return {b,paid,ins,pts};
 }
 const perOf=o=>o==='p'?'p':'me';            /* כסף משותף נמדד לפי הפרישה של בעל החשבון */
 function projFund(f,o){
   o=o||{};
-  const p=perOf(ownerOf(f)),age=pAge(p),ann=LOCKED.includes(f.type),ret=Math.max(age,pRetire(p)+(o.shift||0));
-  const end=ann?Math.max(ret,60):ret,g=Math.pow(1+(grossReal(fundEq(f))+(o.dr||0))/100,1/12)-1,dep=f.dep||0;
+  const p=perOf(ownerOf(f)),age=ageX(p),ann=LOCKED.includes(f.type),ret=Math.max(age,pRetire(p)+(o.shift||0));
+  const end=ann?Math.max(ret,60):ret,g=Math.pow(1+(grossOf(f)+(o.dr||0))/100,1/12)-1,dep=f.dep||0;
   const fee=Math.max(0,(o.fee!==undefined?o.fee:(f.fee||0))+(o.dfee||0)),feeDep=o.feeDep!==undefined?o.feeDep:(f.feeDep||0);
   return projCore({bal:f.bal||0,N:Math.round((end-age)*12),ND:Math.round((ret-age)*12),fee,feeDep,g:()=>g,dep:()=>dep,
     ins:f.type==='קרן פנסיה'?(m,d,b)=>insMonth(p,age+(m-1)/12,d*(1-feeDep/100),b):()=>0});
 }
+/* כסף מלפני 2008 בקופת גמל ובביטוח מנהלים נמשך בסכום אחד. בביטוח מנהלים המקדם הוא זה שבפוליסה */
+const oldOf=f=>f.type==='קופת גמל'||f.type==='ביטוח מנהלים'?clamp(+f.old||0,0,f.bal||0):0;
+const fConv=(f,o,age)=>f.type==='ביטוח מנהלים'&&f.conv>=100&&f.conv<=350?+f.conv:convOf(o,age);
 /* המצב של אדם אחד בלבד, עד הפרישה שלו */
 function personForecast(o,opt){
   opt=opt||{};
   const F=fundsOf(o),ann=F.filter(f=>LOCKED.includes(f.type)),lmp=F.filter(f=>!LOCKED.includes(f.type)),sum=(L,fn)=>L.reduce((a,f)=>a+fn(f),0);
-  const age=pAge(o),ret=Math.max(age,pRetire(o)+(opt.shift||0)),from=Math.max(60,ret);
-  let pot=sum(ann,f=>projFund(f,opt).b);
+  const age=ageX(o),ret=Math.max(age,pRetire(o)+(opt.shift||0)),from=Math.max(60,ret),conv0=convOf(o,from);
+  let pot=0,pension=0,fromBal=0,oldEnd=0;
+  ann.forEach(f=>{
+    const ob=oldOf(f)?projFund({...f,bal:oldOf(f),dep:0},opt).b:0,b=projFund(f,opt).b-ob,k=fConv(f,o,from);
+    pot+=b; oldEnd+=ob; pension+=b/k; fromBal+=(projFund({...f,dep:0},opt).b-ob)/k;
+  });
   if(opt.extra){
     const ab=sum(ann,f=>f.bal||0),fee=Math.max(0,(ab?sum(ann,f=>(f.bal||0)*(f.fee||0))/ab:0.22)+(opt.dfee||0)),g=Math.pow(1+(RR.cap+(opt.dr||0))/100,1/12)-1;
-    pot+=projCore({bal:0,N:Math.round((from-age)*12),ND:Math.round((ret-age)*12),fee,feeDep:1.5,g:()=>g,dep:()=>opt.extra,ins:()=>0}).b;
+    const x=projCore({bal:0,N:Math.round((from-age)*12),ND:Math.round((ret-age)*12),fee,feeDep:1.5,g:()=>g,dep:()=>opt.extra,ins:()=>0}).b; pot+=x; pension+=x/conv0;
   }
-  const conv=convOf(o,from);
-  return {o,name:ownerName(o),today:sum(F,f=>f.bal||0),todayAnn:sum(ann,f=>f.bal||0),pot,conv,pension:pot/conv,lump:sum(lmp,f=>projFund(f,opt).b),
-          dep:sum(F,f=>f.dep||0),ins:sum(ann,f=>projFund(f,opt).ins),age,retAge:from,years:Math.max(0,from-age)};
+  const d=new Date(),years=Math.max(0,from-age);
+  return {o,name:ownerName(o),today:sum(F,f=>f.bal||0),todayAnn:sum(ann,f=>f.bal||0),pot,conv:pension>0?pot/pension:conv0,pension,fromBal,fromDep:pension-fromBal,
+          lump:sum(lmp,f=>projFund(f,opt).b)+oldEnd,todayLump:sum(lmp,f=>f.bal||0),depAnn:sum(ann,f=>f.dep||0),depLump:sum(lmp,f=>f.dep||0),
+          dep:sum(F,f=>f.dep||0),ins:sum(ann,f=>projFund(f,opt).ins),age,retAge:Math.floor(from+1e-9),years,
+          retYear:Math.floor(d.getFullYear()+d.getMonth()/12+years+1e-9),born:birthOf(o)};
 }
 function familyForecast(){
   const os=['me','p'].filter(o=>fundsOf(o).length),people=(os.length?os:['me']).map(o=>{
@@ -1224,7 +1242,7 @@ function feeTarget(f){
 function savingRows(){
   return S.funds.map(f=>{
     const t=feeTarget(f),p=perOf(ownerOf(f)),cum=Math.max(0,projFund(f,t).b-projFund(f).b);
-    return {f,years:Math.max(0,pRetire(p)-pAge(p)),tAcc:t.fee,tDep:t.feeDep,cumSave:cum,pm:LOCKED.includes(f.type)?cum/convOf(p,Math.max(60,pRetire(p))):0,
+    return {f,years:Math.max(0,pRetire(p)-pAge(p)),tAcc:t.fee,tDep:t.feeDep,cumSave:cum,pm:LOCKED.includes(f.type)?cum/fConv(f,p,Math.max(60,pRetire(p))):0,
             annSave:Math.max(0,fundCost(f)-((f.bal||0)*t.fee/100+(f.dep||0)*12*t.feeDep/100))};
   }).filter(r=>r.cumSave>100).sort((a,b)=>b.cumSave-a.cumSave);
 }
@@ -1243,7 +1261,7 @@ function projectSeries(dr,useTarget){
 /* תשואה ריאלית ממוצעת אחרי דמי ניהול, לתצוגה בלבד. כל קופה מחושבת בתשואה שלה */
 function netAssumption(){
   const w=S.funds.some(f=>f.bal>0)?f=>f.bal||0:f=>f.dep||0,t=S.funds.reduce((a,f)=>a+w(f),0);
-  return t?S.funds.reduce((a,f)=>a+w(f)*(grossReal(fundEq(f))-(f.fee||0)),0)/t:3;
+  return t?S.funds.reduce((a,f)=>a+w(f)*(grossOf(f)-(f.fee||0)),0)/t:3;
 }
 function compound(init,month,years,rate){
   const g=Math.pow(1+rate/100,1/12)-1,N=Math.round(years*12); let bal=init;
@@ -1366,7 +1384,7 @@ function dataQuality(){
   add(S.funds.some(f=>(f.dep||0)>0),'הפקדה חודשית');
   add(!hi.length||hi.every(f=>f.opened),'תאריך פתיחה להשתלמות');
   add(!S.funds.some(f=>f.track==='אחר'),'מסלול מדויק (יש "אחר")');
-  add(!!S.settings.retire&&(!hasPartner()||!!S.settings.retireP),'גיל פרישה לכל בעלים');
+  add(['me','p'].every(o=>!fundsOf(o).length||birthOf(o)),'תאריך לידה בהגדרות');
   add(!!profileLevel('pension'),'שאלון פרופיל הסיכון');
   add(S.funds.every(f=>f.mkt&&f.mkt.id),'שיוך הקופות לדירוג השוק');
   return {pct:Math.round(ok/checks*100),miss};
@@ -1457,7 +1475,7 @@ function computeLevels(a){
   const bonus=a.addIncome==='yes'?0.25:0;   /* הכנסה נוספת = יותר כושר ספיגה */
 
   /* פנסיוני — נגזר מהאופק עד הפרישה */
-  const yrs=Math.max(0,(+S.settings.retire||67)-(+S.settings.age||35));
+  const yrs=Math.max(0,pRetire('me')-pAge('me'));
   const pBase=yrs>=25?5:yrs>=18?4.5:yrs>=12?4:yrs>=7?3.2:yrs>=3?2.4:1.6;
   const pension=clamp(Math.round(pBase+mod+bonus),1,5);
 
@@ -2099,7 +2117,7 @@ function homeHTML(F,tips){
       <b class="hq-n">${n?(n===1?'צעד אחד':n+' צעדים'):'הכול תקין'}</b><span class="hq-s">${n?'הצעד הראשון:':'אין כרגע פעולה פתוחה'}</span>
       ${n?`<span class="hq-top">${tips[0].title}</span>`:''}</button>
     ${F.people.map(p=>`<button class="hq-c" data-open="p-${p.o}"><span class="hq-t">הקצבה של ${esc(p.name)}${chev}</span>
-      <b class="hq-n">${fmt(p.pension)}</b><span class="hq-s">לחודש, מגיל ${p.retAge}</span>
+      <b class="hq-n">${fmt(p.pension)}</b><span class="hq-s">לחודש, מגיל ${p.retAge}${p.born?'':', לפי גיל שלא אומת'}</span>
       <span class="hq-x">${p.lump>=1000?`ועוד <b>${fmtK(p.lump)}</b> בסכום חד פעמי`:'בלי סכום חד פעמי'}</span></button>`).join('')}
   </div>`;
 }
@@ -2219,6 +2237,7 @@ RENDER.home=function(){
   const trend=trendChart();
   el.innerHTML=`
     ${homeHTML(F,open.filter(r=>r.sev!=='info'))}
+    ${checksHTML()}
     ${monthlyBanner()}
     ${nAct?`<div class="act"><h2>מה אפשר לשפר</h2>
       <ol>${open.filter(r=>r.sev!=='info').slice(0,4).map(r=>`<li><span>${r.title}${r.tag||''}</span>${worthTxt(r)?`<b>עוד ${worthTxt(r)}</b>`:''}</li>`).join('')}</ol>
@@ -2266,22 +2285,61 @@ const dr=(l,v,s)=>`<div class="drow"><span class="lbl">${l}${s?`<small>${s}</sma
 const rng=(a,b,f)=>`${f(a)} עד ${f(b)}`;
 const ASSUME=()=>`<details class="more flat"><summary>איך זה מחושב</summary><div class="how">
   <p><b>כסף של היום.</b> כל הסכומים אחרי ניכוי אינפלציה, לכן אפשר להשוות אותם למחירים היום.</p>
-  <p><b>תשואה.</b> בין 1.6% בשנה לכסף בלי מניות לבין 4% לכסף שכמחציתו או יותר במניות, מעל האינפלציה ולפני דמי ניהול. בפועל יהיו שנים טובות ורעות. הטווח מראה תשואה נמוכה או גבוהה באחוז אחד בכל שנה.</p>
-  <p><b>קצבה.</b> היתרה בקופות הקצבה חלקי מקדם ההמרה, לפי תקנון של קרן פנסיה מקיפה מיוני 2025. המקדם כולל קצבת שאירים של 60%, והוא יכול להשתנות עד הפרישה.</p>
+  <p><b>תשואה.</b> 4% בשנה מעל האינפלציה, ובקרן פנסיה 4.26%, לפני דמי ניהול. אלה ההנחות שרשות שוק ההון קבעה לדוח השנתי. במסלול עם פחות מכ-45% מניות החישוב מניח פחות. בפועל יהיו שנים טובות ורעות. הטווח מראה תשואה נמוכה או גבוהה באחוז אחד בכל שנה.</p>
+  <p><b>קצבה.</b> היתרה בקופות הקצבה חלקי מקדם ההמרה, לפי תקנון של קרן פנסיה מקיפה מיוני 2025. המקדם כולל קצבת שאירים של 60%, והוא יכול להשתנות עד הפרישה. בביטוח מנהלים נכנס המקדם מהפוליסה, אם הזנת אותו.</p>
+  <p><b>השוואה לדוח השנתי.</b> הדוח מניח שלא יהיו הפקדות נוספות ומחשב לפי דמי הניהול המרביים. לכן משווים אותו לשורה "מהכסף שכבר נצבר", ושם הוא אמור לצאת מעט נמוך יותר.</p>
   <p><b>ביטוח.</b> בקרן פנסיה יורדת מההפקדה עלות של ביטוח נכות ושאירים, לפי אותו תקנון. בקרן אחרת העלות שונה.</p>
   <p><b>מה לא נכלל.</b> מס, קצבת זקנה מביטוח לאומי, שינויים בשכר ובהפקדות.</p></div></details>`;
+/* מה כל אחד מכניס לחישוב, זה מול זה */
+function cmpTable(F){
+  if(F.people.length<2)return '';
+  const R=[['גיל היום',p=>Math.floor(p.age)+(p.born?'':' (לא אומת)')],['גיל פרישה',p=>p.retAge],['קופות קצבה היום',p=>fmt(p.todayAnn)],['הפקדה חודשית לקצבה',p=>fmt(p.depAnn)],['מקדם ההמרה',p=>p.conv.toFixed(1)],
+    ['קצבה מהכסף שכבר נצבר',p=>fmt(p.fromBal)],['קצבה מהפקדות עתידיות',p=>fmt(p.fromDep)],['קצבה לחודש',p=>fmt(p.pension),1],['חיסכון חד פעמי היום',p=>fmt(p.todayLump)],['הפקדה חודשית אליו',p=>fmt(p.depLump)],['סכום חד פעמי',p=>fmt(p.lump),1]];
+  return `<div class="sh-p"><h4>למה הסכומים שונים</h4><p class="sh-s">הקצבה באה מקופות הקצבה, והסכום החד פעמי מהשתלמות, גמל להשקעה ותיק. אלה קופות אחרות והפקדות אחרות.</p>
+    <table class="cmp"><thead><tr><th></th>${F.people.map(p=>`<th>${esc(p.name)}</th>`).join('')}</tr></thead><tbody>${R.map(([l,f,b])=>`<tr${b?' class="b"':''}><td>${l}</td>${F.people.map(p=>`<td>${f(p)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+/* נתונים שחסרים או לא מסתדרים זה עם זה, ומשנים את התחזית */
+function inputChecks(){
+  const out=[],add=(o,t)=>out.push({o,t}),sum=(L,k)=>L.reduce((a,f)=>a+(f[k]||0),0),nm=f=>`"${esc(f.name||'קופה בלי שם')}"`;
+  ['me','p'].forEach(o=>{
+    const L=fundsOf(o),A=L.filter(f=>LOCKED.includes(f.type)),H=L.filter(f=>f.type==='קרן השתלמות'),n=esc(ownerName(o)); if(!L.length)return;
+    if(!birthOf(o))add(o,`חסר תאריך לידה של ${n}. החישוב מניח גיל ${pAge(o)}. מזינים בהגדרות.`);
+    if(ageX(o)<pRetire(o)){
+      const pd=sum(A,'dep'),hd=sum(H,'dep');
+      if(!A.length)add(o,`לא רשומה קופת קצבה של ${n}, ולכן הקצבה היא 0.`);
+      else if(!pd)add(o,`לא רשומה הפקדה חודשית לקופת הקצבה של ${n}. אם מפקידים, הקצבה כאן נמוכה מדי.`);
+      else if(hd>0&&pStatus(o)==='שכיר'&&pd/(RATE/100)<0.75*hd/0.1)add(o,`ההפקדות של ${n} לא מסתדרות: להשתלמות הן מתאימות לשכר של ${fmt(hd/0.1)}, ולקצבה רק לשכר של ${fmt(pd/(RATE/100))}. ייתכן שבקצבה חסר חלק המעסיק או הפיצויים.`);
+      if(pd/(RATE/100)>45000)add(o,`ההפקדה לקצבה של ${n} מתאימה לשכר של ${fmt(pd/(RATE/100))}. לבדוק שזה סכום חודשי ולא שנתי.`);
+    }
+  });
+  S.funds.forEach((f,i)=>{
+    const o=ownerOf(f);
+    if(o==='j'&&LOCKED.includes(f.type))add(o,`${nm(f)} רשומה כקופת קצבה משותפת. קופת קצבה שייכת לאדם אחד, ועד שתשייך אותה היא לא נכנסת לקצבה.`);
+    if((f.bal||0)>0&&f.type!=='תיק פרטי'&&!(f.fee>=0.05))add(o,`דמי הניהול של ${nm(f)} חסרים או נמוכים מדי (${f.fee||0}%), ולכן התחזית שלה גבוהה מדי.`);
+    if(f.type==='ביטוח מנהלים'&&!(f.conv>=100&&f.conv<=350))add(o,`חסר מקדם הקצבה של ${nm(f)}. הוא כתוב בפוליסה ובדוח השנתי, ובלעדיו הקצבה ממנה היא הערכה גסה.`);
+    S.funds.slice(i+1).forEach(g=>{
+      const same=ownerOf(g)===o,b=f.bal||0,c=g.bal||0; if(f.type!==g.type||b<5000||c<5000)return;
+      if(same?(Math.abs(b-c)<=b*0.01||(f.acct&&f.acct===g.acct&&f.track===g.track&&(!f.trk||f.trk===g.trk))):b===c)add(o,`${nm(f)} ו${nm(g)} נראות כמו אותה קופה שנרשמה פעמיים (${fmt(b)} ו-${fmt(c)}).`);
+    });
+  });
+  return out;
+}
+const checksHTML=()=>{const L=inputChecks(); return L.length?`<details class="more"><summary>${L.length===1?'נתון אחד לבדיקה':L.length+' נתונים לבדיקה'}, משפיע על התחזית</summary><div class="card">${L.map(x=>`<div class="way"><span>${x.t}</span></div>`).join('')}
+  <div class="btnrow"><button class="btn ghost" data-go2="funds">לקופות</button><button class="btn ghost" onclick="openSettings()">להגדרות</button></div></div></details>`:'';};
 function retireSheet(F){
   return `<h3 class="sh">צפוי בפרישה</h3><p class="sh-s">${F.people.length>1?'כל אחד בגיל הפרישה שלו, בכסף של היום':'בכסף של היום'}</p>
     <div class="sh-n">${fmt(F.retire)}</div><p class="sh-s">טווח: ${rng(F.lo,F.hi,fmtK)}</p>
     ${F.people.map(p=>`<div class="sh-p"><h4>${esc(p.name)}, גיל ${p.retAge}</h4>
       ${dr('קופות קצבה',fmt(p.pot),`קצבה של ${fmt(p.pension)} לחודש`)}${dr('סכום חד פעמי',fmt(p.lump),'השתלמות, גמל להשקעה ותיק')}</div>`).join('')}
+    ${cmpTable(F)}
     ${F.jointRet?`<div class="sh-p"><h4>משותף</h4>${dr('סכום חד פעמי',fmt(F.jointRet))}</div>`:''}${ASSUME()}`;
 }
 function personSheet(F,o){
   const p=F.people.find(x=>x.o===o),L=fundGroups(o).map(groupProjection).sort((a,b)=>b.val-a.val);
-  return `<h3 class="sh">הקצבה של ${esc(p.name)}</h3><p class="sh-s">לחודש, מגיל ${p.retAge}, לפני מס, בכסף של היום</p>
+  return `<h3 class="sh">הקצבה של ${esc(p.name)}</h3><p class="sh-s">לחודש, מגיל ${p.retAge} (שנת ${p.retYear}), לפני מס, בכסף של היום</p>
     <div class="sh-n">${fmt(p.pension)}</div><p class="sh-s">טווח: ${rng(p.lo,p.hi,fmt)}</p>
-    <div class="sh-p"><h4>מאיפה הקצבה</h4>${dr('בקופות הקצבה היום',fmt(p.todayAnn))}${dr(`צפוי בגיל ${p.retAge}`,fmt(p.pot))}${dr('מקדם ההמרה',p.conv.toFixed(1),'כמה שקלים צבורים צריך לכל שקל של קצבה')}
+    ${inputChecks().filter(x=>x.o===o).map(x=>`<div class="note warn">${x.t}</div>`).join('')}
+    <div class="sh-p"><h4>מאיפה הקצבה</h4>${dr('מהכסף שכבר נצבר',fmt(p.fromBal),'את זה משווים לדוח השנתי של הקופה')}${dr('מהפקדות עתידיות',fmt(p.fromDep),`${fmt(p.depAnn)} בחודש, עד גיל ${Math.max(Math.floor(p.age),pRetire(o))}`)}${dr('בקופות הקצבה היום',fmt(p.todayAnn))}${dr(`צפוי בגיל ${p.retAge}`,fmt(p.pot))}${dr('מקדם ההמרה',p.conv.toFixed(1),'כמה שקלים צבורים צריך לכל שקל של קצבה')}
       ${dr('עלות ביטוח עד הפרישה',fmt(p.ins),'ירדה כבר מהחישוב')}</div>
     <div class="sh-p"><h4>בנוסף, סכום חד פעמי</h4>${dr('השתלמות, גמל להשקעה ותיק',fmt(p.lump),p.lump>=1000?`טווח: ${rng(p.lumpLo,p.lumpHi,fmtK)}`:'')}</div>
     <div class="sh-p"><h4>לפי קופה</h4>${L.map(g=>dr(esc(g.name),fmt(g.val),`${esc(g.type)}, היום ${fmt(g.bal0)}`)).join('')}</div>${ASSUME()}`;
@@ -2761,16 +2819,19 @@ RENDER.funds=function(){
     <details class="adv" style="margin-top:18px"><summary>מדריך קצר — דמי ניהול, % מניות ותשואה</summary>
       <div class="note"><b>שני סוגי דמי ניהול:</b> <b>מצבירה</b> נגבה כל שנה מכל הכסף שצברת (המקסימום החוקי: 0.5% בקרן פנסיה מקיפה, 1.05% בקופת גמל ובגמל להשקעה, 2% בקרן השתלמות) — זה הרכיב שכואב לאורך זמן. <b>מהפקדה</b> נגבה רק מכל הפקדה חדשה (מקסימום 6% בפנסיה) — רלוונטי רק אם עדיין מפקידים. שניהם מופיעים בדוח השנתי ובאתר הקופה.</div>
       <div class="note"><b>עמודת "% מניות"</b> — כל מסלול מגיע עם חשיפה מנייתית מוגדרת מראש, והמספר האפור בשדה הוא ברירת המחדל. אם שייכת את הקופה למסלול בשוק, אפשר למשוך את החשיפה בפועל בלחיצה — וזה תמיד מדויק יותר משם המסלול.</div>
-      <div class="note brand"><b>מאיפה הנחת התשואה בתחזית?</b> מ-% המניות של כל קופה: 1.6% בשנה לכסף בלי מניות ועד 4% לכסף שכמחציתו או יותר במניות, מעל האינפלציה, ואז מורידים את דמי הניהול. תשואות עבר לא נכנסות לתחזית, כי שנה טובה הייתה מנפחת אותה. אפשר לבדוק הנחה אחרת בסימולטור.</div>
+      <div class="note brand"><b>מאיפה הנחת התשואה בתחזית?</b> מ-% המניות של כל קופה: 4% בשנה מעל האינפלציה, ובקרן פנסיה 4.26%, לפי ההנחות של רשות שוק ההון. במסלול עם מעט מניות מניחים פחות. אחר כך מורידים את דמי הניהול. תשואות עבר לא נכנסות לתחזית, כי שנה טובה הייתה מנפחת אותה. אפשר לבדוק הנחה אחרת בסימולטור.</div>
     </details>`;
 
   el.querySelectorAll('[data-fown]').forEach(b=>b.onclick=()=>{FOWNER=b.dataset.fown;RENDER.funds();});
   el.querySelectorAll('[data-open]').forEach(c=>c.onclick=()=>openFundSheet(+c.dataset.open,c.dataset.owner||null));
   el.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{
     const o=b.dataset.add;
-    S.funds.push({own:o,name:'',type:'קרן השתלמות',track:'כללי',bal:0,dep:0,fee:0,feeDep:0,ret:0});
-    save(); FOWNER='all'; RENDER.funds();
-    const gs=fundGroups(); openFundSheet(gs.length-1,null);
+    openSheet(`<h3 class="sh">איזו קופה מוסיפים?</h3><p class="sh-s">הסוג קובע אם הכסף הופך לקצבה או לסכום חד פעמי.</p>
+      <div style="display:grid;gap:10px;margin-top:16px">${FTYPES.filter(t=>o!=='j'||!LOCKED.includes(t)).map(t=>`<button class="btn ghost" data-ntype="${t}">${t}${LOCKED.includes(t)?', לקצבה':', סכום חד פעמי'}</button>`).join('')}</div>`);
+    $$('[data-ntype]').forEach(x=>x.onclick=()=>{
+      S.funds.push({own:o,name:'',type:x.dataset.ntype,track:'כללי',bal:0,dep:0,fee:0,feeDep:0,ret:0});
+      save(); FOWNER='all'; RENDER.funds();
+      const gs=fundGroups(); openFundSheet(gs.length-1,null);});
   });
   const sd=$('#fSeed'); if(sd)sd.onclick=seedDemo;
   reveals();
@@ -2778,6 +2839,17 @@ RENDER.funds=function(){
 ACTIONBAR.funds={html:`<button class="btn" id="abAdd">הוסף קופה</button>`,
   wire(){const b=$('#abAdd'); if(b)b.onclick=()=>{const t=document.querySelector('[data-add="me"]'); if(t)t.click();};}};
 
+const depHint=f=>LOCKED.includes(f.type)?`עובד, מעסיק ופיצויים יחד, כמו בתלוש.${f.dep>0?` ${fmt(f.dep)} מתאימים לשכר של ${fmt(f.dep/(RATE/100))}`:' 0 אם כבר לא מפקידים'}`
+  :f.type==='קרן השתלמות'?`עובד ומעסיק יחד.${f.dep>0?` ${fmt(f.dep)} מתאימים לשכר של ${fmt(f.dep/0.1)}`:' 0 אם כבר לא מפקידים'}`:'0 אם כבר לא מפקידים';
+/* ערך שלא ייתכן לא נשמר */
+function badInput(k,v){
+  if(v===undefined)return '';
+  if(k==='fee'&&(v<0||v>2))return 'דמי ניהול מצבירה הם בין 0% ל-2% בשנה. כותבים 0.22 ולא 22';
+  if(k==='feeDep'&&(v<0||v>13))return 'דמי ניהול מהפקדה הם בין 0% ל-13%';
+  if(k==='eq'&&(v<0||v>130))return 'אחוז המניות הוא בין 0 ל-130';
+  if(k==='conv'&&v&&(v<100||v>350))return 'מקדם קצבה הוא בדרך כלל בין 120 ל-250';
+  return (k==='bal'||k==='dep'||k==='old')&&v<0?'הסכום לא יכול להיות שלילי':'';
+}
 function openFundSheet(gi,owner){
   const GR=fundGroups(owner);
   const g=GR[gi]; if(!g)return;
@@ -2789,9 +2861,11 @@ function openFundSheet(gi,owner){
     return `<div class="sgroup"><div class="st">${g.rows.length>1?`מסלול ${n}`:'המסלול'}</div>
       ${row('מסלול','',`<select data-si="${i}" data-sk="track" style="width:58%">${TRACKS.map(t=>`<option ${f.track===t?'selected':''}>${esc(t)}</option>`).join('')}</select>`)}
       ${row('יתרה ₪','',numi(i,'bal',f.bal))}
-      ${row('הפקדה חודשית ₪','0 אם כבר לא מפקידים',numi(i,'dep',f.dep))}
+      ${row('הפקדה חודשית ₪',depHint(f),numi(i,'dep',f.dep))}
       ${row('דמי ניהול מצבירה %','נגבה כל שנה מכל הצבירה',numi(i,'fee',f.fee))}
       ${row('דמי ניהול מהפקדה %','נגבה מכל הפקדה חדשה',numi(i,'feeDep',f.feeDep))}
+      ${f.type==='ביטוח מנהלים'?row('מקדם קצבה','מהפוליסה או מהדוח השנתי, בגיל הפרישה',numi(i,'conv',f.conv)):''}
+      ${f.type==='ביטוח מנהלים'||f.type==='קופת גמל'?row('מתוך היתרה, למשיכה חד פעמית ₪','כסף שהופקד עד סוף 2007 ומסומן בדוח השנתי כהוני',numi(i,'old',f.old)):''}
       <div style="margin-top:12px;padding:13px 15px;border-radius:var(--r-md);background:${mr?'var(--brand-soft)':'var(--surface-3)'}">
         <div style="font-size:12px;font-weight:800;color:${mr?'var(--brand)':'var(--ink-3)'};letter-spacing:.04em">המסלול בשוק</div>
         ${mr?`<div style="font-weight:700;margin-top:4px;line-height:1.35">${esc(mr.name)}</div>
@@ -2833,11 +2907,16 @@ function openFundSheet(gi,owner){
   const re=()=>{save(); openFundSheet(gi,owner);};
   B.querySelectorAll('[data-si]').forEach(elm=>elm.onchange=e=>{
     const i=+e.target.dataset.si,k=e.target.dataset.sk;
-    S.funds[i][k]=NUMK.includes(k)?(e.target.value===''?undefined:parseFloat(e.target.value)||0):e.target.value;
+    const v=NUMK.includes(k)?(e.target.value===''?undefined:parseFloat(e.target.value)||0):e.target.value,err=badInput(k,v);
+    if(err){toast(err,'clock');re();return;}
+    /* מסלול אחר: אחוז המניות והשיוך לשוק של המסלול הקודם כבר לא נכונים */
+    if(k==='track'&&S.funds[i].track!==v){const f=S.funds[i]; if(f.mkt||(f.eq!==undefined&&f.eq!=='')){delete f.eq; delete f.mkt; delete f.trk; toast('המסלול הוחלף. אפשר לשייך אותו מחדש לנתוני השוק');}}
+    S.funds[i][k]=v;
     re();
   });
   B.querySelectorAll('[data-sg]').forEach(elm=>elm.onchange=e=>{
     const k=e.target.dataset.sgk,v=(k==='yrs')?(parseFloat(e.target.value)||0):e.target.value;
+    if((k==='own'&&v==='j'&&LOCKED.includes(g.type))||(k==='type'&&g.own==='j'&&LOCKED.includes(v))){toast('קופת קצבה שייכת לאדם אחד, ולא יכולה להיות משותפת','clock');openFundSheet(gi,owner);return;}
     fundGroups(owner)[gi].rows.forEach(r=>{S.funds[r.i][k]=v;});
     save();
     if(k==='own'){closeSheet();renderAll();toast('הקופה הועברה ל'+ownerName(v));return;}
@@ -3245,7 +3324,9 @@ function misAccount(a,kind,co){
   /* הפקדה: החודש האחרון שדווח, שוטפת בלבד, בלי הרכיב שהולך לביטוח */
   const E=[]; parts.forEach(p=>mAll(p,'PerutPirteiHafkadaAchrona').forEach(h=>{if(mTxt(h,'SUG-HAFKADA')==='1')E.push({p,h,ym:mYM(mTxt(h,'TAARICH-HAFKADA-ACHARON'))});}));
   const last=E.map(e=>e.ym).sort().pop()||'',ref=mYM(date)||curYM(); let dep=0; const byC=[];
-  E.filter(e=>e.ym===last).forEach(({p,h})=>{
+  /* שני מעסיקים, ואחד מהם מדווח באיחור: לוקחים מכל מעסיק פעיל את החודש האחרון שלו */
+  const lastP=new Map(); E.forEach(e=>{if(e.ym>(lastP.get(e.p)||''))lastP.set(e.p,e.ym);});
+  E.filter(e=>e.ym===last||(e.ym&&e.ym===lastP.get(e.p)&&mTxt(e.p,'STATUS-MAASIK')==='1'&&ymDiff(e.ym,last)<=2)).forEach(({p,h})=>{
     const freq=mTxt(p,'TADIRUT-TASHLUM'),div={1:12,2:6,3:3,4:1}[freq];
     const D=mAll(h,'PerutHafkadaAchrona').map(r=>({c:mTxt(r,'SUG-HAFRASHA'),v:mNum(r,'SCHUM-HAFKADA-SHESHULAM')||0}));
     const tot=mNum(h,'TOTAL-HAFKADA'),all=D.length?mSum(D,d=>d.v):(tot||0),near=n=>{const v=mNum(h,n); return v!=null&&Math.abs(v-all)<=1;};
@@ -3325,8 +3406,8 @@ function misMatch(L,own){
   const C=[];
   L.forEach((x,n)=>S.funds.forEach((f,i)=>{
     const o=ownerOf(f); if(o!==own&&o!=='j')return;
-    const gemel=f.type==='גמל להשקעה'&&x.P.type==='קופת גמל'; if(f.type!==x.P.type&&!gemel)return;
-    const acc=f.acct&&f.acct===x.P.last4,mk=x.mr&&f.mkt&&String(f.mkt.id)===x.mr.id,co=misSame(f.name,x.P.co+' '+(x.mr?x.mr.mgr:''));
+    const gemel=f.type==='גמל להשקעה'&&x.P.type==='קופת גמל'; const acc=f.acct&&f.acct===x.P.last4; if(f.type!==x.P.type&&!gemel&&!(acc&&misSame(f.name,x.P.co+' '+(x.mr?x.mr.mgr:''))))return;
+    const mk=x.mr&&f.mkt&&String(f.mkt.id)===x.mr.id,co=misSame(f.name,x.P.co+' '+(x.mr?x.mr.mgr:''));
     if(!acc&&!mk&&!co)return;
     let s=(acc?50:0)+(mk?40:0)+(co?20:0)-(gemel?8:0)-(f.acct&&!acc?30:0);
     if(f.trk&&f.trk===x.t.id)s+=40;
@@ -3336,6 +3417,18 @@ function misMatch(L,own){
   }));
   const un=new Set(),ui=new Set();
   C.sort((a,b)=>b.s-a.s).forEach(c=>{if(un.has(c.n)||ui.has(c.i))return; un.add(c.n); ui.add(c.i); L[c.n].to=c.i;});
+  /* לא מוסיפים קופה חדשה בשקט כשאולי היא כבר רשומה */
+  L.forEach(x=>{
+    if(x.to!=='new')return;
+    const hit=S.funds.find((f,i)=>!ui.has(i)&&(f.bal||0)>0&&((f.acct&&f.acct===x.P.last4)||(ownerOf(f)===own&&(f.type===x.P.type||Math.abs(f.bal-x.t.bal)<=f.bal*0.03))));
+    if(hit){x.to=''; x.ask=`אולי זו ${hit.name?`"${hit.name}"`:'קופה בלי שם'} שכבר רשומה אצל ${ownerName(ownerOf(hit))} (${hit.type}, ${fmt(hit.bal)}). צריך לבחור: לעדכן אותה, או להוסיף קופה חדשה.`;}
+  });
+}
+/* מסלול ישן של חשבון שהגיע בקובץ במלואו, ולא מופיע בו: הכסף עבר למסלול אחר, ולכן היתרה הישנה מתאפסת */
+function misLeft(L,own){
+  const taken=L.map(x=>x.to);
+  return S.funds.map((f,i)=>i).filter(i=>{const f=S.funds[i]; if(ownerOf(f)!==own||!f.acct||!((f.bal||0)>0||f.dep>0)||taken.includes(i))return false;
+    const R=L.filter(x=>x.P.last4===f.acct&&x.P.type===f.type&&misSame(f.name,x.P.co+' '+(x.mr?x.mr.mgr:''))); return R.length>0&&R.every(x=>x.to!=='skip'&&x.to!=='');});
 }
 /* מה ישתנה בשורה. ערך שלא היה בקובץ נשאר כמו שהוא */
 function misPatch(x,f){
@@ -3400,6 +3493,7 @@ function misReview(acc,own,who){
 const misOpt=i=>{const f=S.funds[i]; return `${f.name||'ללא שם'}, ${f.type}, ${f.track}, ${fmt(f.bal||0)}`;};
 function misDiff(x){
   if(x.to==='skip')return '<p class="mis-p">לא ייכנס לאפליקציה.</p>';
+  if(x.to==='')return `<div class="note bad">${esc(x.ask)}</div>`;
   const f=x.to==='new'?null:S.funds[x.to],p=misPatch(x,f),pc=v=>(+v).toFixed(2)+'%',R=[];
   const row=(k,l,s)=>{if(!(k in p)||(k==='eq'&&p.eq===undefined))return; const a=f?f[k]:undefined,has=a!==undefined&&a!==null&&a!=='',same=has&&String(a)===String(p[k]);
     R.push(`<div class="mis-r${same?' same':''}"><span>${l}</span><span>${f&&!same?(has?`<s>${esc(s(a))}</s>`:'<i>חסר</i>'):''}<b>${esc(s(p[k]))}</b></span></div>`);};
@@ -3411,33 +3505,37 @@ function misDiff(x){
 function misDraw(){
   const {L,own,who,skip}=MIS,d=v=>v.length>=8?`${+v.slice(6,8)}.${+v.slice(4,6)}.${v.slice(0,4)}`:'';
   const cand=S.funds.map((f,i)=>i).filter(i=>{const o=ownerOf(S.funds[i]); return o===own||o==='j';});
-  const taken=L.map(x=>x.to).filter(t=>t!=='new'&&t!=='skip'),dup=taken.some((t,i)=>taken.indexOf(t)!==i);
-  const miss=cand.filter(i=>!taken.includes(i)),n=L.filter(x=>x.to!=='skip').length,tot=mSum(L,x=>x.to==='skip'?0:x.t.bal);
+  const taken=L.map(x=>x.to).filter(t=>t!=='new'&&t!=='skip'&&t!==''),wait=L.some(x=>x.to===''),left=misLeft(L,own),dup=taken.some((t,i)=>taken.indexOf(t)!==i);
+  const miss=cand.filter(i=>!taken.includes(i)&&!left.includes(i)),n=L.filter(x=>x.to!=='skip').length,tot=mSum(L,x=>x.to==='skip'?0:x.t.bal);
   const top=$('#modalBox').scrollTop;
   openModal(`<h3>מה ישתנה</h3>
     <p class="mis-p">${who?`הקובץ על שם <b>${esc(who)}</b>, ונכנס אל <b>${esc(ownerName(own))}</b>. `:''}${n===1?'שורה אחת':n+' שורות'} שמסתכמות ב-<b>${fmt(tot)}</b>. עדיין לא השתנה דבר.</p>
     ${L.map((x,k)=>`<section class="mis"><h4>${esc(x.P.co)}</h4>
       <p class="mis-p">${esc(x.P.type)}, ${esc(x.t.name||'מסלול לא ידוע')}${x.P.last4?`, חשבון שמסתיים ב-<bdi>${esc(x.P.last4)}</bdi>`:''}${d(x.P.date)?`. נכון ל-${d(x.P.date)}`:''}</p>
-      <select data-mis="${k}" aria-label="לאן נכנסת השורה">${cand.map(i=>`<option value="${i}" ${x.to===i?'selected':''}>מעדכן: ${esc(misOpt(i))}</option>`).join('')}
+      <select data-mis="${k}" aria-label="לאן נכנסת השורה">${x.to===''?'<option value="" selected>צריך לבחור</option>':''}${cand.map(i=>`<option value="${i}" ${x.to===i?'selected':''}>מעדכן: ${esc(misOpt(i))}</option>`).join('')}
         <option value="new" ${x.to==='new'?'selected':''}>קופה חדשה</option><option value="skip" ${x.to==='skip'?'selected':''}>לא להכניס</option></select>
       ${misDiff(x)}
       ${x.P.stop.map(w=>`<div class="note bad">${esc(w)}. השורה לא תיכנס אלא אם תבחר אחרת.</div>`).join('')}
       ${(L.findIndex(y=>y.P===x.P)===k?x.P.warn:[]).map(w=>`<div class="note warn">${esc(w)}.</div>`).join('')}
-      ${x.to!=='skip'&&x.t.fee==null?`<div class="note warn">${x.to!=='new'&&S.funds[x.to].fee!=null?'דמי הניהול מצבירה לא נקלטו מהקובץ, ולכן נשאר הערך הקודם.':'דמי הניהול מצבירה לא נקלטו מהקובץ. עד שתשלים אותם בכרטיס הקופה, החישוב מתייחס אליהם כאל 0 והתחזית יוצאת גבוהה מדי.'}</div>`:''}
+      ${x.to!=='skip'&&x.to!==''&&x.t.fee==null?`<div class="note warn">${x.to!=='new'&&S.funds[x.to].fee!=null?'דמי הניהול מצבירה לא נקלטו מהקובץ, ולכן נשאר הערך הקודם.':'דמי הניהול מצבירה לא נקלטו מהקובץ. עד שתשלים אותם בכרטיס הקופה, החישוב מתייחס אליהם כאל 0 והתחזית יוצאת גבוהה מדי.'}</div>`:''}
       ${MIS_CAT[x.P.type]&&!x.mr?`<div class="note">המסלול לא זוהה בנתוני השוק. אפשר לשייך אותו ידנית מכרטיס הקופה.</div>`:''}</section>`).join('')||'<div class="empty">אין בקובץ חשבון שאפשר להכניס.</div>'}
     ${skip.length?`<div class="note"><b>לא נכנסו:</b> ${skip.map(P=>`${esc(P.co)}${P.last4?` (${esc(P.last4)})`:''}: ${esc(P.skip)}`).join('. ')}.</div>`:''}
     ${miss.length?`<div class="note"><b>לא מופיעות בקובץ, ויישארו כמו שהן:</b> ${miss.map(i=>esc(misOpt(i))).join('. ')}.</div>`:''}
+    ${left.length?`<div class="note warn"><b>יתאפסו, כי הכסף עבר למסלול אחר באותו חשבון:</b> ${left.map(i=>esc(misOpt(i))).join('. ')}.</div>`:''}
+    ${wait?'<div class="note bad">יש שורה שצריך לבחור לאן היא נכנסת.</div>':''}
     ${dup?'<div class="note bad">שתי שורות מהקובץ מעדכנות את אותה קופה. צריך לשנות אחת מהן.</div>':''}
-    <div class="btnrow"><button class="btn block" id="misOk" ${dup||!n?'disabled':''}>${n===1?'עדכן שורה אחת':`עדכן ${n} שורות`}</button>
+    <div class="btnrow"><button class="btn block" id="misOk" ${dup||wait||!n?'disabled':''}>${n===1?'עדכן שורה אחת':`עדכן ${n} שורות`}</button>
       <button class="btn ghost block" onclick="closeModal()">בטל</button></div>`,true);
   $('#modalBox').scrollTop=top;
-  $$('[data-mis]').forEach(s=>s.onchange=()=>{const v=s.value; MIS.L[+s.dataset.mis].to=v==='new'||v==='skip'?v:+v; misDraw();});
+  $$('[data-mis]').forEach(s=>s.onchange=()=>{const v=s.value; MIS.L[+s.dataset.mis].to=v==='new'||v==='skip'||v===''?v:+v; misDraw();});
   $('#misOk').onclick=misApply;
 }
 function misApply(){
   const {L,own}=MIS,prev=goodSnaps().filter(x=>x.ym<curYM()).slice(-1)[0],used=[];
   try{localStorage.setItem(LSMIS,JSON.stringify({ts:Date.now(),raw:JSON.stringify(S)}));}
   catch(e){toast('אין מקום לשמור עותק של הנתונים הקודמים, ולכן לא עדכנתי','clock');return;}
+  if(L.some(x=>x.to===''))return;
+  misLeft(L,own).forEach(i=>{S.funds[i].bal=0; S.funds[i].dep=0;});
   const fresh=[];
   L.forEach(x=>{
     if(x.to==='skip')return;
@@ -3803,7 +3901,7 @@ function openSettings(){
         <input id="stNameP" placeholder="בת הזוג" value="${esc(S1.nameP||'')}"></div></div>
     <div style="border:1px solid var(--line);border-radius:var(--r-md);padding:14px 16px;margin-bottom:14px;background:var(--surface-2)">
       <div style="font-size:12.5px;font-weight:800;color:var(--ink-3);margin-bottom:10px">הגדרות <b style="color:var(--brand)">${esc(ownerName('me'))}</b></div>
-      ${rng('stAge','גיל',18,75,S1.age||35)}
+      <div class="field"><label for="stBirth">חודש ושנת לידה</label><input type="month" id="stBirth" min="1940-01" max="2010-12" placeholder="1985-06" value="${birthOf('me')}">${birthOf('me')?'':`<div style="font-size:13px;color:var(--ink-2);margin-top:4px">חסר. כרגע החישוב לפי גיל ${pAge('me')}.</div>`}</div>
       ${rng('stRet','גיל פרישה מתוכנן',55,75,S1.retire||67)}
       <div class="field" style="margin-bottom:0"><label>מעמד תעסוקתי <span class="sub">(לתקרת ההשתלמות)</span></label>
         <select id="stStatus">${['שכיר','עצמאי','שכיר+עצמאי'].map(x=>`<option ${S1.status===x?'selected':''}>${x}</option>`).join('')}</select></div>
@@ -3812,7 +3910,7 @@ function openSettings(){
     </div>
     <div style="border:1px solid var(--line);border-radius:var(--r-md);padding:14px 16px;margin-bottom:14px;background:var(--surface-2)">
       <div style="font-size:12.5px;font-weight:800;color:var(--ink-3);margin-bottom:10px">הגדרות <b style="color:var(--brand)">${esc(ownerName('p'))}</b></div>
-      ${rng('stAgeP','גיל',18,75,S1.ageP||35)}
+      <div class="field"><label for="stBirthP">חודש ושנת לידה</label><input type="month" id="stBirthP" min="1940-01" max="2010-12" placeholder="1985-06" value="${birthOf('p')}">${birthOf('p')?'':`<div style="font-size:13px;color:var(--ink-2);margin-top:4px">חסר. כרגע החישוב לפי גיל ${pAge('p')}.</div>`}</div>
       ${rng('stRetP','גיל פרישה מתוכנן',55,75,S1.retireP||65)}
       <div class="field" style="margin-bottom:8px"><label>מעמד תעסוקתי</label>
         <select id="stStatusP">${['שכיר','עצמאי','שכיר+עצמאי'].map(x=>`<option ${S1.statusP===x?'selected':''}>${x}</option>`).join('')}</select></div>
@@ -3832,7 +3930,7 @@ function openSettings(){
     <button class="btn ghost block" style="margin-top:10px" id="stPull">משוך נתונים מהענן עכשיו</button>
     <div class="btnrow"><button class="btn block" id="stSave">שמור</button></div>
     <button class="btn ghost block" style="margin-top:8px" onclick="closeModal()">סגור</button>`);
-  ['stAge','stRet','stAgeP','stRetP','stHz'].forEach(id=>{
+  ['stRet','stRetP','stHz'].forEach(id=>{
     const e=$('#'+id); if(e)e.oninput=ev=>{$('#'+id+'_v').textContent=ev.target.value;};});
   $('#stCopy').onclick=()=>{
     const v=$('#stSync').value.trim();
@@ -3845,10 +3943,12 @@ function openSettings(){
   $('#stGen').onclick=()=>{const A='0123456789abcdefghijklmnopqrstuvwxyz',b=new Uint8Array(1);let s='';while(s.length<24){crypto.getRandomValues(b);if(b[0]<252)s+=A[b[0]%36];}$('#stSync').value=s;};
   $('#stPull').onclick=()=>{if(window.__cloudPull){toast('מושך מהענן…','clock');window.__cloudPull();}else toast('הסנכרון לא מוכן עדיין','clock');};
   $('#stSave').onclick=()=>{
+    const bd=id=>$(id).value.trim(),bad=[bd('#stBirth'),bd('#stBirthP')].find(b=>b&&!(/^(19|20)\d\d-(0[1-9]|1[0-2])$/.test(b)&&ageFrom(b)>=18&&ageFrom(b)<=80));
+    if(bad){toast('תאריך הלידה לא תקין. כותבים שנה וחודש, למשל 1985-06','clock');return;}
     Object.assign(S.settings,{
       nameMe:$('#stNameMe').value.trim()||'אני', nameP:$('#stNameP').value.trim()||'בת הזוג',
-      age:+$('#stAge').value, retire:+$('#stRet').value, status:$('#stStatus').value,
-      ageP:+$('#stAgeP').value, retireP:+$('#stRetP').value, statusP:$('#stStatusP').value, tblMe:$('#stTbl').value, tblP:$('#stTblP').value,
+      birthMe:bd('#stBirth'),birthP:bd('#stBirthP'),...(bd('#stBirth')?{age:Math.floor(ageFrom(bd('#stBirth'))+1e-9)}:{}),...(bd('#stBirthP')?{ageP:Math.floor(ageFrom(bd('#stBirthP'))+1e-9)}:{}), retire:+$('#stRet').value, status:$('#stStatus').value,
+      retireP:+$('#stRetP').value, statusP:$('#stStatusP').value, tblMe:$('#stTbl').value, tblP:$('#stTblP').value,
       hz:+$('#stHz').value, key:$('#stKey').value.trim(), syncCode:$('#stSync').value.trim()});
     if(S.profile&&S.profile.a&&S.profile.levels)S.profile.levels=computeLevels(S.profile.a);
     save(); closeModal(); renderAll(); toast('ההגדרות נשמרו');
