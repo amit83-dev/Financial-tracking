@@ -835,13 +835,29 @@ function restorePre(k){
   const total=b.o.funds.reduce((a,f)=>a+(+f.bal||0),0),d=new Date(b.ts).toLocaleDateString('he-IL');
   if(!confirm(`לחזור לנתונים שהיו במכשיר הזה ב-${d}, לפני העדכון? ${b.o.funds.length===1?'קופה אחת':b.o.funds.length+' שורות'}, ${fmt(total)}. כל שינוי שנעשה מאז יימחק${S.settings.syncCode?', גם במכשירים המסונכרנים':''}.`))return;
   const keep={_ts:S._ts,_sc:S._sc},cd=S.settings.syncCode;
-  S=Object.assign(JSON.parse(JSON.stringify(DEF)),b.o,keep);
+  S=Object.assign(normData(b.o),keep);
   S.profile=S.profile||{}; S.monthly=S.monthly||{}; S.settings=Object.assign({},DEF.settings,S.settings||{},{syncCode:cd});
   save(); applyTheme(); renderAll(); toast('הנתונים שלפני העדכון חזרו');
 }
+const _num=v=>{if(typeof v==='number')return isFinite(v)?v:undefined; if(typeof v!=='string')return undefined;
+  const n=parseFloat(v.replace(/[^0-9.+-]/g,'')); return isFinite(n)?n:undefined;};
+function fixNums(o,keys){keys.forEach(k=>{if(o[k]===undefined||typeof o[k]==='number'&&isFinite(o[k]))return; const n=_num(o[k]); if(n===undefined)delete o[k]; else o[k]=n;}); return o;}
+function normData(o){
+  const r=Object.assign(JSON.parse(JSON.stringify(DEF)),o),D=JSON.parse(JSON.stringify(DEF)),isO=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
+  ['funds','holdings','watch','journal','snapshots'].forEach(k=>{r[k]=Array.isArray(r[k])?r[k].filter(isO):D[k];});
+  ['profile','monthly','checks','recSt'].forEach(k=>{if(!isO(r[k]))r[k]={};});
+  r.funds.forEach(f=>{fixNums(f,['bal','dep','fee','feeDep','ret','eq','conv','old','yrs']);
+    if(!f.type||typeof f.type!=='string')f.type='תיק פרטי'; if(!f.track||typeof f.track!=='string')f.track='כללי';
+    if(f.name!=null&&typeof f.name!=='string')f.name=String(f.name);});
+  r.holdings.forEach(h=>fixNums(h,['units','buy','cur']));
+  const st=isO(r.settings)?r.settings:{}; Object.keys(st).forEach(k=>{if(st[k]==null)delete st[k];});
+  r.settings=Object.assign({},D.settings,fixNums(st,['age','ageP','hz','retire','retireP','marg','incomeGoal']));
+  ['syncCode','key','nameMe','nameP'].forEach(k=>{r.settings[k]=String(r.settings[k]);});
+  return r;
+}
 function load(){
   try{const r=JSON.parse(localStorage.getItem(LS));
-      return r?Object.assign(JSON.parse(JSON.stringify(DEF)),r):JSON.parse(JSON.stringify(DEF));}
+      return normData(r||{});}
   catch(e){return JSON.parse(JSON.stringify(DEF));}
 }
 let S=load();
@@ -854,6 +870,7 @@ let _cs=contentSig();
 function save(){
   const sig=fundsSig();
   if(sig!==S._fsig){S.lastEdit=Date.now(); S._fsig=sig; captureSnapshot();}
+  if(S.funds.length)delete S._wiped;
   const cs=contentSig(); if(cs!==_cs){_cs=cs; if(!applyingRemote)S._edit=Date.now();}
   try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}
   markSeen();
@@ -1860,7 +1877,7 @@ function insights(){
   S.funds.filter(f=>f.type==='ביטוח מנהלים').slice(0,1).forEach(f=>add({own:ownerOf(f),sev:'med',tier:'protect',worth:0,cat:'ביטוח',key:'policy',title:'לא לשנות את ביטוח המנהלים לפני שבודקים את המקדם',tag:ownTag(ownerOf(f)),
     why:'בפוליסות ותיקות מקדם הקצבה מובטח, ולפעמים גם התשואה. מי שיוצא מפוליסה כזאת לא יכול לחזור אליה.',
     action:'למצוא בפוליסה את "מקדם קצבה מובטח" ואת שנת ההצטרפות.',
-    how:'הקצבה מהפוליסה מחושבת כאן לפי מקדם של קרן פנסיה. אם המקדם בפוליסה נמוך יותר, הקצבה בפועל תהיה גבוהה יותר.'}));
+    how:f.conv>=100&&f.conv<=350?`הקצבה מהפוליסה מחושבת כאן לפי המקדם שהזנת, ${f.conv}. כדאי לוודא בפוליסה שהוא מובטח, ומאיזה גיל.`:'הקצבה מהפוליסה מחושבת כאן לפי מקדם של קרן פנסיה. אם המקדם בפוליסה נמוך יותר, הקצבה בפועל תהיה גבוהה יותר.'}));
   active.forEach(o=>{const P=typeOf(o,'קרן פנסיה'); if(P.length>1)add({own:o,sev:'med',tier:'protect',worth:0,cat:'סדר',key:'merge',title:`לבדוק איחוד של ${P.length} קרנות פנסיה`,tag:ownTag(o),
     why:'קרן שלא מפקידים אליה עלולה לגבות דמי ניהול גבוהים יותר, והביטוח בה נפסק.',
     action:'לבקש מהקרן הפעילה להעביר אליה את הקרנות הלא פעילות.',
@@ -1937,7 +1954,7 @@ function insights(){
     r.id=r.key?clean((r.own||'')+'_'+r.key.replace(/\|/g,'_')):old;
     const st=S.recSt||{}; if(old!==r.id&&st[old]){if(!st[r.id])st[r.id]=st[old]; delete st[old];}          /* סימונים שנשמרו במזהה הישן */
   });
-  const T=['certain','protect','save','risk','info'],k=r=>T.indexOf(r.tier||(r.tier='info'));
+  const T=['certain','protect','save','risk','info'],k=r=>T.indexOf(r.tier); R.forEach(r=>{r.tier=r.tier||'info';});
   return R.sort((x,y)=>(k(x)-k(y))||(y.worth-x.worth));
 }
 /* נסכם רק מה שוודאי: הוזלת דמי ניהול. סיכון, מס והפקדות נוספות לא נכנסים לסכום */
@@ -2877,7 +2894,9 @@ ACTIONBAR.funds={html:`<button class="btn" id="abAdd">הוסף קופה</button>
 const depHint=f=>LOCKED.includes(f.type)?`עובד, מעסיק ופיצויים יחד, כמו בתלוש.${f.dep>0?` ${fmt(f.dep)} מתאימים לשכר של ${fmt(f.dep/(RATE/100))}`:' 0 אם כבר לא מפקידים'}`
   :f.type==='קרן השתלמות'?`עובד ומעסיק יחד.${f.dep>0?` ${fmt(f.dep)} מתאימים לשכר של ${fmt(f.dep/0.1)}`:' 0 אם כבר לא מפקידים'}`:'0 אם כבר לא מפקידים';
 /* ערך שלא ייתכן לא נשמר */
-function badInput(k,v){
+function badInput(k,v,f){
+  if(f&&k==='old'&&v>(f.bal||0))return `הסכום למשיכה חד פעמית לא יכול להיות גדול מהיתרה, ${fmt(f.bal||0)}`;
+  if(f&&k==='bal'&&f.old>(v||0))return `מתוך היתרה סומנו ${fmt(f.old)} למשיכה חד פעמית. קודם מעדכנים את הסכום הזה`;
   if(v===undefined)return '';
   if(k==='fee'&&(v<0||v>2))return 'דמי ניהול מצבירה הם בין 0% ל-2% בשנה. כותבים 0.22 ולא 22';
   if(k==='feeDep'&&(v<0||v>13))return 'דמי ניהול מהפקדה הם בין 0% ל-13%';
@@ -2942,7 +2961,7 @@ function openFundSheet(gi,owner){
   const re=()=>{save(); openFundSheet(gi,owner);};
   B.querySelectorAll('[data-si]').forEach(elm=>elm.onchange=e=>{
     const i=+e.target.dataset.si,k=e.target.dataset.sk;
-    const v=NUMK.includes(k)?(e.target.value===''?undefined:parseFloat(e.target.value)||0):e.target.value,err=badInput(k,v);
+    const v=NUMK.includes(k)?(e.target.value===''?undefined:parseFloat(e.target.value)||0):e.target.value,err=badInput(k,v,S.funds[i]);
     if(err){toast(err,'clock');re();return;}
     /* מסלול אחר: אחוז המניות והשיוך לשוק של המסלול הקודם כבר לא נכונים */
     if(k==='track'&&S.funds[i].track!==v){const f=S.funds[i]; if(f.mkt||(f.eq!==undefined&&f.eq!=='')){delete f.eq; delete f.mkt; delete f.trk; toast('המסלול הוחלף. אפשר לשייך אותו מחדש לנתוני השוק');}}
@@ -2950,12 +2969,21 @@ function openFundSheet(gi,owner){
     re();
   });
   B.querySelectorAll('[data-sg]').forEach(elm=>elm.onchange=e=>{
-    const k=e.target.dataset.sgk,v=(k==='yrs')?(parseFloat(e.target.value)||0):e.target.value;
+    const k=e.target.dataset.sgk,v=(k==='yrs')?Math.max(0,parseFloat(e.target.value)||0):k==='name'?e.target.value.trim():e.target.value;
+    const back=m=>{toast(m,'clock');openFundSheet(gi,owner);};
+    if(k==='name'&&!v&&(g.name||'').trim()){back('לקופה צריך להיות שם');return;}
+    if(['name','type','own'].includes(k)){
+      const t={name:(g.name||'').trim(),type:g.type,own:g.own||'me',[k]:v};
+      if(t.name&&fundGroups().some(x=>!x.rows.some(r=>r.f===f0)&&(x.name||'').trim()===t.name&&x.type===t.type&&(x.own||'me')===t.own)){
+        back(`כבר יש ${t.type} בשם ${t.name}${k==='own'?' אצל '+ownerName(v):''}. אם זו קופה נפרדת, נותנים לה שם אחר`);return;}
+    }
     if((k==='own'&&v==='j'&&LOCKED.includes(g.type))||(k==='type'&&g.own==='j'&&LOCKED.includes(v))){toast('קופת קצבה שייכת לאדם אחד, ולא יכולה להיות משותפת','clock');openFundSheet(gi,owner);return;}
-    fundGroups(owner)[gi].rows.forEach(r=>{S.funds[r.i][k]=v;});
+    const linked=k==='type'&&g.rows.some(r=>r.f.mkt||r.f.conv||r.f.old);
+    g.rows.forEach(r=>{r.f[k]=v; if(k==='type')['mkt','trk','eq','old','conv'].forEach(x=>{delete r.f[x];});});
     save();
     if(k==='own'){closeSheet();renderAll();toast('הקופה הועברה ל'+ownerName(v));return;}
-    openFundSheet(gi,owner);
+    if(linked)toast('הסוג הוחלף. השיוך לשוק והנתונים של הסוג הקודם נוקו');
+    openFundSheet(fundGroups(owner).findIndex(x=>x.rows.some(r=>r.f===f0)),owner);
   });
   B.querySelectorAll('[data-link]').forEach(b=>b.onclick=()=>{
     if(!MKT){toast('פתח את לשונית הדירוג וטען את נתוני השוק','clock');return;}
@@ -2986,8 +3014,9 @@ function openFundSheet(gi,owner){
     re();
   };
   $('#shDel').onclick=()=>{
-    if(!confirm(`למחוק את "${g.name||'הקופה'}" על כל המסלולים שבה?`))return;
-    fundGroups(owner)[gi].rows.map(r=>r.i).sort((a,b)=>b-a).forEach(i=>S.funds.splice(i,1));
+    const last=S.funds.every(f=>g.rows.some(r=>r.f===f));
+    if(!confirm(`למחוק את "${g.name||'הקופה'}" על כל המסלולים שבה?${last&&S.settings.syncCode?' זו הקופה האחרונה, והיא תימחק גם במכשירים המסונכרנים.':''}`))return;
+    S.funds=S.funds.filter(f=>!g.rows.some(r=>r.f===f)); if(!S.funds.length)S._wiped=Date.now();
     save(); closeSheet(); renderAll();
   };
   $('#shDone').onclick=()=>{closeSheet(); renderAll();};
@@ -3609,16 +3638,17 @@ function startMonthly(){
       <button class="btn ghost block" onclick="closeModal()">בטל</button>
     </div>`,true);
   const collect=()=>{
+    if($$('[data-mb]').some(x=>parseFloat(x.value)<0)){toast('יתרה לא יכולה להיות שלילית','clock');return false;}
     $$('[data-mb]').forEach(inp=>{
       const i=+inp.dataset.mb,v=parseFloat(inp.value);
-      if(isFinite(v))S.funds[i].bal=v;
+      if(isFinite(v)){const f=S.funds[i]; f.bal=v; if(f.old>v)f.old=v;}
     });
     S.monthly=S.monthly||{}; S.monthly.lastYM=curYM(); S.monthly.prevTotal=prev?prev.total:null;
-    captureSnapshot(true); save();
+    captureSnapshot(true); save(); return true;
   };
-  $('#mSkip').onclick=()=>{collect(); closeModal(); renderAll(); monthlyReport(prev); };
+  $('#mSkip').onclick=()=>{if(!collect())return; closeModal(); renderAll(); monthlyReport(prev); };
   $('#mSave').onclick=async()=>{
-    collect();
+    if(!collect())return;
     const b=$('#mSave'); b.disabled=true; b.innerHTML='<span class="spin"></span>&nbsp;מרענן נתוני שוק…';
     try{await fetchMarket();}catch(e){toast('נתוני השוק לא התרעננו: '+e.message,'clock');}
     closeModal(); renderAll(); monthlyReport(prev);
@@ -3902,7 +3932,7 @@ RENDER.market=function(){
           <td><button class="del" data-hd="${i}">✕</button></td></tr>`;}).join('')
         :'<tr><td colspan="7"><div class="empty">הוסף אחזקה כדי לעקוב אחרי תשואה.</div></td></tr>','hBody')}
     <div class="btnrow"><button class="btn ghost sm" id="hAdd">הוסף אחזקה</button><button class="btn ghost sm" id="hRef">${svgi('refresh',2)}רענן</button></div>
-    ${!hasKey?`<div class="note warn">למחירים חיים צריך מפתח API חינמי מ-<a href="https://twelvedata.com/pricing" target="_blank" rel="noopener">twelvedata.com</a>. הירשם, העתק את ה-API Key והדבק אותו בהגדרות. בלי מפתח אפשר להזין מחיר נוכחי ידנית והתשואה תחושב לבד. סימבולים שעובדים בחינם: <b>SPY</b>, <b>QQQ</b>, <b>URTH</b>, <b>VOO</b>.</div>`:''}
+    ${!hasKey?`<div class="note warn">למחירים חיים צריך מפתח API חינמי מ-<a href="https://twelvedata.com/pricing" target="_blank" rel="noopener" style="display:inline-block;padding:7px 0">twelvedata.com</a>. הירשם, העתק את ה-API Key והדבק אותו בהגדרות. בלי מפתח אפשר להזין מחיר נוכחי ידנית והתשואה תחושב לבד. סימבולים שעובדים בחינם: <b>SPY</b>, <b>QQQ</b>, <b>URTH</b>, <b>VOO</b>.</div>`:''}
     <div class="note"><b>מה זה כן ומה זה לא:</b> קופות הגמל והפנסיה בישראל אינן נסחרות בבורסה — אין להן מחיר חי. הטבלה מציגה <b>ETF שעוקב אחרי אותו מדד</b>, כדי לראות כיוון ותנועה, לא את שווי הקופה. הפערים מול הקופה בפועל: דמי ניהול, שער הדולר-שקל, מדיניות הגידור ואחזקות שאינן במדד.</div>`;
   const ref=async which=>{
     const src=which==='w'?S.watch:which==='h'?S.holdings:fundIndices();
@@ -4031,9 +4061,15 @@ function importData(e){
       const o=JSON.parse(r.result);
       if(!o||typeof o!=='object'||!Array.isArray(o.funds)||o.funds.some(x=>!x||typeof x!=='object'))throw new Error('not a backup');
       if(S.funds.length&&!confirm(`הייבוא יחליף את ${S.funds.length} השורות שיש כאן ב-${o.funds.length} שורות מהקובץ. להמשיך?`)){e.target.value='';return;}
-      S=Object.assign(JSON.parse(JSON.stringify(DEF)),o);
-      S.profile=S.profile||{}; S.monthly=S.monthly||{}; S.settings=Object.assign({},DEF.settings,S.settings||{});
-      save(); applyTheme(); renderAll(); toast('הנתונים יובאו בהצלחה');
+      if(o.funds.some(x=>!x.type||typeof x.type!=='string')){toast('בקובץ יש קופה בלי סוג, ולכן הוא לא יובא','clock');e.target.value='';return;}
+      const keep={_ts:S._ts,_sc:S._sc,_edit:S._edit},cd=S.settings.syncCode,had=S.funds.length,n=normData(o),fc=n.settings.syncCode;
+      let join=false;
+      if(!cd&&fc)join=confirm('בגיבוי שמור קוד סנכרון. לחבר את המכשיר הזה לאותו קוד? אם יש נתונים בענן, הם יחליפו את מה שבקובץ.');
+      S=Object.assign(n,keep); delete S._wiped; S.settings.syncCode=cd||(join?fc:'');
+      if(join){delete S._ts;delete S._sc;}
+      if(had&&!S.funds.length)S._wiped=Date.now();
+      save(); applyTheme(); renderAll(); toast(cd&&fc&&cd!==fc?'הנתונים יובאו. קוד הסנכרון של המכשיר הזה נשאר':'הנתונים יובאו בהצלחה');
+      if(join&&window.__cloudReconnect)window.__cloudReconnect();
     }catch(err){toast('הקובץ אינו גיבוי של האפליקציה','clock');}
     e.target.value='';
   };
@@ -4087,7 +4123,7 @@ window.__applyCloud=function(obj){
   if(!obj||typeof obj!=='object')return;
   applyingRemote=true;
   try{
-    S=Object.assign(JSON.parse(JSON.stringify(DEF)),obj);
+    S=normData(obj);
     S.profile=S.profile||{}; S.monthly=S.monthly||{}; S.settings=Object.assign({},DEF.settings,S.settings||{});
     try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}
     _cs=contentSig(); applyTheme(); renderAll();
@@ -4115,7 +4151,7 @@ const hasData=o=>o&&Array.isArray(o.funds)&&o.funds.length>0;
 
 async function connect(){
   if(unsub){unsub();unsub=null;}
-  gotFirst=false; cloudHasData=false; waiting=false;
+  gotFirst=false; cloudHasData=false; waiting=false; lastTs=0;
   const c=code();
   if(!c){st('הזן קוד סנכרון בהגדרות','#b5851f');return;}
   try{
@@ -4132,9 +4168,10 @@ async function connect(){
         const newer=d&&typeof d.ts==='number'&&d.ts>lastTs;
         /* ענן ריק לעולם לא ידרוס מכשיר שיש בו נתונים. בלי התנאי הזה, מכשיר
            אחד שדחף בטעות מצב ריק עם חותמת זמן חדשה היה מוחק את כל השאר. */
-        const safe=cloudHasData||!localHas;
+        const wiped=!cloudHasData&&!!(d&&d.data&&d.data._wiped)&&local._sc===c&&!((local._edit||0)>(local._ts||0));   /* מחיקה מכוונת במכשיר אחר */
+        const safe=cloudHasData||!localHas||wiped;
         const joined=cloudHasData&&local._sc&&local._sc!==c;            /* המכשיר עבר לקוד אחר: הענן קובע */
-        const unsent=first&&!joined&&localHas&&local._sc===c&&(local._edit||0)>d.ts;
+        const unsent=first&&!joined&&(localHas||local._wiped)&&local._sc===c&&(local._edit||0)>d.ts;
         if(unsent){waiting=false; push();}
         else if(newer&&safe&&((local._ts||0)<d.ts||joined||(cloudHasData&&!localHas))){
           waiting=false;
@@ -4155,7 +4192,7 @@ function push(){
   const c=code(); if(!c)return;
   if(!gotFirst){waiting=true;return;}
   let obj={}; try{obj=JSON.parse(localStorage.getItem(LS)||'{}');}catch(e){return;}
-  if(!hasData(obj)&&cloudHasData){st('ממתין לנתונים מהמכשיר השני…','#b5851f');return;}
+  if(!hasData(obj)&&cloudHasData&&!(obj._wiped&&obj._sc===c)){st('ממתין לנתונים מהמכשיר השני…','#b5851f');return;}
   const ts=Date.now(); obj._ts=ts; obj._sc=c; if(window.__synced)window.__synced(ts,c);
   try{localStorage.setItem(LS,JSON.stringify(obj));}catch(e){}
   lastTs=ts;
@@ -4170,7 +4207,10 @@ window.__cloudPull=async function(){
     const snap=await getDoc(doc(db,'vaults',c));
     if(snap.exists()){
       const d=snap.data();
-      if(hasData(d&&d.data)){lastTs=d.ts||Date.now(); if(window.__applyCloud)window.__applyCloud(d.data); st('נמשך מהענן ✓','#16a245'); window.toast&&window.toast('הנתונים נמשכו מהענן');}
+      if(hasData(d&&d.data)){
+        let local={}; try{local=JSON.parse(localStorage.getItem(LS)||'{}');}catch(e){}
+        if((hasData(local)||local._wiped)&&local._sc===c&&(local._edit||0)>(local._ts||0)&&!window.confirm('במכשיר הזה יש שינויים שעוד לא נשלחו לענן, והמשיכה תמחק אותם. למשוך בכל זאת?')){st('המשיכה בוטלה','#b5851f');return;}
+        lastTs=d.ts||Date.now(); if(window.__applyCloud)window.__applyCloud(d.data); st('נמשך מהענן ✓','#16a245'); window.toast&&window.toast('הנתונים נמשכו מהענן');}
       else st('הענן ריק — אין מה למשוך','#b5851f');
     }else st('הענן ריק — אין מה למשוך','#b5851f');
   }catch(e){console.error(e); st('שגיאת משיכה','#e21d41');}
