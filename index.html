@@ -704,6 +704,21 @@ body:has(#v-home.on .hh) .iconbtn{background:rgba(255,255,255,.16); color:#fff}
 .drow .lbl:has(small){display:block}
 @media(max-width:860px){[data-sky="day"] #sky img{height:350px}}
 .cmp{width:100%; border-collapse:collapse; margin-top:10px; font-size:14.5px; font-variant-numeric:tabular-nums lining-nums} .cmp th,.cmp td{padding:9px 4px; border-bottom:1px solid var(--line); text-align:start; font-weight:400} .cmp th{font-weight:600} .cmp td:first-child{color:var(--ink-2)} .cmp .b td{font-weight:600; color:var(--ink)}
+
+/* ═════════ חריצים ═════════ */
+.gr{display:flex; height:14px; border-radius:99px; overflow:hidden; background:var(--surface-3); box-shadow:inset 0 2px 4px rgba(6,50,63,.24)}
+.gr i{display:block; height:100%; background:var(--brand); animation:grin .9s cubic-bezier(.2,.8,.2,1)} .gr.hi i{background:var(--wood)}
+.gr i.b,.gr-l i.b{background:var(--violet-300)} .gr2{gap:2px; margin-top:12px}
+@keyframes grin{from{width:0}} @media(prefers-reduced-motion:reduce){.gr i{animation:none}}
+.gr-l{display:flex; flex-wrap:wrap; gap:3px 18px; margin-top:8px; font-size:13.5px; color:var(--ink-2)} .gr-l b{color:var(--ink); font-weight:600; white-space:nowrap}
+.gr-l i{display:inline-block; width:9px; height:9px; border-radius:50%; background:var(--brand); margin-inline-end:5px}
+.gs{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:14px} .g3{position:relative}
+.g3 small{display:block; margin-top:7px; font-size:13px; color:var(--ink-2)} .g3 b{font-size:17px; font-weight:600; font-variant-numeric:tabular-nums lining-nums}
+.g3 u{position:absolute; top:-4px; height:22px; width:3px; border-radius:3px; background:var(--ink); box-shadow:0 0 0 2px var(--surface)}
+.g-ref{margin:6px 0 12px; font-size:13px; color:var(--ink-2)} .g-ref u{display:inline-block; width:3px; height:13px; border-radius:3px; background:var(--ink); margin-inline-end:7px; vertical-align:-2px}
+.f-tot{margin:0 0 18px} .f-tot b{display:block; font-size:40px; font-weight:600; letter-spacing:-1.2px; line-height:1.15; font-variant-numeric:tabular-nums lining-nums} .f-tot span{font-size:14.5px; color:var(--ink-2)}
+@media(max-width:860px){.actionbar #abAdd{width:auto; flex:0 0 auto; min-width:0; padding-inline:22px}}
+@media(max-width:860px){.hq-c[data-open^="p-"]{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -2103,6 +2118,22 @@ const homeCurve=v=>{const mx=Math.max(...v,1),n=Math.max(1,v.length-1),P=v.map((
   const d='M'+P.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L');
   return `<svg class="hq-curve" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path class="a" d="${d}L100 40L0 40Z"/><path class="l" d="${d}" vector-effect="non-scaling-stroke"/></svg>`;};
 const chev='<svg class="hq-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg>';
+/* ממה מורכבת הקצבה: כסף שכבר נצבר מול הפקדות עתידיות, וטווח של אחוז תשואה לכל כיוון */
+function splitHTML(p){
+  if(!(p.pension>0))return '';
+  const a=Math.min(100,Math.max(0,p.fromBal/p.pension*100));
+  return `<span class="hq-s">${fmt(p.lo)} עד ${fmt(p.hi)}, אם התשואה תשתנה באחוז</span>
+      <span class="gr gr2" aria-hidden="true"><i style="width:${a.toFixed(1)}%"></i><i class="b" style="width:${(100-a).toFixed(1)}%"></i></span>
+      <span class="gr-l"><span><i></i>כבר נצבר <b>${fmt(p.fromBal)}</b></span><span><i class="b"></i>מהפקדות <b>${fmt(p.fromDep)}</b></span></span>`;
+}
+/* חריץ אחד בכרטיס קופה. mark = קו השוואה, באחוזים מהרוחב */
+const groove=(w,label,val,mark,hi)=>`<div class="g3"><span class="gr${hi?' hi':''}" aria-hidden="true"><i style="width:${Math.min(100,Math.max(0,w)).toFixed(1)}%"></i></span>${mark!=null?`<u style="inset-inline-start:${mark.toFixed(1)}%"></u>`:''}<small>${label}</small><b>${val}</b></div>`;
+function fundGrooves(g,b,tot,eq){
+  const R=g.rows.map(r=>r.f),q=BENCH[g.type],ref=q&&q.acc<=10?q.acc:null,has=R.some(f=>f.fee),
+    fee=b?R.reduce((a,f)=>a+(f.bal||0)*(f.fee||0),0)/b:R.reduce((a,f)=>a+(f.fee||0),0)/R.length,top=Math.max(fee,ref||0,.01)*1.35;
+  return `<div class="gs">${groove(tot?b/tot*100:0,'חלק מהכסף',(tot?Math.round(b/tot*100):0)+'%')}${groove(has?fee/top*100:0,'דמי ניהול',has?+fee.toFixed(2)+'%':'לא הוזן',ref!=null?ref/top*100:null,has&&ref!=null&&fee>ref+.005)}${groove(b?eq:0,'מניות',b?Math.round(eq)+'%':'אין יתרה')}</div>
+      ${ref!=null?`<div class="g-ref"><u></u>${g.type==='קרן פנסיה'?'קרן נבחרת':'ממוצע בשוק'}: ${ref}% מהצבירה</div>`:'<div class="g-ref"></div>'}`;
+}
 function homeHTML(F,tips){
   const n=tips.length,two=F.people.length>1;
   return `<div class="hh">
@@ -2117,7 +2148,7 @@ function homeHTML(F,tips){
       <b class="hq-n">${n?(n===1?'צעד אחד':n+' צעדים'):'הכול תקין'}</b><span class="hq-s">${n?'הצעד הראשון:':'אין כרגע פעולה פתוחה'}</span>
       ${n?`<span class="hq-top">${tips[0].title}</span>`:''}</button>
     ${F.people.map(p=>`<button class="hq-c" data-open="p-${p.o}"><span class="hq-t">הקצבה של ${esc(p.name)}${chev}</span>
-      <b class="hq-n">${fmt(p.pension)}</b><span class="hq-s">לחודש, מגיל ${p.retAge}${p.born?'':', לפי גיל שלא אומת'}</span>
+      <b class="hq-n">${fmt(p.pension)}</b><span class="hq-s">לחודש, מגיל ${p.retAge}${p.born?'':', לפי גיל שלא אומת'}</span>${splitHTML(p)}
       <span class="hq-x">${p.lump>=1000?`ועוד <b>${fmtK(p.lump)}</b> בסכום חד פעמי`:'בלי סכום חד פעמי'}</span></button>`).join('')}
   </div>`;
 }
@@ -2775,11 +2806,9 @@ RENDER.funds=function(){
       </div>
       <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-top:14px">
         <div style="font-size:25px;font-weight:800;letter-spacing:-1px">${fmt(b)}</div>
-        <div style="display:flex;align-items:center;gap:10px">${spark(groupSeries(g),58,24,'var(--brand)')}
-          <span style="font-size:13px;font-weight:700;color:var(--ink-2)">${Math.round(eq)}% מניות</span></div>
+        <div style="display:flex;align-items:center;gap:10px">${spark(groupSeries(g),58,24,'var(--brand)')}</div>
       </div>
-      <div style="height:8px;border-radius:5px;background:var(--surface-3);overflow:hidden;margin:10px 0 12px">
-        <div style="width:${Math.min(100,eq)}%;height:100%;background:var(--brand)"></div></div>
+      ${fundGrooves(g,b,tot,eq)}
       <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px">
         <span style="color:var(--ink-2)">${cost?`${fmt(cost)} עלות בשנה`:'לא הוזנו דמי ניהול'}</span>
         <span class="chips">
@@ -2796,17 +2825,11 @@ RENDER.funds=function(){
 
   el.innerHTML=`
     <h1 class="page-h">הקופות שלי</h1>
-    <p class="page-s">כאן מרוכזות קרן ההשתלמות, הפנסיה, הגמל והגמל להשקעה. קופה שמפוצלת בין שני מסלולים — הוסף שורת מסלול לכל אחד, והן ייספרו יחד.</p>
     ${owners.length>1?`<div class="chips" style="margin-bottom:18px">
       <button class="chip${FOWNER==='all'?' on':''}" data-fown="all">הכל</button>
       ${owners.map(o=>`<button class="chip${FOWNER===o?' on':''}" data-fown="${o}">${esc(ownerName(o))}</button>`).join('')}
     </div>`:''}
-    <div class="stats" style="margin-bottom:18px">
-      <div class="stat"><div class="l">סך היתרות</div><div class="stat-v">${fmt(tot)}</div></div>
-      <div class="stat"><div class="l">קופות</div><div class="stat-v">${GR.length}</div></div>
-      <div class="stat"><div class="l">מסלולים</div><div class="stat-v">${GR.reduce((a,g)=>a+g.rows.length,0)}</div></div>
-      <div class="stat"><div class="l">משויכות לשוק</div><div class="stat-v">${GR.filter(g=>g.rows.some(r=>r.f.mkt&&r.f.mkt.id)).length}/${GR.length}</div></div>
-    </div>
+    ${GR.length?`<div class="f-tot"><b>${fmt(tot)}</b><span>${GR.length===1?'קופה אחת':GR.length+' קופות'}, ${GR.filter(g=>g.rows.some(r=>r.f.mkt&&r.f.mkt.id)).length} משויכות לנתוני השוק</span></div>`:''}
     ${GR.length?`<div class="grid2">${GR.map((g,i)=>cardFor(g,i,showOwner)).join('')}</div>`
       :`<div class="empty"><div class="ico">🏦</div>עוד לא הוספת קופות.</div>`}
     <div class="btnrow">
@@ -2816,6 +2839,7 @@ RENDER.funds=function(){
       <button class="btn ghost" onclick="openMislaka()">קליטה מקובץ המסלקה</button>
       ${!S.funds.length?`<button class="btn ghost" id="fSeed">מלא דוגמה</button>`:''}
     </div>
+    <p class="page-s" style="margin-top:14px">קופה שמפוצלת בין שני מסלולים: מוסיפים שורת מסלול לכל אחד, והן נספרות יחד.</p>
     <details class="adv" style="margin-top:18px"><summary>מדריך קצר — דמי ניהול, % מניות ותשואה</summary>
       <div class="note"><b>שני סוגי דמי ניהול:</b> <b>מצבירה</b> נגבה כל שנה מכל הכסף שצברת (המקסימום החוקי: 0.5% בקרן פנסיה מקיפה, 1.05% בקופת גמל ובגמל להשקעה, 2% בקרן השתלמות) — זה הרכיב שכואב לאורך זמן. <b>מהפקדה</b> נגבה רק מכל הפקדה חדשה (מקסימום 6% בפנסיה) — רלוונטי רק אם עדיין מפקידים. שניהם מופיעים בדוח השנתי ובאתר הקופה.</div>
       <div class="note"><b>עמודת "% מניות"</b> — כל מסלול מגיע עם חשיפה מנייתית מוגדרת מראש, והמספר האפור בשדה הוא ברירת המחדל. אם שייכת את הקופה למסלול בשוק, אפשר למשוך את החשיפה בפועל בלחיצה — וזה תמיד מדויק יותר משם המסלול.</div>
